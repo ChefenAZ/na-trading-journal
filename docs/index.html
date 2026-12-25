@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IJDwx9+oo12LREjrtZv3HTRosz7TV1P/BqtHHXqCms4=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.4.0"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver pÃ¥ din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W35hQM8BDj93/kPz0DqhTCNq6NJi51P2sEfMZJkh+E4=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.4.1"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver pÃ¥ din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <title>NA Trading Journal</title>
 <meta name="claude:search" content="NA Trading Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -202,6 +202,12 @@ async function readLocal(){
   const[k,v,ik,iv]=await Promise.all([idb('docs','readonly',s=>s.getAllKeys()),idb('docs','readonly',s=>s.getAll()),idb('img','readonly',s=>s.getAllKeys()),idb('img','readonly',s=>s.getAll())]);
   k.forEach((p,i)=>{const j=p.indexOf('/');D[p.slice(0,j)]?.set(p.slice(j+1),v[i])});ik.forEach((p,i)=>{if(!urls.has(p))urls.set(p,URL.createObjectURL(iv[i]))});W=null;
 }
+// pictures left behind by deleted trades. The id starts with the time it was added; younger than a day may belong to a trade not saved yet
+async function tidy(){
+  const[k,v]=await Promise.all([idb('img','readonly',s=>s.getAllKeys()),idb('docs','readonly',s=>s.getAll())]),used=JSON.stringify(v);
+  const old=k.filter(i=>{const t=/^[a-z0-9]{9,14}$/.test(i)?parseInt(i.slice(0,8),36):0;return t>16e11&&t<Date.now()-864e5&&!used.includes('"'+i+'"')});
+  if(old.length)await idb('img','readwrite',s=>{let q;for(const i of old)q=s.delete(i);return q});
+}
 async function startLocal(){
   local=await openLocal();await readLocal();navigator.storage?.persist?.().catch(()=>{});
   db={doc:p=>({set:async d=>{await idb('docs','readwrite',s=>s.put(d,p));touched();stamp(p)},delete:async()=>{await idb('docs','readwrite',s=>s.delete(p));touched();stamp(p)}})};
@@ -344,14 +350,14 @@ function remind(){
 function bar(){
   $('bar').innerHTML=(upd?`<div class="bar upd"><div class="w row sp"><span><b>Version ${e(upd.v)} er klar.</b> ${e(upd.n)}</span><button data-a="update"${upd.busy?' disabled':''}>${upd.busy?'Henter opdatering':'Opdater'}</button></div></div>`:'')+(demo?'<div class="bar"><div class="w row sp"><span>Eksempel-trades. Intet af det her bliver gemt.</span><button data-a="demo-off">Tilbage til min journal</button></div></div>'
     :mode==='temp'?'<div class="bar"><div class="w">Der kan ikke gemmes her, så det du skriver forsvinder, når du lukker siden.</div></div>'
-    :gs.in&&gs.need&&!gs.hid?'<div class="bar"><div class="w row sp"><span>Bekræft din Google-konto for at synkronisere.</span><span class="row"><button data-a="g-sync">Synkroniser</button><button data-a="g-hide">Ikke nu</button></span></div></div>'
+    :gs.in&&gs.need&&!gs.hid&&navigator.onLine?'<div class="bar"><div class="w row sp"><span>Bekræft din Google-konto for at synkronisere.</span><span class="row"><button data-a="g-sync">Synkroniser</button><button data-a="g-hide">Ikke nu</button></span></div></div>'
     :remind()?'<div class="bar"><div class="w row sp"><span>Det er tid til en backup af dine trades.</span><span class="row"><button data-a="backup">Hent backup</button><button data-a="later">Ikke nu</button></span></div></div>'
     :late?'<div class="bar"><div class="w">Kan ikke hente dine data endnu. Det du ser, kan være forældet.</div></div>':'');
 }
 // Safari keeps a Dock app's data apart from the browser's, so trades must be logged in the installed app from the start
 function guide(){
   const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,mac=!ios&&/Macintosh/.test(ua),saf=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|Firefox|CriOS|FxiOS/.test(ua),win=/Windows/.test(ua);
-  const st=inst?null:ios?['Tryk på Del-knappen i Safari.','Vælg <b>Føj til hjemmeskærm</b>, og tryk Tilføj.','Åbn journalen fra din hjemmeskærm.']:mac&&saf?['Vælg <b>Arkiv</b> i menulinjen øverst på skærmen.','Vælg <b>Føj til Dock</b>, og tryk Tilføj.','Luk Safari, og åbn journalen fra din Dock.']:mac?['Åbn denne side i Safari.','Vælg <b>Arkiv</b> og så <b>Føj til Dock</b>.','Åbn journalen fra din Dock.']:null;
+  const st=inst?null:ios?['Tryk på Del-knappen i Safari.','Vælg <b>Føj til hjemmeskærm</b> (Add to Home Screen), og tryk Tilføj.','Åbn journalen fra din hjemmeskærm.']:mac&&saf?['Vælg <b>Arkiv</b> (File) i menulinjen øverst på skærmen.','Vælg <b>Føj til Dock</b> (Add to Dock), og tryk Tilføj.','Luk Safari, og åbn journalen fra din Dock.']:mac?['Åbn denne side i Safari.','Vælg <b>Arkiv</b> (File) og så <b>Føj til Dock</b> (Add to Dock).','Åbn journalen fra din Dock.']:null;
   return`<div class="w empty"><h1>Hent din trading journal</h1><p style="margin-top:12px">${st?'Det tager under et minut, og så ligger den som et program med sit eget ikon.':inst?'Den får sit eget ikon og vindue og virker også uden internet.':win?'Til Windows findes journalen som et program.':'Du kan bruge journalen her i browseren.'}</p>${st?`<ol class="steps">${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${mac?'<p class="dim">Kræver macOS Sonoma (14) eller nyere.</p>':''}`:''}<div class="row">${inst?'<button class="pri" data-a="install">Installer</button>':win?'<a class="btn" href="https://github.com/ChefenAZ/na-trading-journal/releases/latest" target="_blank" rel="noopener">Hent til Windows</a>':''}<button${st||inst||win?' class="link"':' class="pri"'} data-a="stay">${st||inst||win?'Brug den i browseren i stedet':'Åbn journalen'}</button></div><p class="dim about" style="margin-top:28px"><a href="om.html">Om journalen</a> · <a href="privatliv.html">Dine data</a></p></div>`;
 }
 function render(){
@@ -826,7 +832,7 @@ function gbox(){
     :`<h2>Brug journalen på flere enheder</h2><p>Log ind med Google på hver enhed, så følger dine trades og billeder med. De bliver gemt i dit eget Google Drev, og journalen kan ikke se dine andre filer. Har du allerede trades flere steder, bliver de lagt sammen.</p>${err}<div class="row"><button class="goog" data-a="g-in"${gs.wait?' disabled':''}>${GL}<span>${gs.wait?host?'Log ind i din browser':'Venter på Google':'Log ind med Google'}</span></button>${gs.wait&&host?'<button class="link" data-a="g-stop">Annuller</button>':''}</div>${PRIV}`;
 }
 const gdraw=()=>{if(document.body.classList.contains('guide'))return;bar();foot();const b=$('g-box');if(b&&!b.contains(document.activeElement?.matches?.('input')?document.activeElement:null))b.innerHTML=gbox()};
-addEventListener('online',()=>gsoon(1500));setInterval(()=>{if(!document.hidden)sync()},3e5);
+addEventListener('online',()=>{gdraw();gsoon(1500)});addEventListener('offline',gdraw);setInterval(()=>{if(!document.hidden)sync()},3e5);
 document.addEventListener('visibilitychange',()=>{if(document.hidden?gs.dirty:Date.now()-(meta?.last||0)>6e4)sync()});
 function start(st){
   if(st?.ed){ed=st.ed;drawEd();dlg.showModal()}
@@ -852,7 +858,7 @@ if(web){
 window.claude?.hot?.snapshot?.(()=>({ed:ed&&!ed.ro?ed:null}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 (async()=>{
-  if(!window.claude?.use){try{await startLocal()}catch{mode='temp';ok.weeks=ok.days=true}foot();render();if(local&&(host||web))openMeta().catch(()=>{});return}
+  if(!window.claude?.use){try{await startLocal()}catch{mode='temp';ok.weeks=ok.days=true}foot();render();if(local)tidy().catch(()=>{});if(local&&(host||web))openMeta().catch(()=>{});return}
   claude.use('assets').then(a=>{assets=a;if(ed)drawEd()}).catch(()=>{});
   claude.use('downloads').then(a=>{dl=a;if(page==='trades'&&!typing())render()}).catch(()=>{});
   try{db=await claude.use('db')}catch{}

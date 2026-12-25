@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.4.0', N = 'Nyt Overblik, trading score, dagbog, egne valg og login med Google på flere enheder.', H = '281d3a86c7e95b5b4b2b1b1e415387fc32f5ade040d18d71949c5a49c3f780e3', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.4.1', N = 'Nyt Overblik, trading score, dagbog, egne valg og login med Google på flere enheder.', H = 'af69434346e6b8fa1f378cdc7825041e1444dffd6a11c1133d9bfec03b772f41', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
