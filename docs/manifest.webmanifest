@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "NA Trading Journal",
+  "short_name": "Trading Journal",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#060a1c",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-square-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

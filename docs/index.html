@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IJDwx9+oo12LREjrtZv3HTRosz7TV1P/BqtHHXqCms4=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.4.0"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver pÃ¥ din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<title>NA Trading Journal</title>
+<meta name="claude:search" content="NA Trading Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Montserrat;font-weight:500 900;src:url(montserrat.woff2) format("woff2")}</style>
+<style>
+:root{color-scheme:dark;--bg:#050816;--card:#0a122e;--line:#1f2d52;--ink:#fff;--txt:#d6e0f2;--dim:#9fb1d1;--sky:#93c5fd;--blue:#2563eb;--win:#22c55e;--loss:#ef4444;--losst:#fca5a5;--wint:#86efac}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 70% 420px at 50% 100%,#2563eb40,transparent) no-repeat,linear-gradient(180deg,#060a1c,#070c22 50%,#050816);background-color:var(--bg);min-height:100vh;color:var(--txt);font:500 16px/1.5 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.fig,b{color:var(--ink)}h1,h2,h3,.fig{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}h1,.fig{font-weight:900;letter-spacing:-.025em}h1::first-letter,h2::first-letter{text-transform:uppercase}
+b.pos{color:var(--wint)}b.neg{color:var(--losst)}
+h1{font-size:clamp(30px,5vw,42px)}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 18px;font-weight:600;color:var(--ink)}
+button:hover{border-color:var(--sky)}
+button.pri{background:linear-gradient(90deg,#2563eb,#2f6fee);color:#fff;border-color:#3b82f6;font-weight:800}button.pri:hover{border-color:#fff}
+button.link{border:0;background:none;padding:0;margin-right:14px;text-align:left;color:var(--sky)}
+input,select,textarea{width:100%;min-height:44px;background:#060b1f;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:16px}
+textarea{min-height:84px;resize:vertical;display:block}
+select{width:auto;max-width:100%}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--sky);flex:none;margin:0}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#060a1c;z-index:5}
+.logo{width:23px;height:27px;opacity:.75;flex:none;background:#fff;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;filter:drop-shadow(0 0 8px #60a5fab3)}
+.lock{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.15;flex:none}
+header .w{display:flex;gap:12px;align-items:center;padding-block:8px}
+nav{display:flex;overflow-x:auto;flex:1;scrollbar-width:none;gap:2px}
+nav a{flex:none;padding:10px 12px;color:var(--dim);text-decoration:none;border-radius:99px;font-weight:600;font-size:15px}
+nav a[aria-current]{color:#fff;background:#2563eb59}
+.gear{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;color:var(--dim);border:1px solid var(--line)}.gear svg{width:22px;height:22px}.gear:hover{color:#fff;border-color:var(--sky)}button.gear{padding:0;background:none}.gear[aria-pressed=true],.gear[aria-current=page]{color:#fff;background:#2563eb59}
+.hero{position:relative;padding-block:22px 0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 55% 70% at 62% 45%,#3b82f66b,#2563eb24 50%,transparent 75%),radial-gradient(ellipse 80% 45% at 50% 104%,#2563eb99,transparent 72%),radial-gradient(#93c5fd2e 1.2px,transparent 1.5px) 0 0/30px 30px,#060a1c}
+.hero select,.hero input{background:#060b1fcc;border-color:#93c5fd4d}
+.hero p{color:#dbeafe;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.big{font-size:clamp(44px,9vw,84px);letter-spacing:-.03em;margin-top:16px}
+svg{display:block;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
+.kpis b{display:block;font:800 26px/1.2 Montserrat,"Segoe UI",sans-serif}
+.kpis span,.dim{color:var(--dim);font-size:14px}
+section{padding-block:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 40px}
+.br{display:grid;grid-template-columns:minmax(154px,1.5fr) 1fr 84px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.br small{display:block;color:var(--dim);font-size:13px}
+.br>b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tr{position:relative;height:14px;background:linear-gradient(var(--line),var(--line)) 50%/1px 100% no-repeat}
+.tr i{position:absolute;top:1px;height:12px;min-width:2px}
+.tr .p{left:50%;background:var(--win);border-radius:0 4px 4px 0}.tr .n{right:50%;background:var(--loss);border-radius:4px 0 0 4px}
+.pos{color:var(--wint)}.neg{color:var(--losst)}
+.split{display:flex;gap:2px;height:30px;margin:12px 0 8px}.split i{border-radius:4px;min-width:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:14px}
+th,td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 9px;border-radius:6px;background:#2563eb45;color:#fff;font-weight:600;font-size:14px;margin:2px 4px 2px 0}
+.tag.Win{background:#15803d}.tag.Loss{background:#b91c1c}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.gal>button{padding:0;border-radius:16px;font-weight:500;color:var(--txt);text-align:left;overflow:hidden;display:flex;flex-direction:column}
+.gal .im{height:150px;width:100%;background:#060b1f;display:grid;place-items:center;color:var(--dim);font-size:14px;overflow:hidden}
+.gal img{width:100%;height:150px;object-fit:cover}.gal .tx{padding:12px 14px;width:100%}
+.gbox{margin-top:22px;display:grid;gap:10px}.gbox p{max-width:70ch}.gbox a,.empty .about a{color:var(--sky)}.gbox .row{margin-top:4px}.gerr{color:var(--losst)}button.goog{background:#fff;color:#1f1f1f;border-color:#fff;display:inline-flex;align-items:center;gap:12px}button.goog svg{flex:none;width:20px;height:20px}button.goog span{white-space:nowrap}button.goog:hover{border-color:var(--sky)}button:disabled{opacity:.6;cursor:default}
+.steps{list-style:none;counter-reset:s;margin:24px 0;padding:0;display:grid;gap:14px;max-width:440px;text-align:left}.steps li{counter-increment:s;display:flex;gap:14px;align-items:center}.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;background:#2563eb;color:#fff;font-weight:800}.guide #nav,.guide #new,.guide #eye,.guide #gear,.guide #foot{display:none}a.btn{display:inline-block;padding:11px 20px;border-radius:99px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}
+.mnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.mnav h1{min-width:8.6em;text-align:center}.mnav.wnav h1{min-width:4em}.mpl{display:grid;justify-items:end;gap:3px;font-size:14px}.mpl .fig{font-size:clamp(28px,4vw,36px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.15fr);gap:4px}
+.cal>span{font-size:13px;color:var(--dim);text-align:center;padding:4px 0}
+.cal button,.cal div{background:#0a122e99;font-weight:600;color:var(--txt);min-height:clamp(62px,9vw,112px);padding:7px;border-radius:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;overflow:hidden;border:1px solid var(--line)}
+.cal div.wk{margin-left:10px;padding:10px 12px;background:#101b40;border-color:#93c5fd40;justify-content:center;align-items:flex-start;gap:5px}.wk .dg{padding:2px 9px;border-radius:99px;background:#2563eb45;color:#fff;font-size:12px}.cal small{line-height:1.35}.cal .wr{color:#ffffffc7;white-space:nowrap}.cal i{font-style:normal}
+.cal .out{opacity:.4}.cal .Win{background:#14532d}.cal .Loss{background:#7f1d1d}.cal .sel{outline:2px solid var(--sky)}
+.cal b{font-size:clamp(13px,1.7vw,17px);font-variant-numeric:tabular-nums}.cal .now em{color:var(--sky);font-weight:600}.cal em{font-style:normal}.dn{display:inline-block;width:7px;height:7px;border-radius:9px;background:var(--sky);margin-left:6px;vertical-align:middle}
+.task{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.task input:not([type=checkbox]){border:0;background:none;padding-inline:0;border-radius:0}
+.task button{border:0;font-weight:500;background:none;color:var(--dim);padding:0 10px}
+.task.done input[type=text]{text-decoration:line-through;color:var(--dim)}
+label.f{display:block}label.f>span,.lab{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}
+.empty{padding-block:48px}.empty p{max-width:56ch}.empty h2{margin-bottom:8px}.empty .row{margin-top:18px}
+dialog{border:1px solid var(--line);padding:0;background:#070c22;color:var(--txt);width:min(860px,100%);max-width:100%;max-height:100dvh;border-radius:18px}
+dialog::backdrop{background:#000a}
+dialog form{padding:0 max(16px,3vw)}
+.dh,.df{position:sticky;background:#070c22;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;z-index:2}
+.dh{top:0;border-bottom:1px solid var(--line)}.df{bottom:0;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;padding-block:18px}
+.fg>*{grid-column:span 6}.fg>.s2{grid-column:span 2}.fg>.s3{grid-column:span 3}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:0 13px;min-height:44px;background:none}
+.chips button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#93c5fd;font-weight:700}
+.chips input{width:120px;border-style:dashed}
+.acn{display:flex;gap:8px;align-items:center;margin-top:10px}.acn>span{min-width:90px;font-weight:600;overflow-wrap:anywhere}.acn button{width:44px;padding:0;font-size:20px;flex:none}.acn input{width:72px;text-align:center}.act{margin-top:14px;max-width:270px}[hidden]{display:none!important}.nk{display:block;color:var(--dim);font-size:13px;font-weight:500}
+.in{padding:10px 0;border-top:1px solid var(--line);flex-wrap:nowrap}.in>:first-child{min-width:0;overflow-wrap:anywhere}.in>b{flex:none;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}h2+.in{margin-top:14px}
+.card{background:#0a122ecc;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;display:flex;flex-direction:column}
+.dash{padding-block:20px;display:grid;gap:16px}.dash>div{display:grid;gap:16px}.c4{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.c21{grid-template-columns:2fr 1fr}.dash>.cb{display:block;columns:340px;column-gap:16px}.cb .card{break-inside:avoid;margin-bottom:16px}
+.stat{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.stat .fig{display:block;font-size:28px;margin-top:6px;white-space:nowrap}.stat .g{flex:none;width:112px;display:grid;justify-items:center}.stat .split{width:100%}.stat svg{width:auto}
+.leg{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:13px;font-weight:600;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hx{max-width:360px;margin:8px auto;overflow:visible}.ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}.card>p{margin:0 0 14px}.ft .fig{font-size:30px}
+.scl{flex:1}.scl>i{display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,#2563eb,#93c5fd)}.scl{background:linear-gradient(var(--line),var(--line)) 0 0/100% 10px no-repeat;border-radius:9px}.scl div{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
+.hm{display:grid;gap:4px;margin:16px 0 12px;align-items:center}.hm span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:visible}.hm i{aspect-ratio:1;border-radius:4px;border:1px solid var(--line)}.hm .no{border-color:transparent}.hm .td{outline:2px solid #fff;outline-offset:1px}
+.lgd{gap:5px;font-size:13px;color:var(--dim);margin-bottom:14px}.lgd i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}.lgd span:first-child{margin-right:4px}.lgd span:last-child{margin-left:4px}
+i.q0{background:#7f1d1d}i.q1{background:#1e3a8a}i.q2{background:#1d4ed8}i.q3{background:#3b82f6}i.q4{background:#93c5fd}.hm i[class^=q]{border-color:transparent}
+.btn{border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;font-weight:600;color:var(--ink);text-decoration:none}.btn:hover{border-color:var(--sky)}
+@media(max-width:900px){.c21{grid-template-columns:minmax(0,1fr)}}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.slot{border:1px dashed var(--line);border-radius:8px;min-height:120px;display:grid;place-items:center;text-align:center;overflow:hidden;position:relative;color:var(--dim);font-size:14px;cursor:pointer;padding:8px}
+.slot:focus-within{outline:2px solid var(--sky)}
+.slot input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.slot img{width:100%;border-radius:4px}
+.bar{background:#1d3a8a;color:#fff;padding:10px 0;font-size:15px}.upd{background:#2563eb}.upd span{flex:1 1 260px}.upd button{background:#fff;color:#0b1a44;border-color:#fff}
+#tip{position:fixed;pointer-events:none;background:#0a122e;border:1px solid #93c5fd66;color:#fff;padding:7px 10px;border-radius:6px;font-size:14px;z-index:20;display:none;white-space:pre-line}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#0b1a44;font-weight:600;border-radius:99px;padding:6px 8px 6px 16px;display:none;gap:12px;align-items:center;z-index:30;max-width:calc(100% - 32px)}
+#toast button{background:none;border:0;color:#1d4ed8;font-weight:800}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-block:22px 34px;font-size:14px;color:var(--dim)}footer a{color:#fff;font-weight:800;text-decoration:none}
+@media(max-width:900px){.mpl{justify-items:start}.cal .wr i{display:none}.cal div.wk{margin-left:4px;padding:6px}header .w{flex-wrap:wrap}nav{order:3;flex-basis:100%}.lock{flex:1}}
+@media(max-width:600px){.mnav{gap:8px}.mnav h1{font-size:24px;min-width:8.4em}.mpl{justify-items:start}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis b{font-size:22px}.fg>.s2{grid-column:span 3}.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal .wk{display:none}.cal button{padding:4px}.cal b{font-size:13px;letter-spacing:-.03em}.cal small{display:none}
+dialog{height:100dvh;border-radius:0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
+:root{--mark:url(data:image/png;base64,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)}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="lock" href="#dashboard"><i class="logo"></i><span>Trading journal</span></a><nav id="nav" aria-label="Sider"></nav><button class="pri" id="new">Ny trade</button><button class="gear" id="eye" data-a="hide"></button><a class="gear" id="gear" href="#settings" aria-label="Indstillinger" title="Indstillinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></a></div></header>
+<div id="bar"></div>
+<main id="main"><div class="w empty"><h1>Trading journal</h1><p class="dim">Henter dine trades.</p></div></main>
+<footer><div class="w row sp"><span id="foot"></span><span id="ver"></span><span>Resultater varierer, trading indebærer risiko. <a href="https://natrading.dk" target="_blank" rel="noopener">natrading.dk</a></span></div></footer>
+<dialog id="dlg"></dialog>
+<div id="tip"></div><div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),dlg=$('dlg');
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c||1)};
+const today=()=>ds(new Date());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const mon=s=>addD(s,-((pd(s).getDay()+6)%7));
+const fd=(s,o={day:'numeric',month:'short'})=>s?pd(s).toLocaleDateString('da-DK',o):'';
+const isoW=s=>{const d=pd(addD(mon(s),3)),j=new Date(d.getFullYear(),0,1);return Math.floor((Math.round((d-j)/864e5))/7)+1};
+const N=v=>v===''||v==null||!isFinite(v)?null:+v;
+const money=(v,sign=1)=>{if(U.hide)return'$•••';const a=Math.abs(v||0);return(v<0?'−\u2060':sign&&v>0?'+':'')+'$'+a.toLocaleString('da-DK',{minimumFractionDigits:a%1?2:0,maximumFractionDigits:2})};
+const short=v=>{if(U.hide)return'•••';const a=Math.abs(v);return(v<0?'−':v>0?'+':'')+(a>=1000?(a/1000).toFixed(a>=1e4?0:1).replace('.0','').replace('.',',')+'k':Math.round(a))};
+const rr=v=>v==null?'':(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2).replace('.',',')+'R';
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const WD=['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
+const wd=s=>WD[(pd(s).getDay()+6)%7];
+
+const OPT={symbol:['NQ','ES','MNQ','MES'],direction:['Long','Short'],session:['Asia','London','Premarket','New York AM','New York PM'],
+ entrytf:['15s','30s','1m','2m','3m','5m','15m','1h'],setup:['Judas Swing','Reversal','Continuation'],grade:['A+','A','B','C'],result:['Win','Loss','BE'],
+ account:['Funded','Eval','Live'],confluences:['SMT','Delivery fra PDA','OTE','PO3','Liquidity Sweep','DOL'],
+ dol:['PDL/PDH','9:30 Wick','Sessions Liquidity','NWOG/NDOG','Untapped FVG','LRLR','EQH/EQL','1HR/4HR Swing','PWL/PWH','No Wick Candle','Data Wick','Weekly/Daily Low/High'],
+ emotion:['Fokuseret','Rolig','Confident','Nervøs','FOMO','Frustreret','Træt'],market:['Trending','Ranging','Reversing','Lav Volatilitet','Høj Volatilitet'],
+ mistakes:['Gik ind for tidligt','Flyttede stop loss','For stor position','Revenge trade','Overtrading','Intet setup','Lukkede for tidligt'],
+ size:['25K','50K','100K','150K'],status:['Aktiv','Bestået','Payout','Tabt']};
+const FORM={
+ trades:[['date','Dato','date',2],['time','Tidspunkt','time',2],['name','Navn (valgfrit)','text',2],['symbol','Marked','pick'],['direction','Retning','pick',3],['result','Resultat','pick',3],
+  ['pnl','P&L i $','number',2],['rr','Resultat i R','number',2],['riskusd','Risiko i $','number',2],['account','Konti','accts'],
+  ['session','Session','pick'],['entrytf','Entry TF','pick'],['setup','Setup','pick'],['grade','Karakter','pick'],
+  ['confluences','Confluences','multi'],['dol','DOL','multi'],['rules','Jeg fulgte mine regler','check'],
+  ['mistakes','Fejl','multi'],['emotion','Følelser','pick'],['market','Markedsforhold','pick'],
+  ['htf','Higher timeframe (HTF)','img',2],['mtf','Mid timeframe (MTF)','img',2],['ltf','Lower timeframe (LTF)','img',2],
+  ['notes','Noter og refleksion','area'],['improve','Én ting jeg gør bedre næste gang','area']],
+ expenses:[['firm','Propfirm eller udgift','text',3],['date','Købsdato','date',3],['size','Kontostørrelse','pick'],['status','Status','pick'],['cost','Pris i $','number',3],['payout','Modtagne payouts i $','number',3]]};
+const FIXED=['direction','result'];
+// sections whose choices each person can change under Indstillinger; stored in settings/main as lists
+const CUST=[['setup','Setup'],['confluences','Confluences'],['dol','DOL'],['symbol','Marked']];
+const cleanList=l=>[...new Set(l.filter(v=>typeof v==='string').map(v=>v.trim().slice(0,60)).filter(Boolean))].slice(0,100);
+
+/* ---------- data ---------- */
+// items: the removed Lister page; still loaded so old lists stay in backups
+const COLS=['trades','weeks','days','expenses','items','settings'];
+const D={},ok={};COLS.forEach(c=>{D[c]=new Map();ok[c]=false});
+let db=null,assets=null,dl=null,mode='load',demo=null,late=false;
+const queue={},busy={};
+function write(path,data){ // one write at a time per document, newest wins
+  queue[path]=data;
+  if(!busy[path])busy[path]=(async()=>{try{while(path in queue){const x=queue[path];delete queue[path];const r=db.doc(path);if(x===null)await r.delete();else await r.set(x)}}finally{delete busy[path]}})();
+  return busy[path];
+}
+async function save(col,id,data){
+  if(demo)return;
+  if(!db){if(mode!=='temp')throw{message:'Din journal er ved at blive hentet. Prøv igen om lidt.'};data===null?D[col].delete(id):D[col].set(id,data);return}
+  await write(col+'/'+id,data);
+  data===null?D[col].delete(id):D[col].set(id,data);
+}
+let local=null;const urls=new Map();
+// the Windows app hosts this page in WebView2; everywhere else host is undefined
+const host=window.chrome?.webview;
+// the web version (Mac, iPhone) carries its version number in a meta tag; sw.js keeps it offline and brings updates
+const web=document.querySelector('meta[name=tj-web]')?.content,inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let inst=null,reg=null,later=false,stay=false;
+let changed=false,bt,upd=null;
+const touched=()=>{if(!host)return;changed=true;clearTimeout(bt);bt=setTimeout(()=>autoBackup().catch(()=>{}),15000)};
+const idb=(store,m,f)=>new Promise((res,rej)=>{const t=local.transaction(store,m),q=f(t.objectStore(store));t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error||{message:'Browseren har ikke mere plads.'})});
+const openLocal=()=>new Promise((res,rej)=>{const q=indexedDB.open('na-trading-journal',1);q.onupgradeneeded=()=>{q.result.createObjectStore('docs');q.result.createObjectStore('img')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function readLocal(){
+  for(const c of COLS)D[c].clear();
+  const[k,v,ik,iv]=await Promise.all([idb('docs','readonly',s=>s.getAllKeys()),idb('docs','readonly',s=>s.getAll()),idb('img','readonly',s=>s.getAllKeys()),idb('img','readonly',s=>s.getAll())]);
+  k.forEach((p,i)=>{const j=p.indexOf('/');D[p.slice(0,j)]?.set(p.slice(j+1),v[i])});ik.forEach((p,i)=>{if(!urls.has(p))urls.set(p,URL.createObjectURL(iv[i]))});W=null;
+}
+async function startLocal(){
+  local=await openLocal();await readLocal();navigator.storage?.persist?.().catch(()=>{});
+  db={doc:p=>({set:async d=>{await idb('docs','readwrite',s=>s.put(d,p));touched();stamp(p)},delete:async()=>{await idb('docs','readwrite',s=>s.delete(p));touched();stamp(p)}})};
+  assets={upload:async f=>{const id=uid();await idb('img','readwrite',s=>s.put(f,id));urls.set(id,URL.createObjectURL(f));return{id}}};
+  dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
+  COLS.forEach(c=>ok[c]=true);mode='on';
+}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function pack(){
+  flushAll();await Promise.all(Object.values(busy));
+  const ik=await idb('img','readonly',s=>s.getAllKeys()),iv=await idb('img','readonly',s=>s.getAll()),img={};
+  for(let i=0;i<ik.length;i++)img[ik[i]]=await b64(iv[i]);
+  return JSON.stringify({app:'na-trading-journal',v:1,docs:Object.fromEntries(COLS.flatMap(c=>[...D[c]].map(([i,d])=>[c+'/'+i,d]))),img});
+}
+async function autoBackup(){clearTimeout(bt);if(!COLS.some(c=>D[c].size)){changed=false;return}const x=await pack();changed=false;host.postMessage('backup\n'+x)}
+host?.addEventListener('message',async ev=>{
+  if(gmsg(ev.data))return;
+  if(ev.data==='backup-ok'){try{localStorage.tjb=today()}catch{}foot()}
+  else if(ev.data==='backup-failed')toast('Automatisk backup mislykkedes');
+  else if(ev.data.startsWith('version\n'))$('ver').innerHTML='Version '+e(ev.data.slice(8))+' <button class="link" data-a="check">Søg efter opdatering</button>';
+  else if(ev.data.startsWith('update\n')){const[,v,...n]=ev.data.split('\n');if(upd?.v!==v)upd={v,n:n.join(' ')};bar()}
+  else if(ev.data==='update-none')toast('Du har den nyeste version');
+  else if(ev.data==='update-offline')toast('Kunne ikke søge efter opdatering. Tjek din forbindelse.');
+  else if(ev.data==='update-failed'){if(upd)upd.busy=false;bar();toast('Opdateringen kunne ikke hentes. Prøv igen om lidt.')}
+  else if(ev.data==='closing'){
+    if(ed&&ed.dirty&&!ed.ro){if(upd)upd.busy=false;bar();$('err').textContent='Gem eller luk traden, før du lukker programmet.';$('err').scrollIntoView({block:'center'});host.postMessage('stay');return}
+    try{flushAll();await Promise.all(Object.values(busy));if(gs.dirty)await Promise.race([sync(false,true),new Promise(r=>setTimeout(r,4000))]);if(changed)await autoBackup()}catch{}
+    host.postMessage('closed');
+  }
+});
+async function backup(){
+  await dl.save({filename:'na-journal-backup-'+today()+'.json',data:await pack()});
+  try{localStorage.tjb=today()}catch{}foot();if(web)bar();
+}
+// a backup file can come from anyone: keep only what the journal itself could have written, null = drop it
+function clean(path,d){
+  const[c,id,x]=path.split('/'),day=/^\d{4}-\d\d-\d\d$/,S=v=>typeof v==='object'?'':String(v).slice(0,20000),o={};
+  if(x!==undefined||!COLS.includes(c)||!/^[\w-]{1,64}$/.test(id||'')||!d||typeof d!=='object'||Array.isArray(d))return null;
+  if(c==='settings'){
+    if(id!=='main')return null;o.start=N(typeof d.start==='object'?null:d.start);
+    const l={};for(const[k]of CUST)if(Array.isArray(d.lists?.[k]))l[k]=cleanList(d.lists[k]);if(Object.keys(l).length)o.lists=l;return o;
+  }
+  if(c==='days'){if(!day.test(id)||isNaN(pd(id)))return null;for(const k of['plan','note'])if(d[k]!=null)o[k]=S(d[k]);return o}
+  if(c==='weeks'){
+    if(!day.test(id))return null;
+    for(const k of['intention','affirmation','good','fix','next'])if(d[k]!=null)o[k]=S(d[k]);
+    for(const k of['priorities','reminders','d0','d1','d2','d3','d4','d5','d6'])if(Array.isArray(d[k]))o[k]=d[k].filter(t=>t&&typeof t==='object').slice(0,500).map(t=>({t:S(t.t??''),d:!!t.d}));
+    return o;
+  }
+  const T=Object.fromEntries((FORM[c]||[]).map(f=>[f[0],f[2]]));if(c==='trades'){T.total='number';if(Array.isArray(d.accts))o.accts=d.accts.filter(z=>z&&typeof z==='object'&&typeof z.a==='string'&&z.a).slice(0,50).map(z=>({a:S(z.a),n:cnt(typeof z.n==='object'?1:z.n)}))}
+  for(const[k,v]of Object.entries(d)){
+    if(v==null||!/^[a-z]\w{0,30}$/i.test(k)||k==='id'||k==='accts')continue;const y=T[k];
+    if(y==='multi')o[k]=(Array.isArray(v)?v:[v]).filter(z=>typeof z==='string').slice(0,100).map(S);
+    else if(y==='number'||k==='created')o[k]=typeof v==='object'?null:N(v);
+    else if(y==='check')o[k]=!!v;
+    else if(y)o[k]=S(v);
+    else if(typeof v!=='object')o[k]=typeof v==='string'?S(v):v;
+  }
+  return c==='items'||day.test(o.date)&&!isNaN(pd(o.date))?o:null;
+}
+async function restore(f){
+  try{
+    const x=JSON.parse(await f.text());if(x.app!=='na-trading-journal'||!x.docs)throw 0;
+    const im=[];for(const[k,u]of Object.entries(x.img||{})){const m=/^data:(image\/(?:png|jpeg|webp|gif));base64,(.*)$/.exec(u);if(m&&/^[\w-]{1,64}$/.test(k))im.push([k,new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})])}
+    const ds_=Object.entries(x.docs).map(([k,d])=>[k,clean(k,d)]).filter(a=>a[1]);if(!ds_.length&&Object.keys(x.docs).length)throw 0;
+    await idb('img','readwrite',s=>{let q;for(const[k,b]of im)q=s.put(b,k);return q||{}});
+    await idb('docs','readwrite',s=>{let q;for(const[k,d]of ds_)q=s.put(d,k);return q||{}});
+    await readLocal();touched();for(const[k]of ds_)stamp(k);render();toast('Backup indlæst');
+  }catch(e){toast(e?.message&&!(e instanceof SyntaxError)?'Ikke indlæst: '+e.message:'Filen er ikke en backup fra denne journal')}
+}
+function foot(){
+  let b='';try{b=localStorage.tjb||''}catch{}
+  $('foot').innerHTML=local?`Dine trades ligger ${gs.in?'i dit Google Drev og':meta?.acct?'':'kun'} ${host?'på denne computer':web&&inApp()?'på denne enhed':'i denne browser'}. ${host?'Der tages automatisk backup. ':''}${b?'Seneste backup: '+fd(b,{day:'numeric',month:'long'})+'.':'Du har ingen backup endnu.'}<br><button class="link" data-a="backup">Hent backup</button> <button class="link" data-a="restore">Indlæs backup</button>${host?' <button class="link" data-a="folder">Åbn backup-mappe</button>':''}<input type="file" id="rf" accept=".json,application/json" hidden>`:'';
+}
+const quiet=p=>p.catch(x=>toast('Ikke gemt: '+(x?.message||'ingen forbindelse')));
+const all=c=>demo?(demo[c]||[]):[...D[c]].map(([id,d])=>({...d,...(d.account==='Privat'?{account:'Live'}:{}),id}));
+const key=t=>(t.date||'')+(t.time||'')+String(t.created||'').padStart(15,'0');
+// copy trading: a trade is stored as it was on one account, plus the accounts it was copied to. trades() gives the total.
+const cnt=n=>Math.max(1,Math.min(99,Math.round(N(n)||1)));
+const acOf=t=>Array.isArray(t.accts)&&t.accts.length?t.accts:t.account?[{a:t.account,n:1}]:[];
+const nOf=l=>l.reduce((s,x)=>s+cnt(x.n),0)||1;
+const neg=(d,v)=>d.result==='Loss'?-Math.abs(v):v;
+const totOf=t=>{const n=nOf(acOf(t));return n>1?t.total??(t.pnl==null?null:+(t.pnl*n).toFixed(2)):t.pnl};
+const trades=()=>all('trades').map(t=>{const ac=acOf(t);return{...t,ac,nk:nOf(ac),pnl:totOf(t)}}).sort((a,b)=>key(a)<key(b)?-1:1).map((t,i,a)=>{t.no=i&&a[i-1].date===t.date?a[i-1].no+1:1;return t});
+const share=(t,a)=>{const ac=t.ac.filter(x=>x.a===a),n=nOf(ac);return{...t,ac,nk:n,pnl:t.pnl==null?t.pnl:+(t.pnl*n/t.nk).toFixed(2)}};
+const many=t=>t.nk>1?t.nk+' konti':'';
+const tname=t=>t.name||[t.symbol,t.direction].filter(Boolean).join(' ')||wd(t.date);
+// choices that used to be built in: still shown on trades that have them, no longer offered
+const OLD={setup:['NA Modellen','Judas swing','PO3','FVG','Order block'],confluences:['HTF bias','Draw on liquidity','15m gap','Liquidity sweep','Inverse FVG','Displacement','Kill zone'],market:['Trend','Range','Choppy','Nyheder']};
+const own=k=>{const l=CUST.some(c=>c[0]===k)&&D.settings.get('main')?.lists?.[k];return Array.isArray(l)?l:null};
+const picks=k=>own(k)||opts(k); // offered in the trade form; opts also has everything used in trades, for filters
+async function setMain(x){
+  if(!ok.settings&&mode!=='temp')throw{message:'Dine indstillinger er ved at blive hentet. Prøv igen om lidt.'};
+  await save('settings','main',{...(D.settings.get('main')||{}),...x});
+}
+async function setList(k,l){
+  const a={...(D.settings.get('main')?.lists||{})};if(l)a[k]=cleanList(l);else delete a[k];
+  await setMain({lists:a});if(U.symbol&&!opts('symbol').includes(U.symbol)){U.symbol='';keep()}
+}
+async function addOpt(k,v){
+  v=v.trim().slice(0,60);if(!v)return;const l=picks(k);if(l.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Det valg findes allerede');return}
+  await setList(k,[...l,v]);render();$('sa-'+k)?.focus();
+}
+// a renamed choice is renamed in the trades too, so its statistics stay together
+async function renameOpt(k,i,v){
+  const l=[...picks(k)],old=l[i];v=v.trim().slice(0,60);
+  if(!v||v===old){render();return}
+  if(opts(k).some(x=>x!==old&&x.toLowerCase()===v.toLowerCase())){render();toast('Det valg findes allerede');return}
+  for(const[id,d]of[...D.trades]){const x=d[k];if(Array.isArray(x)?x.includes(old):x===old)await save('trades',id,{...d,[k]:Array.isArray(x)?x.map(y=>y===old?v:y):v})}
+  if(k==='symbol'&&U.symbol===old){U.symbol=v;keep()}
+  l[i]=v;await setList(k,l);render();toast('Omdøbt');
+}
+const opts=k=>[...new Set([...(own(k)||OPT[k]||[]),...all(k==='size'||k==='status'?'expenses':'trades').flatMap(t=>k==='account'?acOf(t).map(x=>x.a):t[k]||[]).filter(v=>!OLD[k]?.includes(v))])];
+
+function stats(ts){
+  const w=ts.filter(t=>t.result==='Win'),l=ts.filter(t=>t.result==='Loss'),sum=a=>a.reduce((s,t)=>s+(t.pnl||0),0);
+  let eq=0,pk=0,dd=0,run=0,best=0,worst=0;
+  for(const t of ts){eq+=t.pnl||0;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);
+    if(t.result==='Win')run=run>0?run+1:1;else if(t.result==='Loss')run=run<0?run-1:-1;best=Math.max(best,run);worst=Math.min(worst,run)}
+  const r=ts.filter(t=>t.rr!=null),gp=ts.reduce((s,t)=>s+Math.max(0,t.pnl||0),0),gl=-ts.reduce((s,t)=>s+Math.min(0,t.pnl||0),0);
+  return{n:ts.length,w:w.length,l:l.length,be:ts.filter(t=>t.result==='BE').length,pnl:sum(ts),wr:w.length+l.length?w.length/(w.length+l.length)*100:null,
+    r:r.length?r.reduce((s,t)=>s+t.rr,0)/r.length:null,rt:r.reduce((s,t)=>s+t.rr,0),pf:gl?gp/gl:null,gp,gl,ex:ts.length?sum(ts)/ts.length:null,dd,run,best,worst:-worst,
+    aw:w.length?sum(w)/w.length:null,al:l.length?sum(l)/l.length:null,ra:ts.length?ts.filter(t=>t.rules).length/ts.length*100:null};
+}
+
+/* ---------- pages ---------- */
+const PAGES=[['dashboard','Overblik'],['trades','Trades'],['calendar','Kalender'],['week','Uge'],['expenses','Udgifter']];
+const U={period:'all',account:'',symbol:'',unit:'$',by:'week',q:'',res:'',group:'',view:'table',sort:'new'};
+try{Object.assign(U,JSON.parse(localStorage.tj||'{}'),{q:''})}catch{}
+if(U.res==='todo')U.res='';if(U.account==='Privat')U.account='Live';
+const keep=()=>{try{localStorage.tj=JSON.stringify(U)}catch{}};
+let page='dashboard',cal=today().slice(0,7),sel=today(),wk=mon(today()),charts=[];
+const sel_=(id,label,v,os)=>`<select id="${id}" aria-label="${label}">${os.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${e(a)}"${a===v?' selected':''}>${e(b)}</option>`}).join('')}</select>`;
+
+// only the Windows app backs up by itself, so the web version asks every 14 days
+function remind(){
+  if(!web||later||!local||D.trades.size<5)return false;let b='';try{b=localStorage.tjb||''}catch{}
+  return(b||[...D.trades.values()].reduce((m,t)=>t.created&&t.created<m?t.created:m,Date.now()))<=(b?addD(today(),-14):Date.now()-12096e5);
+}
+function bar(){
+  $('bar').innerHTML=(upd?`<div class="bar upd"><div class="w row sp"><span><b>Version ${e(upd.v)} er klar.</b> ${e(upd.n)}</span><button data-a="update"${upd.busy?' disabled':''}>${upd.busy?'Henter opdatering':'Opdater'}</button></div></div>`:'')+(demo?'<div class="bar"><div class="w row sp"><span>Eksempel-trades. Intet af det her bliver gemt.</span><button data-a="demo-off">Tilbage til min journal</button></div></div>'
+    :mode==='temp'?'<div class="bar"><div class="w">Der kan ikke gemmes her, så det du skriver forsvinder, når du lukker siden.</div></div>'
+    :gs.in&&gs.need&&!gs.hid?'<div class="bar"><div class="w row sp"><span>Bekræft din Google-konto for at synkronisere.</span><span class="row"><button data-a="g-sync">Synkroniser</button><button data-a="g-hide">Ikke nu</button></span></div></div>'
+    :remind()?'<div class="bar"><div class="w row sp"><span>Det er tid til en backup af dine trades.</span><span class="row"><button data-a="backup">Hent backup</button><button data-a="later">Ikke nu</button></span></div></div>'
+    :late?'<div class="bar"><div class="w">Kan ikke hente dine data endnu. Det du ser, kan være forældet.</div></div>':'');
+}
+// Safari keeps a Dock app's data apart from the browser's, so trades must be logged in the installed app from the start
+function guide(){
+  const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,mac=!ios&&/Macintosh/.test(ua),saf=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|Firefox|CriOS|FxiOS/.test(ua),win=/Windows/.test(ua);
+  const st=inst?null:ios?['Tryk på Del-knappen i Safari.','Vælg <b>Føj til hjemmeskærm</b>, og tryk Tilføj.','Åbn journalen fra din hjemmeskærm.']:mac&&saf?['Vælg <b>Arkiv</b> i menulinjen øverst på skærmen.','Vælg <b>Føj til Dock</b>, og tryk Tilføj.','Luk Safari, og åbn journalen fra din Dock.']:mac?['Åbn denne side i Safari.','Vælg <b>Arkiv</b> og så <b>Føj til Dock</b>.','Åbn journalen fra din Dock.']:null;
+  return`<div class="w empty"><h1>Hent din trading journal</h1><p style="margin-top:12px">${st?'Det tager under et minut, og så ligger den som et program med sit eget ikon.':inst?'Den får sit eget ikon og vindue og virker også uden internet.':win?'Til Windows findes journalen som et program.':'Du kan bruge journalen her i browseren.'}</p>${st?`<ol class="steps">${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${mac?'<p class="dim">Kræver macOS Sonoma (14) eller nyere.</p>':''}`:''}<div class="row">${inst?'<button class="pri" data-a="install">Installer</button>':win?'<a class="btn" href="https://github.com/ChefenAZ/na-trading-journal/releases/latest" target="_blank" rel="noopener">Hent til Windows</a>':''}<button${st||inst||win?' class="link"':' class="pri"'} data-a="stay">${st||inst||win?'Brug den i browseren i stedet':'Åbn journalen'}</button></div><p class="dim about" style="margin-top:28px"><a href="om.html">Om journalen</a> · <a href="privatliv.html">Dine data</a></p></div>`;
+}
+function render(){
+  page=[...PAGES,['settings']].some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard';
+  $('nav').innerHTML=PAGES.map(([a,b])=>`<a href="#${a}"${a===page?' aria-current="page"':''}>${b}</a>`).join('');$('eye').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${U.hide?'<path d="M4 20 20 4"/>':''}</svg>`;$('eye').title=U.hide?'Vis beløb':'Skjul beløb';$('eye').setAttribute('aria-label',$('eye').title);$('eye').setAttribute('aria-pressed',!!U.hide);
+  $('gear').setAttribute('aria-current',page==='settings'?'page':'false');
+  const g=web&&!stay&&!inApp();document.body.classList.toggle('guide',!!g);if(g){$('bar').innerHTML='';charts=[];main.innerHTML=guide();return}
+  bar();
+  if(!demo&&mode==='load'){return}
+  charts=[];main.innerHTML=VIEW[page]();charts.forEach(f=>f());
+}
+const noTrades=()=>`<div class="w empty"><h1>Log din første trade</h1><p style="margin-top:12px">Så bygger journalen selv din equity-kurve, win rate og statistik over, hvad der tjener og koster dig penge.</p><div class="row"><button class="pri" data-a="new">Log trade</button><button data-a="demo">Se den med eksempel-trades</button></div></div>`;
+const PER=[['all','Hele perioden'],['week','Denne uge'],['month','Denne måned'],['30','Seneste 30 dage'],['90','Seneste 90 dage'],['year','I år']];
+function filtered(){
+  const t=today(),from={all:'',week:mon(t),month:t.slice(0,8)+'01',30:addD(t,-29),90:addD(t,-89),year:t.slice(0,4)+'-01-01'}[U.period]||'';
+  return trades().filter(x=>x.date>=from&&(!U.account||x.ac.some(y=>y.a===U.account))&&(!U.symbol||x.symbol===U.symbol)).map(x=>U.account?share(x,U.account):x);
+}
+const half=x=>{const m=/^(\d\d):(\d\d)/.exec(x||'');if(!m)return'';const h=+m[1],l=+m[2]>29;return m[1]+(l?':30-':':00-')+(l?p2((h+1)%24)+':00':m[1]+':30')};
+const DIM=[['Setup','setup'],['Entry TF','entrytf'],['DOL','dol'],['Session','session'],['Marked','symbol'],['Ugedag',t=>wd(t.date)],['Tidspunkt',t=>half(t.time)],['Trade nr. på dagen',t=>t.no>3?'4. trade eller senere':t.no+'. trade'],['Karakter','grade'],['Retning','direction'],['Regler',t=>t.rules?'Fulgt':'Brudt'],['Følelser','emotion'],['Markedsforhold','market'],['Confluences','confluences'],['Fejl','mistakes'],['Konto',t=>t.ac.map(x=>x.a)]];
+function brk(ts,[title,k]){
+  const m=new Map();
+  for(const t of ts)for(const v of[].concat((typeof k==='function'?k(t):t[k])||[])){if(!m.has(v))m.set(v,[]);m.get(v).push(title==='Konto'?share(t,v):t)}
+  if(!m.size)return'';
+  let rows=[...m].map(([v,a])=>({v,s:stats(a)}));
+  rows.sort(title==='Ugedag'?(a,b)=>WD.indexOf(a.v)-WD.indexOf(b.v):title==='Tidspunkt'||title.startsWith('Trade nr')?(a,b)=>a.v<b.v?-1:1:(a,b)=>b.s.pnl-a.s.pnl);
+  const mx=Math.max(1,...rows.map(r=>Math.abs(r.s.pnl)));
+  return`<div class="card"><h3 style="margin-bottom:10px">${title}</h3>${rows.map(({v,s})=>`<div class="br"><div>${e(v)}<small>${s.n} trade${s.n===1?'':'s'}${s.wr==null?'':', '+Math.round(s.wr)+' % vundet'}</small></div><div class="tr"><i class="${s.pnl<0?'n':'p'}" style="width:${Math.abs(s.pnl)/mx*50}%"></i></div><b>${money(s.pnl)}</b></div>`).join('')}</div>`;
+}
+function days(ts){
+  const m=new Map();for(const t of ts)m.set(t.date,(m.get(t.date)||0)+(t.pnl||0));
+  const v=[...m],p=v.map(x=>x[1]),w=p.filter(x=>x>0),by=(a,b)=>a[1]>b[1]?a:b;
+  return{n:v.length,w:w.length,l:p.filter(x=>x<0).length,gain:w.reduce((a,b)=>a+b,0),avg:v.length?p.reduce((a,b)=>a+b,0)/v.length:null,best:v.length?v.reduce(by):null,worst:v.length?v.reduce((a,b)=>a[1]<b[1]?a:b):null};
+}
+// six parts, 0-100 each, that count the same. 100 = 60 % win rate, wins twice the size of losses, profit factor 2.5,
+// profit three times the drawdown, best day at most 20 % of the profit, every rule followed
+const NEED=10;
+function score(ts,s){
+  const c=x=>Math.round(Math.max(0,Math.min(1,x))*100),d=days(ts),b=d.gain?d.best[1]/d.gain:1;
+  const a=[['Win rate',c((s.wr||0)/60),'Din win rate trækker mest ned. Vær mere kræsen med, hvilke setups du tager.'],
+   ['Win/loss',s.w?s.al?c(s.aw/-s.al/2):100:0,'Dine wins er små i forhold til dine losses. Kig på dine targets, og hvor du lukker.'],
+   ['Profit factor',s.pf==null?(s.gp?100:0):c((s.pf-.5)/2),'Du taber for meget i forhold til det, du tjener. Find de trades nedenfor, der koster mest.'],
+   ['Drawdown',s.pnl<=0?0:s.dd?c(s.pnl/s.dd/3):100,'Dit drawdown er stort i forhold til din profit. Prøv at sænke risikoen efter et loss.'],
+   ['Stabilitet',c((.6-b)/.4),'En enkelt dag står for en stor del af din profit. Nogle propfirms kræver mere jævne dage.'],
+   ['Disciplin',c((s.ra||0)/100),'Du bryder dine regler for tit. Start med at følge dem på hver eneste trade.']];
+  const low=a.reduce((x,y)=>y[1]<x[1]?y:x);
+  return{v:Math.round(a.reduce((x,y)=>x+y[1],0)/6),a,tip:low[1]>=80?'Stærkt hele vejen rundt. Bliv ved med det, du gør.':low[2]};
+}
+function scoreBox(ts,s){
+  if(s.n<NEED)return`<div class="card"><h2>Trading score</h2><p class="dim" style="margin-top:10px">Log ${NEED-s.n} ${NEED-s.n===1?'trade':'trades'} mere, så får du en score fra 0 til 100 og ser, hvad der trækker den ned.</p></div>`;
+  const x=score(ts,s),P=(i,r)=>{const t=(i*60-90)*Math.PI/180;return[170+Math.cos(t)*r,125+Math.sin(t)*r].map(n=>+n.toFixed(1))},poly=f=>x.a.map((_,i)=>P(i,f(i)).join()).join(' ');
+  return`<div class="card"><h2>Trading score</h2><svg class="hx" viewBox="0 0 340 250" role="img" aria-label="${x.a.map(a=>a[0]+' '+a[1]).join(', ')}">${[1,.66,.33].map(k=>`<polygon points="${poly(()=>85*k)}" fill="none" stroke="var(--line)"/>`).join('')}${x.a.map((_,i)=>`<line x1="170" y1="125" x2="${P(i,85)[0]}" y2="${P(i,85)[1]}" stroke="var(--line)"/>`).join('')}<polygon points="${poly(i=>Math.max(3,x.a[i][1]*.85))}" fill="#3b82f6" fill-opacity=".4" stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"/>${x.a.map((a,i)=>{const[u,v]=P(i,99),an=i%3===0?'middle':i<3?'start':'end';return`<text x="${u}" y="${v+(i===0?-6:i===3?12:0)}" text-anchor="${an}" font-size="13" fill="var(--dim)">${a[0]}<tspan fill="#fff" font-weight="700" ${i%3===0?'dx="5"':`x="${u}" dy="16"`}>${a[1]}</tspan></text>`}).join('')}</svg><p>${x.tip}</p><div class="row ft" style="flex-wrap:nowrap;gap:18px"><div><span class="dim">Din score</span><br><b class="fig" id="score">${x.v}</b></div><div class="scl"><i style="width:${x.v}%"></i><div><span>0</span><span>50</span><span>100</span></div></div></div></div>`;
+}
+// half circle and ring, parts drawn by share with a small gap
+const seg=(ps,d,tag)=>{const t=ps.reduce((a,x)=>a+x[0],0);let o=0;return ps.map(([v,c])=>{if(!v||!t)return'';const l=v/t*100,g=v===t?0:1.6,x=`<${tag} ${d} pathLength="100" fill="none" stroke="var(${c})" stroke-width="9" stroke-dasharray="${Math.max(.8,l-g).toFixed(2)} 200" stroke-dashoffset="${(-o).toFixed(2)}"/>`;o+=l;return x}).join('')||`<${tag} ${d} fill="none" stroke="var(--line)" stroke-width="9"/>`};
+const arc=ps=>`<svg viewBox="0 0 100 54" width="100" height="54" aria-hidden="true">${seg(ps,'d="M6 50A44 44 0 0 1 94 50"','path')}</svg>`;
+const ring=(a,b)=>`<svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true">${seg([[a,'--win'],[b,'--loss']],'cx="37" cy="37" r="31" transform="rotate(-90 37 37)"','circle')}</svg>`;
+// discipline per day: every trade that followed the rules and every finished task in the daily routine counts one point
+function points(d,by){
+  const w=(demo?(d>=mon(today())?demo.week:null):Wk===mon(d)&&W?W:D.weeks.get(mon(d)))||{},k=(w['d'+(pd(d).getDay()+6)%7]||[]).filter(t=>t.t),t=by.get(d)||[];
+  return{n:k.length+t.length,x:k.filter(y=>y.d).length+t.filter(y=>y.rules).length};
+}
+function tracker(){
+  const by=new Map();for(const t of trades()){if(!by.has(t.date))by.set(t.date,[]);by.get(t.date).push(t)}
+  const N_=12,now=today(),first=addD(mon(now),-7*(N_-1)),P=d=>points(d,by),we=[...Array(N_*7)].some((_,i)=>i%7>4&&addD(first,i)<=now&&P(addD(first,i)).n),rows=we?7:5;
+  let h='',m='';
+  for(let r=0;r<rows;r++){h+=`<span>${WD[r].slice(0,3)}</span>`;for(let c=0;c<N_;c++){const d=addD(first,c*7+r);if(d>now){h+='<i class="no"></i>';continue}const p=P(d),v=p.n?p.x/p.n:null;h+=`<i class="${v==null?'':v===0?'q0':'q'+Math.ceil(v*4)}${d===now?' td':''}" title="${fd(d,{weekday:'long',day:'numeric',month:'long'})}: ${v==null?'intet logget':p.x+' af '+p.n+' fulgt'}"></i>`}}
+  for(let c=0;c<N_;c++){const d=addD(first,c*7),show=c===0?+d.slice(8)<20:+d.slice(8)<8;m+=`<span>${show?fd(d,{month:'short'}).replace('.',''):''}</span>`}
+  let run=0;for(let d=now,i=0;i<730;i++,d=addD(d,-1)){const p=P(d);if(!p.n)continue;if(p.x<p.n){if(d===now)continue;break}run++}
+  const t=P(now);
+  return`<div class="card"><div class="row sp"><h2>Disciplin</h2><span class="dim">${run} dag${run===1?'':'e'} i træk</span></div><div class="hm" style="grid-template-columns:34px repeat(${N_},minmax(0,1fr))"><span></span>${m}${h}</div><div class="row lgd"><span>Regler brudt</span><i class="q0"></i><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i><span>Alt fulgt</span></div><p class="dim">Hver trade, der fulgte dine regler, og hver opgave i din daglige rutine tæller med.</p><div class="row sp ft"><div><span class="dim">I dag</span><br><b class="fig">${t.n?t.x+"/"+t.n:"–"}</b></div><a class="btn" href="#week">Dagens rutine</a></div></div>`;
+}
+function insights(ts){
+  const g=(ds_,min)=>ds_.flatMap(([l,k])=>{const m=new Map();for(const t of ts)for(const v of[].concat((typeof k==='function'?k(t):t[k])||[]))m.set(v,[...(m.get(v)||[]),t]);return m.size<2&&min>1?[]:[...m].filter(x=>x[1].length>=min).map(([v,a])=>({l,v,n:a.length,p:a.reduce((x,t)=>x+(t.pnl||0),0)}))});
+  const all_=g(DIM.filter(d=>!['Regler','Fejl','Konto','Karakter','Følelser'].includes(d[0])),5).sort((a,b)=>b.p-a.p),mi=g([['Fejl','mistakes']],1).sort((a,b)=>a.p-b.p)[0],br=ts.filter(t=>!t.rules),bp=br.reduce((x,t)=>x+(t.pnl||0),0),o=[],T=x=>`${x.n} trade${x.n===1?'':'s'}`;
+  if(all_[0]?.p>0)o.push(['Tjener dig mest',all_[0].l+': '+all_[0].v,T(all_[0]),all_[0].p]);
+  const w=all_.at(-1);if(w?.p<0)o.push(['Koster dig mest',w.l+': '+w.v,T(w),w.p]);
+  if(mi?.p<0)o.push(['Din dyreste fejl',mi.v,T(mi),mi.p]);
+  if(br.length&&bp)o.push(['Regler brudt','Når du bryder dine regler',T({n:br.length}),bp]);
+  return o.map(([a,b,c,p])=>`<div class="row sp in"><div><span class="dim">${a}, ${c}</span><br><b>${e(b)}</b></div><b class="${cls(p)}">${money(p)}</b></div>`).join('')||'<p class="dim" style="margin-top:10px">Log flere trades, så viser journalen, hvad der tjener og koster dig mest.</p>';
+}
+const VIEW={
+settings(){
+  if(demo)return'<div class="w empty"><h1>Indstillinger</h1><p style="margin-top:12px">Gå tilbage til din egen journal for at ændre dine valg.</p></div>';
+  if(!ok.settings&&mode!=='temp')return'<div class="w empty"><p class="dim">Henter dine indstillinger.</p></div>';
+  return`<div class="w"><section><h1>Indstillinger</h1>${gs.on?`<div id="g-box" class="gbox">${gbox()}</div></section><section style="border-top:1px solid var(--line)">`:''}<p class="dim" style="margin-top:6px;max-width:70ch">Vælg selv, hvad du kan vælge imellem, når du logger en trade. Klik på et valg for at omdøbe det, så bliver det også omdøbt i dine gamle trades. Fjerner du et valg, beholder dine gamle trades det.</p>
+  <div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${CUST.map(([k,l])=>`<div id="s-${k}"><div class="row sp" style="min-height:44px"><h2>${l}</h2>${own(k)?`<button class="link" data-sr="${k}" style="margin:0">Nulstil</button>`:''}</div>${picks(k).map((v,i)=>`<div class="task"><input type="text" maxlength="60" data-sk="${k}" data-i="${i}" aria-label="Omdøb ${e(v)}" value="${e(v)}"><button data-sx="${k}" data-i="${i}" aria-label="Fjern ${e(v)}">Fjern</button></div>`).join('')||'<p class="dim" style="padding:10px 0">Ingen valg endnu.</p>'}<div class="row" style="flex-wrap:nowrap;margin-top:12px"><input id="sa-${k}" data-sa="${k}" maxlength="60" placeholder="Nyt valg" aria-label="Nyt valg under ${l}"><button data-sb="${k}" style="flex:none">Tilføj</button></div></div>`).join('')}</div></section></div>`;
+},
+dashboard(){
+  if(!trades().length)return noTrades();
+  const ts=filtered(),s=stats(ts),R=U.unit==='R',start=demo?null:N(D.settings.get('main')?.start);
+  charts.push(()=>equity(ts,R?0:start||0,R),()=>bars(ts));
+  const d=days(ts),n0=x=>x==null?'–':money(Math.round(x)),pc=x=>x==null?'–':x.toFixed(1).replace('.',',')+' %';
+  const stat=(l,v,g,leg)=>`<div class="card stat"><div><span class="dim">${l}</span><b class="fig">${v}</b></div><div class="g">${g}${leg}</div></div>`;
+  const cnt3=(a,b,c)=>`<div class="leg"><span class="pos">${a} W</span><span>${b} BE</span><span class="neg">${c} L</span></div>`,two=(a,b)=>`<div class="leg"><span class="pos">${a}</span><span class="neg">${b}</span></div>`;
+  const ratio=s.aw!=null&&s.al?s.aw/-s.al:null,rows=[['Gennemsnitlig R',s.r==null?'–':rr(s.r)||'0R',s.r],['R i alt',s.r==null?'–':rr(s.rt)||'0R',s.rt],['Forventning pr. trade',n0(s.ex),s.ex],['Max drawdown',s.dd?money(-s.dd):money(0),-s.dd],['Stime',s.run?Math.abs(s.run)+(s.run>0?' vundet':' tabt'):'–',0],['Længste stime',s.best+' vundet, '+s.worst+' tabt',0],['Gennemsnitlig dag',n0(d.avg),d.avg],['Bedste dag',d.best?money(d.best[1])+' <span class="dim">'+fd(d.best[0])+'</span>':'–',d.best?.[1]],['Værste dag',d.worst?money(d.worst[1])+' <span class="dim">'+fd(d.worst[0])+'</span>':'–',d.worst?.[1]]];
+  return`<div class="hero"><div class="w"><div class="row">${sel_('u-period','Periode',U.period,PER)}${sel_('u-account','Konto',U.account,[['','Alle konti'],...opts('account')])}${sel_('u-symbol','Marked',U.symbol,[['','Alle markeder'],...opts('symbol')])}${sel_('u-unit','Enhed',U.unit,[['$','I dollar'],['R','I R']])}</div>
+  <div class="row sp" style="align-items:end"><div><div class="fig big">${R?(rr(s.rt)||'0R'):money(s.pnl)}</div><p>Netto over ${s.n} trade${s.n===1?'':'s'}</p></div>${R||demo||U.hide?'':`<label style="width:170px;font-size:14px">Startsaldo<input id="start" type="number" inputmode="decimal" placeholder="Valgfrit" value="${start??''}"></label>`}</div></div><svg id="eq" height="280" role="img" aria-label="Equity-kurve"></svg></div>
+  <div class="w dash"><div class="c4">${stat('Win rate',pc(s.wr),arc([[s.w,'--win'],[s.be,'--dim'],[s.l,'--loss']]),cnt3(s.w,s.be,s.l))}${stat('Profit factor',s.pf==null?(s.gp?'Ingen tab':'–'):s.pf.toFixed(2).replace('.',','),ring(s.gp,s.gl),'')}${stat('Dage vundet',pc(d.w+d.l?d.w/(d.w+d.l)*100:null),arc([[d.w,'--win'],[d.n-d.w-d.l,'--dim'],[d.l,'--loss']]),cnt3(d.w,d.n-d.w-d.l,d.l))}${stat('Gns. win/loss',ratio==null?'–':ratio.toFixed(2).replace('.',','),`<div class="split" style="height:10px;margin:0 0 8px">${s.aw>0?`<i style="flex:${s.aw};background:var(--win)"></i>`:''}${s.al<0?`<i style="flex:${-s.al};background:var(--loss)"></i>`:''}</div>`,two(n0(s.aw),n0(s.al)))}</div>
+  <div class="c3">${scoreBox(ts,s)}${tracker()}<div class="card"><h2>Det vigtigste lige nu</h2>${insights(ts)}</div></div>
+  <div class="c21"><div class="card"><div class="row sp"><h2>P&amp;L pr. ${{day:'dag',week:'uge',month:'måned'}[U.by]}</h2>${sel_('u-by','Opdel efter',U.by,[['day','Dag'],['week','Uge'],['month','Måned']])}</div><svg id="bars" style="margin-top:16px;flex:1;min-height:260px" role="img" aria-label="P&amp;L over tid"></svg></div>
+  <div class="card"><h2>Nøgletal</h2>${rows.map(([a,b,v])=>`<div class="row sp in"><span>${a}</span><b class="${cls(v||0)}">${b}</b></div>`).join('')}</div></div>
+  <h2 style="margin:22px 0 2px">Hvad tjener og koster dig penge</h2><div class="cb">${DIM.map(d=>brk(ts,d)).join('')}</div></div>`;
+},
+trades(){
+  if(!trades().length)return noTrades();
+  const q=U.q.toLowerCase();
+  let ts=trades().filter(t=>(!U.res||t.result===U.res)&&(!q||JSON.stringify(Object.values({...t,name:tname(t)})).toLowerCase().includes(q)));
+  ts.sort({new:(a,b)=>key(a)<key(b)?1:-1,old:(a,b)=>key(a)<key(b)?-1:1,best:(a,b)=>(b.pnl||0)-(a.pnl||0),worst:(a,b)=>(a.pnl||0)-(b.pnl||0)}[U.sort]);
+  const g=new Map();
+  for(const t of ts){const k=U.group==='result'?t.result||'Intet resultat':U.group==='month'?fd(t.date,{month:'long',year:'numeric'}):U.group==='setup'?t.setup||'Intet setup':'';if(!g.has(k))g.set(k,[]);g.get(k).push(t)}
+  return`<div class="w"><section><div class="row sp"><h1>Trades</h1>${dl&&!demo?'<button data-a="csv">Eksportér CSV</button>':''}</div><div class="row" style="margin:18px 0"><input id="q" type="search" placeholder="Søg i noter, setups og fejl" aria-label="Søg" value="${e(U.q)}" style="max-width:300px">
+  ${sel_('u-res','Resultat',U.res,[['','Alle resultater'],'Win','Loss',['BE','Break-even']])}${sel_('u-group','Gruppér',U.group,[['','Ingen gruppering'],['result','Efter resultat'],['month','Efter måned'],['setup','Efter setup']])}${sel_('u-sort','Sortér',U.sort,[['new','Nyeste først'],['old','Ældste først'],['best','Største win'],['worst','Største loss']])}${sel_('u-view','Visning',U.view,[['table','Tabel'],['gallery','Chart-galleri']])}</div>
+  ${ts.length?[...g].map(([k,a])=>`${k?`<div class="row sp" style="margin:26px 0 8px"><h2>${e(k)}</h2><span class="dim">${a.length} trade${a.length===1?'':'s'}, ${money(stats(a).pnl)}</span></div>`:''}${U.view==='gallery'?gallery(a):table(a)}`).join(''):'<p class="dim">Ingen trades passer. Ryd søgningen, eller vælg et andet resultat.</p>'}</section></div>`;
+},
+calendar(){
+  const f=cal+'-01',s=mon(f),mt=trades().filter(t=>t.date?.startsWith(cal)),st=stats(mt),by={};
+  for(const t of trades())(by[t.date]??=[]).push(t);
+  let h='';const noted=d=>{const n=!demo&&D.days.get(d);return n&&(n.plan||n.note)};
+  for(let i=0;i<42;i++){const d=addD(s,i);if(i%7===0&&i>27&&!d.startsWith(cal))break;const a=by[d]||[],ds=stats(a),p=ds.pnl,wr=ds.wr==null?'':Math.round(ds.wr)+' %';
+    h+=`<button data-day="${d}" class="${d.startsWith(cal)?'':'out'} ${a.length?p>0?'Win':p<0?'Loss':'':''} ${d===sel?'sel':''} ${d===today()?'now':''}" aria-label="${fd(d,{day:'numeric',month:'long'})}${a.length?', '+a.length+(a.length===1?' trade, ':' trades, ')+money(p)+(wr&&', '+wr+' vundet'):''}"><em>${+d.slice(8)}${noted(d)?'<i class="dn" title="Har noter"></i>':''}</em>${a.length?`<span><b>${short(p)}</b><br><small>${a.length} trade${a.length===1?'':'s'}${wr&&`<br><span class="wr">${wr}<i> vundet</i></span>`}</small></span>`:''}</button>`;
+    if(i%7===6){const w=[];for(let j=0;j<7;j++)w.push(...(by[addD(d,-j)]||[]));const wp=w.length?stats(w).pnl:0,wd=new Set(w.map(t=>t.date)).size;h+=`<div class="wk"><span class="dim">Uge ${isoW(d)}</span><b class="${w.length?cls(wp):''}">${money(wp)}</b><span class="dg">${wd} dag${wd===1?'':'e'}</span></div>`}}
+  const md=new Set(mt.map(t=>t.date)).size,a=(by[sel]||[]),dn=demo?{}:D.days.get(sel)||{},ta=(k,l,ph)=>`<label class="f"><span>${l}</span><textarea id="d-${k}" data-dn="${k}" placeholder="${ph}">${e(dn[k])}</textarea></label>`;
+  return`<div class="w"><section><div class="row sp"><div class="mnav"><button class="gear" data-a="m-" aria-label="Forrige måned" title="Forrige måned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${fd(f,{month:'long',year:'numeric'})}</h1><button class="gear" data-a="m+" aria-label="Næste måned" title="Næste måned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="m0">I dag</button></div><div class="mpl"><span class="dim">Månedens P&amp;L</span><b class="fig ${mt.length?cls(st.pnl):''}">${money(mt.length?st.pnl:0)}</b><span class="dim">${mt.length?`${st.n} trade${st.n===1?'':'s'} på ${md} dag${md===1?'':'e'}, ${st.wr==null?'–':Math.round(st.wr)+' % vundet'}`:'Ingen trades i denne måned'}</span></div></div>
+  <div class="cal" style="margin-top:20px">${WD.map(d=>`<span>${d.slice(0,3)}</span>`).join('')}<span class="wk">Uge</span>${h}</div></section>
+  <section style="border-top:1px solid var(--line)"><div class="row sp" style="margin-bottom:12px"><div><h2>${fd(sel,{weekday:'long',day:'numeric',month:'long'})}</h2>${a.length?`<p class="dim">${money(stats(a).pnl)} på ${a.length} trade${a.length===1?'':'s'}</p>`:''}</div><button data-a="new-day">Log trade på dagen</button></div>
+  ${demo||ok.days?`<div class="grid" style="margin-bottom:22px">${ta('plan','Plan før session','Bias, levels og hvad du venter på')}${ta('note','Noter efter session','Hvad gik godt, og hvad lærte du?')}</div>`:''}${a.length?table(a):'<p class="dim">Ingen trades denne dag.</p>'}</section></div>`;
+},
+week(){
+  if(!demo&&!ok.weeks)return'<div class="w empty"><p class="dim">Henter dine uger.</p></div>';
+  const w=week(),ts=trades().filter(t=>t.date>=wk&&t.date<=addD(wk,6)),s=stats(ts);
+  const area=(k,l,ph)=>`<label class="f"><span>${l}</span><textarea id="w-${k}" data-w="${k}" placeholder="${ph}">${e(w[k])}</textarea></label>`;
+  return`<div class="w"><section><div><div class="mnav wnav"><button class="gear" data-a="w-" aria-label="Forrige uge" title="Forrige uge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Uge ${isoW(wk)}</h1><button class="gear" data-a="w+" aria-label="Næste uge" title="Næste uge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="w0">Denne uge</button></div><p class="dim" style="margin-top:10px">${fd(wk)} til ${fd(addD(wk,6),{day:'numeric',month:'short',year:'numeric'})}</p></div>
+  <div class="grid" style="margin-top:22px">${area('intention','Ugens intention','Hvad er vigtigst i denne uge?')}${area('affirmation','Affirmation','En sætning du kan vende tilbage til')}</div>
+  <div class="grid" style="margin-top:26px"><div><h2>Prioriteter</h2>${tasks('priorities')}</div><div><h2>Påmindelser</h2>${tasks('reminders')}</div></div></section>
+  <section style="border-top:1px solid var(--line)"><h2 style="margin-bottom:18px">Daglig rutine</h2><div class="grid">${WD.map((d,i)=>`<div><h3>${d} <span class="dim" style="font-weight:400">${fd(addD(wk,i))}</span></h3>${tasks('d'+i)}</div>`).join('')}</div></section>
+  <section style="border-top:1px solid var(--line)"><h2>Ugens gennemgang</h2>${ts.length?`<div class="kpis"><div><span>Netto P&amp;L</span><b class="${cls(s.pnl)}">${money(s.pnl)}</b></div><div><span>Trades</span><b>${s.w} win, ${s.l} loss</b></div><div><span>R i alt</span><b>${rr(s.rt)||'–'}</b></div><div><span>Regler fulgt</span><b>${s.ra.toFixed(0)} %</b></div></div>${table(ts)}`:'<p class="dim" style="margin-top:8px">Ingen trades logget i denne uge.</p>'}
+  <div class="grid" style="margin-top:24px">${area('good','Hvad gik godt','')}${area('fix','Hvad kostede dig penge','')}${area('next','Fokus i næste uge','')}</div></section></div>`;
+},
+expenses(){
+  const x=all('expenses').sort((a,b)=>a.date<b.date?1:-1),c=x.reduce((s,t)=>s+(t.cost||0),0),p=x.reduce((s,t)=>s+(t.payout||0),0);
+  if(!x.length)return`<div class="w empty"><h1>Hold styr på dine propfirm-udgifter</h1><p style="margin-top:12px">Tilføj hver eval, reset eller abonnement med pris og payouts. Så ser du profit og ROI pr. konto.</p><div class="row"><button class="pri" data-a="new-x">Tilføj udgift</button></div></div>`;
+  return`<div class="w"><section><div class="row sp"><h1>Udgifter</h1><button data-a="new-x">Tilføj udgift</button></div><div class="kpis" style="margin-bottom:14px"><div><span>Brugt</span><b>${money(c,0)}</b></div><div><span>Payouts</span><b>${money(p,0)}</b></div><div><span>Profit</span><b class="${cls(p-c)}">${money(p-c)}</b></div><div><span>ROI</span><b>${c?Math.round((p-c)/c*100)+' %':'–'}</b></div></div>
+  <table class="stack"><thead><tr><th>Firma</th><th>Størrelse</th><th>Status</th><th>Købt</th><th class="num">Pris</th><th class="num">Payout</th><th class="num">Profit</th><th class="num">ROI</th></tr></thead><tbody>${x.map(t=>{const f=(t.payout||0)-(t.cost||0);return`<tr><td data-l="Firma"><button class="link" data-x="${e(t.id)}">${e(t.firm||'Uden navn')}</button></td><td data-l="Størrelse">${e(t.size)}</td><td data-l="Status">${e(t.status)}</td><td data-l="Købt">${fd(t.date,{day:'numeric',month:'short',year:'numeric'})}</td><td data-l="Pris" class="num">${money(t.cost||0,0)}</td><td data-l="Payout" class="num">${money(t.payout||0,0)}</td><td data-l="Profit" class="num ${cls(f)}">${money(f)}</td><td data-l="ROI" class="num">${t.cost?Math.round(f/t.cost*100)+' %':''}</td></tr>`}).join('')}</tbody></table></section></div>`;
+}};
+const table=a=>`<table class="stack"><thead><tr><th>Trade</th><th>Dato</th><th>Session</th><th>Setup</th><th>Karakter</th><th>Resultat</th><th>Regler</th><th class="num">R</th><th class="num">P&amp;L</th></tr></thead><tbody>${a.map(t=>`<tr><td data-l="Trade"><button class="link" data-t="${e(t.id)}">${e(tname(t))}</button></td><td data-l="Dato">${fd(t.date)}${t.time?' '+e(t.time):''}</td><td data-l="Session">${e(t.session)}</td><td data-l="Setup">${e(t.setup)}</td><td data-l="Karakter">${e(t.grade)}</td><td data-l="Resultat">${t.result?`<span class="tag ${e(t.result)}">${e(t.result)}</span>`:''}</td><td data-l="Regler">${t.rules?'Fulgt':'Brudt'}</td><td data-l="R" class="num">${rr(t.rr)}</td><td data-l="P&amp;L" class="num ${cls(t.pnl)}">${t.pnl==null?'':money(t.pnl)}${t.nk>1?`<small class="nk">${many(t)}</small>`:''}</td></tr>`).join('')}</tbody></table>`;
+const blob=i=>local?urls.get(i)||'':'/_blob/'+encodeURIComponent(i);
+const gallery=a=>`<div class="gal">${a.map(t=>{const i=t.ltf||t.mtf||t.htf;return`<button data-t="${e(t.id)}"><span class="im">${i?`<img src="${blob(i)}" alt="" loading="lazy">`:'Intet chart tilføjet'}</span><span class="tx"><b>${e(tname(t))}</b><span class="dim"> ${fd(t.date)}</span><br>${[t.result,t.setup,t.grade].filter(Boolean).map((x,j)=>`<span class="tag ${j===0?e(x):''}">${e(x)}</span>`).join('')}<br><b class="${cls(t.pnl)}">${t.pnl==null?'':money(t.pnl)}</b> <span class="dim">${[rr(t.rr),many(t)].filter(Boolean).join(', ')}</span>${t.improve?`<br><span class="dim">${e(t.improve)}</span>`:''}</span></button>`}).join('')}</div>`;
+
+/* ---------- week editing ---------- */
+let W=null,Wk='';
+function week(){if(demo)return demo.week;if(Wk!==wk||!W){Wk=wk;W=structuredClone(D.weeks.get(wk)||{})}return W}
+let wt;const saveW=()=>{if(demo)return;const id=Wk,data=structuredClone(W);D.weeks.set(id,data);clearTimeout(wt);wt=setTimeout(()=>{wt=0;quiet(save('weeks',id,data))},600);flushW=()=>{if(wt){clearTimeout(wt);wt=0;quiet(save('weeks',id,data))}}};
+let flushW=()=>{};
+// notes for one day; an emptied note is deleted
+let dd_=null,dt_;
+const flushD=()=>{if(!dd_)return;clearTimeout(dt_);const{id,data}=dd_;dd_=null;quiet(save('days',id,data.plan||data.note?data:null))};
+const flushAll=()=>{flushW();flushD()};
+function dayNote(k,v){if(demo)return;if(dd_&&dd_.id!==sel)flushD();const data={...(D.days.get(sel)||{}),[k]:v};D.days.set(sel,data);dd_={id:sel,data};clearTimeout(dt_);dt_=setTimeout(flushD,600)}
+const tasks=k=>`<div id="l-${k}">${(week()[k]||[]).map((t,i)=>`<div class="task ${t.d?'done':''}"><input type="checkbox" data-l="${k}" data-i="${i}" aria-label="Færdig"${t.d?' checked':''}><input type="text" data-l="${k}" data-i="${i}" aria-label="Opgave" value="${e(t.t)}"><button data-lx="${k}" data-i="${i}">Fjern</button></div>`).join('')}<button class="link" data-la="${k}">Tilføj</button></div>`;
+const reTasks=k=>{$('l-'+k).outerHTML=tasks(k)};
+function addTask(k){(week()[k]??=[]).push({t:'',d:false});reTasks(k);const i=$('l-'+k).querySelectorAll('input[type=text]');i[i.length-1].focus();saveW()}
+
+/* ---------- charts ---------- */
+const tip=$('tip');
+function showTip(ev,t){tip.textContent=t;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,ev.clientX-r.width/2))+'px';tip.style.top=Math.max(8,ev.clientY-r.height-14)+'px'}
+const hideTip=()=>tip.style.display='none';
+function equity(ts,start,R){
+  const s=$('eq');if(!s)return;const w=s.clientWidth,h=280,F=v=>R?(rr(v)||'0R'):money(v,start?0:1);
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let c=start;const p=[{v:start,l:'Start'}];for(const t of ts){c+=(R?t.rr:t.pnl)||0;p.push({v:c,l:fd(t.date)+', '+tname(t),d:(R?t.rr:t.pnl)||0})}
+  if(p.length<2){s.innerHTML='<text x="16" y="60" font-size="16" fill="#fff">Ingen trades passer til filtrene.</text>';return}
+  let lo=Math.min(...p.map(a=>a.v)),hi=Math.max(...p.map(a=>a.v));if(lo===hi)hi=lo+1;
+  const X=i=>i/(p.length-1)*w,Y=v=>h-28-(v-lo)/(hi-lo)*(h-78),pts=p.map((a,i)=>X(i).toFixed(1)+','+Y(a.v).toFixed(1)).join(' ');
+  const g=Math.max(16,(w-1240)/2+Math.max(16,innerWidth*.03)),hiI=p.findIndex(a=>a.v===hi),hx=X(hiI),an=hx<g+70?'start':hx>w-g-70?'end':'middle';
+  s.innerHTML=`<defs><linearGradient id="ga" x2="0" y2="1"><stop stop-color="#3b82f6" stop-opacity=".55"/><stop offset="1" stop-color="#2563eb" stop-opacity=".04"/></linearGradient></defs><polygon points="0,${h} ${pts} ${w},${h}" fill="url(#ga)"/><line x1="0" x2="${w}" y1="${Y(start)}" y2="${Y(start)}" stroke="#93c5fd" stroke-dasharray="4 5" opacity=".6"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text x="${an==='start'?Math.max(g,hx):an==='end'?Math.min(w-g,hx):hx}" y="${Y(hi)-12}" text-anchor="${an}" font-size="14" font-weight="600" fill="#fff">Top ${e(F(hi))}</text><g id="hv" visibility="hidden"><line y1="0" y2="${h}" stroke="#93c5fd"/><circle r="6" fill="#fff" stroke="#2563eb" stroke-width="2"/></g>`;
+  const hv=s.querySelector('#hv');
+  s.onpointermove=ev=>{const i=Math.max(0,Math.min(p.length-1,Math.round((ev.clientX-s.getBoundingClientRect().left)/w*(p.length-1)))),a=p[i];hv.setAttribute('visibility','visible');const l=hv.firstChild;l.setAttribute('x1',X(i));l.setAttribute('x2',X(i));hv.lastChild.setAttribute('cx',X(i));hv.lastChild.setAttribute('cy',Y(a.v));showTip(ev,a.l+'\n'+F(a.v)+(a.d==null?'':'\nTrade '+(R?rr(a.d)||'0R':money(a.d))))};
+  s.onpointerleave=()=>{hv.setAttribute('visibility','hidden');hideTip()};
+}
+function bars(ts){
+  const s=$('bars');if(!s)return;const w=s.clientWidth,h=Math.max(240,s.clientHeight),m=new Map(),k=U.by==='day'?t=>t.date:U.by==='week'?t=>mon(t.date):t=>t.date.slice(0,7);
+  for(const t of ts)m.set(k(t),(m.get(k(t))||0)+(t.pnl||0));
+  const max=Math.floor(w/16),a=[...m].slice(-max);s.setAttribute('viewBox',`0 0 ${w} ${h}`);if(!a.length){s.innerHTML='';return}
+  const hi=Math.max(0,...a.map(x=>x[1])),lo=Math.min(0,...a.map(x=>x[1])),sp=(hi-lo)||1,Y=v=>24+(hi-v)/sp*(h-68),bw=w/a.length,b=Math.min(24,bw-2),nm=d=>U.by==='month'?fd(d+'-01',{month:'short',year:'2-digit'}):U.by==='week'?'U'+isoW(d):fd(d),st=Math.ceil(a.length/(w/62));
+  s.innerHTML=a.map(([d,v],i)=>{const x=i*bw+(bw-b)/2,y0=Y(0),y1=Y(v),t=Math.min(4,Math.abs(y1-y0)),q=v<0?-1:1;return`<path d="M${x},${y0}V${y1+q*t}Q${x},${y1} ${x+t},${y1}H${x+b-t}Q${x+b},${y1} ${x+b},${y1+q*t}V${y0}Z" fill="var(${v<0?'--loss':'--win'})"/>${a.length<=w/58?`<text x="${x+b/2}" y="${v<0?y1+16:y1-6}" text-anchor="middle" font-size="13" fill="var(--ink)">${short(v)}</text>`:''}${i%st===0?`<text x="${x+b/2}" y="${h-4}" text-anchor="middle" font-size="13" fill="var(--dim)">${nm(d)}</text>`:''}<rect data-b="${i}" x="${i*bw}" y="0" width="${bw}" height="${h}" fill="transparent"/>`}).join('')+`<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#47598a"/>`;
+  s.onpointermove=ev=>{const r=ev.target.dataset?.b;if(r!=null)showTip(ev,(U.by==='week'?'Uge '+isoW(a[r][0])+', fra '+fd(a[r][0]):nm(a[r][0]))+'\n'+money(a[r][1]))};s.onpointerleave=hideTip;
+}
+let lastW=innerWidth;const roChart=new ResizeObserver(()=>{if(innerWidth!==lastW){lastW=innerWidth;charts.forEach(f=>f())}});roChart.observe(document.body);
+
+/* ---------- editor ---------- */
+let ed=null,up=0;
+// R = P&L / risk, until the person types their own R; clearing the field hands it back
+const rOf=d=>{const p=N(d.pnl),k=Math.abs(N(d.riskusd)||0);return p==null||!k?'':+((d.result==='Loss'?-Math.abs(p):p)/k).toFixed(2)};
+function calcR(){if(ed?.kind!=='trades'||!ed.auto)return;ed.d.rr=rOf(ed.d);const i=$('f-rr');if(i)i.value=ed.d.rr}
+// total = P&L x accounts, until the person types their own; clearing the field hands it back
+function calcT(){
+  if(ed?.kind!=='trades')return;const n=nOf(ed.d.accts),m=n>1,p=N(ed.d.pnl);
+  if(ed.tauto)ed.d.total=p==null?'':+(neg(ed.d,p)*n).toFixed(2);
+  if(!$('ac-t'))return;$('ac-t').hidden=!m;$('ac-l').textContent='P&L i alt på '+n+' konti i $';if(ed.tauto)$('f-total').value=ed.d.total;
+  $('lb-pnl').textContent=m?'P&L pr. konto i $':'P&L i $';$('lb-riskusd').textContent=m?'Risiko pr. konto i $':'Risiko i $';
+}
+function open_(kind,id,init){
+  if(demo){if(!id){demo=null;render()}}
+  const src=id?all(kind).find(x=>x.id===id):null;
+  const {id:_,...d}=structuredClone(src||{date:today(),...(kind==='trades'?{rules:true,confluences:[],dol:[],mistakes:[]}:{}),...init});
+  if(kind==='trades'){ // someone who copy trades does it on the same accounts every day
+    const last=id?null:all('trades').reduce((a,b)=>!a||(b.created||0)>(a.created||0)?b:a,null);
+    d.accts=structuredClone(id?acOf(d):last?.accts||[]);
+  }
+  ed={kind,id:id||null,d,ro:!!demo,auto:N(d.rr)==null||d.rr===rOf(d),tauto:N(d.total)==null};drawEd();dlg.showModal();dlg.scrollTop=0;
+}
+function field([k,l,ty,sp]){
+  const v=ed.d[k],c=sp?'s'+sp:'',a=`id="f-${k}" data-f="${k}"`;
+  if(ty==='pick'||ty==='multi'){const os=[...new Set([...picks(k),...[].concat(v||[])])];return`<div class="${c}" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="chips">${os.map(o=>`<button type="button" data-p="${k}" data-v="${e(o)}" data-ty="${ty}" aria-pressed="${ty==='multi'?(v||[]).includes(o):v===o}">${e(o)}</button>`).join('')}${FIXED.includes(k)?'':`<input data-o="${k}" data-ty="${ty}" placeholder="Andet" aria-label="Andet under ${l}, tryk Enter">`}</div></div>`}
+  if(ty==='accts'){const l_=ed.d.accts;return`<div id="ac" role="group" aria-label="${l}"><span class="lab">Konti, vælg flere hvis traden blev copytradet</span><div class="chips">${[...new Set([...opts(k),...l_.map(x=>x.a)])].map(o=>`<button type="button" data-ac="${e(o)}" aria-pressed="${l_.some(x=>x.a===o)}">${e(o)}</button>`).join('')}<input data-o="${k}" data-ty="accts" placeholder="Andet" aria-label="Anden konto, tryk Enter"></div>${l_.map((x,i)=>`<div class="acn"><span>${e(x.a)}</span><button type="button" data-as="-1" data-i="${i}" aria-label="Færre ${e(x.a)}-konti">−</button><input type="number" min="1" max="99" step="1" inputmode="numeric" data-an="${i}" aria-label="Antal ${e(x.a)}-konti" value="${cnt(x.n)}"><button type="button" data-as="1" data-i="${i}" aria-label="Flere ${e(x.a)}-konti">+</button></div>`).join('')}<label class="f act" id="ac-t" hidden><span id="ac-l"></span><input id="f-total" data-f="total" type="number" step="any" inputmode="text" placeholder="Automatisk" value="${e(ed.d.total)}"></label></div>`}
+  if(ty==='check')return`<label class="ck ${c}"><input type="checkbox" ${a}${v?' checked':''}> ${l}</label>`;
+  if(ty==='area')return`<label class="f"><span>${l}</span><textarea ${a}>${e(v)}</textarea></label>`;
+  if(ty==='img')return`<div class="${c}"><span class="lab">${l}</span><div class="slot">${v?`<img src="${blob(v)}" alt="${l} chart">`:assets?'Vælg eller indsæt et screenshot':'Billeder kan ikke gemmes her'}${assets&&!ed.ro?`<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-img="${k}" aria-label="${l} chart">`:''}</div>${v?`<div class="row"><button type="button" class="link" data-zoom="${k}">Forstør</button>${ed.ro?'':`<button type="button" class="link" data-ix="${k}">Fjern</button>`}</div>`:''}</div>`;
+  return`<label class="f ${c}"><span id="lb-${k}">${l}</span><input ${a} type="${ty}"${ty==='number'?' step="any" inputmode="text"':''}${k==='rr'?' placeholder="Automatisk"':''} value="${e(v)}"></label>`;
+}
+function drawEd(){
+  const y=dlg.scrollTop,t=ed.kind==='trades';
+  dlg.innerHTML=`<form id="ef" novalidate><div class="dh"><h2>${t?(ed.id?e(tname(ed.d)):'Ny trade'):ed.id?'Ret udgift':'Ny udgift'}</h2><button type="button" data-a="close">Luk</button></div><div class="fg">${FORM[ed.kind].map(field).join('')}</div><p id="err" role="alert" class="neg"></p><div class="df">${ed.ro?'<span class="dim">Eksempel, kan ikke rettes</span>':`${ed.id?'<button type="button" data-a="del">Slet</button>':'<span></span>'}<button class="pri" id="sv">${t?'Gem trade':'Gem udgift'}</button>`}</div></form>`;
+  calcT();dlg.scrollTop=y;
+}
+async function submit(){
+  if(up){$('err').textContent='Et screenshot er ved at blive gemt. Prøv igen om lidt.';return}
+  const d={...ed.d};
+  for(const[k,,ty]of FORM[ed.kind]){if(ty==='number')d[k]=N(d[k]);else if(typeof d[k]==='string')d[k]=d[k].trim()}
+  if(!d.date){$('err').textContent='Vælg en dato først.';return}
+  if(ed.kind==='trades'){
+    const l=d.accts.map(x=>({a:x.a,n:cnt(x.n)})),m=nOf(l)>1;d.account=l[0]?.a||'';if(m)d.accts=l;else delete d.accts;
+    d.total=N(d.total);if(!m||ed.tauto)delete d.total;
+    const p=d.pnl??d.total;if(!d.result&&p!=null)d.result=p>0?'Win':p<0?'Loss':'BE';if(d.total!=null)d.total=neg(d,d.total);
+    if(d.result==='Loss'){if(d.rr>0)d.rr=-d.rr;if(d.pnl>0)d.pnl=-d.pnl}
+    if(d.result==='Win'&&((d.pnl??0)<0||(d.rr??0)<0||(d.total??0)<0)){$('err').textContent='Traden er markeret som win, men P&L eller R er negativ. Ret en af dem.';return}
+  }
+  d.created??=Date.now();for(const k in d)if(d[k]===undefined)delete d[k];
+  const b=$('sv');b.disabled=true;b.textContent='Gemmer';
+  const was=ed.id&&D.trades.get(ed.id)||{};
+  try{await save(ed.kind,ed.id||uid(),d);
+    // something typed under Andet joins the person's own list, as it does with the standard list
+    if(ed.kind==='trades')for(const[k]of CUST){const l=own(k),n=l?[].concat(d[k]||[]).filter(v=>!l.includes(v)&&![].concat(was[k]||[]).includes(v)):[];if(n.length)await setList(k,[...l,...n]).catch(()=>{})}
+    ed=null;dlg.close();render();toast('Gemt')}
+  catch(x){b.disabled=false;b.textContent='Prøv igen';$('err').textContent='Ikke gemt. '+(x?.message||'Tjek din forbindelse.')}
+}
+async function image(k,file){
+  if(!assets||!file||ed.ro)return;const me=ed;up++;$('err').textContent='Gemmer screenshot.';
+  try{const r=await assets.upload(file);me.d[k]=r.id;me.dirty=true;if(ed===me){drawEd()}}
+  catch(x){if(ed===me)$('err').textContent='Screenshot ikke gemt. '+(x?.message||'')}
+  finally{up--}
+}
+let tt;function toast(m,undo,lb='Fortryd'){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent=lb;b.onclick=()=>{t.style.display='none';undo()};t.append(b)}t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',undo?8000:2500)}
+function remove(col,id){const{id:_,...d}=all(col).find(x=>x.id===id);quiet(save(col,id,null).then(()=>{render();toast('Slettet',()=>quiet(save(col,id,d).then(render)))}))}
+async function csv(){
+  const c=FORM.trades.filter(f=>f[2]!=='img').map(f=>[f[0],{pnl:'P&L pr. konto i $',riskusd:'Risiko pr. konto i $'}[f[0]]||f[1]]).concat([['nk','Antal konti'],['tot','P&L i alt i $']]),raw=new Map(all('trades').map(t=>[t.id,t.pnl])),q=v=>{v=Array.isArray(v)?v.join('; '):v===true?'Ja':v===false?'Nej':v??'';if(typeof v==='string'&&/^[=+\-@]/.test(v))v="'"+v;return'"'+String(v).replace(/"/g,'""')+'"'};
+  try{await dl.save({filename:'trades-'+today()+'.csv',data:'\ufeff'+[c.map(x=>q(x[1])),...trades().map(t=>({...t,tot:t.pnl,pnl:raw.get(t.id),account:t.ac.map(x=>x.a+(t.nk>1?' x'+cnt(x.n):''))})).map(t=>c.map(x=>q(t[x[0]])))].map(r=>r.join(',')).join('\r\n')})}catch{toast('Eksport annulleret')}
+}
+function makeDemo(){
+  let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)],t=[];
+  for(let i=95;i>=0;i--){const d=addD(today(),-i);if([0,6].includes(pd(d).getDay())||r()<.3)continue;for(let j=0,n=r()<.25?2:1;j<n;j++){
+    const rules=r()<.8,x=r(),res=x<(rules?.55:.25)?'Win':x<(rules?.63:.3)?'BE':'Loss',R=res==='Win'?+(1+r()*2).toFixed(2):res==='BE'?0:-1;
+    t.push({id:'x'+i+j,date:d,time:(15+j)+':'+p2(30+Math.floor(r()*28)),symbol:pick(['NQ','NQ','ES','MNQ']),direction:pick(OPT.direction),session:pick(['New York AM','New York AM','New York PM','London']),entrytf:pick(['1m','1m','2m','3m','5m']),dol:OPT.dol.filter(()=>r()<.12),setup:pick(OPT.setup),grade:rules?pick(['A+','A','B']):'C',result:res,rr:R,...(k=>({pnl:Math.round(R*k),riskusd:k}))(300+Math.floor(r()*3)*50),...(a=>({account:a,...(a==='Funded'&&i<40?{accts:[{a,n:3},{a:'Live',n:1}]}:{})}))(pick(['Funded','Funded','Eval'])),confluences:OPT.confluences.filter(()=>r()<.35),mistakes:rules?[]:[pick(OPT.mistakes)],emotion:rules?pick(['Fokuseret','Rolig']):pick(['FOMO','Frustreret','Nervøs']),market:pick(OPT.market),rules,notes:'',improve:rules?'':'Vent på at candlen lukker, før jeg går ind.',created:i})}}
+  return{trades:t,expenses:[{id:'a',firm:'Eksempelfirma',size:'50K',status:'Payout',date:addD(today(),-60),cost:120,payout:1500},{id:'b',firm:'Eksempelfirma',size:'50K',status:'Tabt',date:addD(today(),-80),cost:120,payout:0}],week:{intention:'To gode trades om dagen, så stopper jeg.',priorities:[{t:'Følg planen',d:true},{t:'Backtest en time',d:false}],d0:[{t:'Marker HTF levels',d:true}]}};
+}
+
+/* ---------- events ---------- */
+const shift=(m,n)=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+n);return ds(d).slice(0,7)};
+const ACT={hide:()=>{U.hide=!U.hide;keep();render()},new:()=>open_('trades'),'new-day':()=>open_('trades',null,{date:sel}),'new-x':()=>open_('expenses'),demo:()=>{demo=makeDemo();render()},'demo-off':()=>{demo=null;W=null;render()},csv,backup:()=>quiet(backup()),restore:()=>$('rf').click(),folder:()=>host.postMessage('folder'),check:()=>web?checkWeb():host.postMessage('check'),update:()=>{upd.busy=true;bar();web?goWeb():host.postMessage('update')},later:()=>{later=true;bar()},'g-in':()=>glogin(),'g-out':()=>quiet(glogout()),'g-sync':()=>sync(true),'g-hide':()=>{gs.hid=true;bar()},'g-stop':()=>{host.postMessage('g-stop');gw?.rej(gerr('Du blev ikke logget ind.'))},stay:()=>{stay=true;try{localStorage.tjw='1'}catch{}render();scrollTo(0,0)},install:async()=>{const p=inst;inst=null;await p.prompt();render()},close:()=>dlg.close(),
+ del:()=>{const{kind,id}=ed;ed.dirty=false;dlg.close();remove(kind,id)},'m-':()=>{cal=shift(cal,-1);sel=cal+'-01';render()},'m+':()=>{cal=shift(cal,1);sel=cal+'-01';render()},m0:()=>{sel=today();cal=sel.slice(0,7);render()},
+ 'w-':()=>{flushAll();wk=addD(wk,-7);render()},'w+':()=>{flushAll();wk=addD(wk,7);render()},w0:()=>{flushAll();wk=mon(today());render()}};
+$('new').onclick=()=>open_('trades');
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.a)ACT[x.a]();else if(x.t)open_('trades',x.t);else if(x.x)open_('expenses',x.x);else if(x.day){flushD();sel=x.day;render()}
+  else if(x.sb)quiet(addOpt(x.sb,$('sa-'+x.sb).value));
+  else if(x.sx){const k=x.sx,was=own(k),l=[...picks(k)],[v]=l.splice(+x.i,1);quiet(setList(k,l).then(()=>{render();toast(v+' fjernet',()=>quiet(setList(k,was||[...l.slice(0,+x.i),v,...l.slice(+x.i)]).then(render)))}))}
+  else if(x.sr){const k=x.sr,was=own(k);quiet(setList(k,null).then(()=>{render();toast('Nulstillet',()=>quiet(setList(k,was).then(render)))}))}
+  else if(x.la)addTask(x.la);else if(x.lx){week()[x.lx].splice(+x.i,1);reTasks(x.lx);saveW()}
+  else if(x.p&&!ed.ro){ed.dirty=true;const v=x.v;if(x.ty==='multi'){const a=ed.d[x.p]||[];ed.d[x.p]=a.includes(v)?a.filter(y=>y!==v):[...a,v];b.setAttribute('aria-pressed',!a.includes(v))}else{const on=ed.d[x.p]===v;ed.d[x.p]=on?'':v;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b&&!on));if(x.p==='result'){calcR();calcT()}}}
+  else if(x.ac&&!ed.ro){ed.dirty=true;const l=ed.d.accts,i=l.findIndex(y=>y.a===x.ac);if(i<0)l.push({a:x.ac,n:1});else l.splice(i,1);$('ac').outerHTML=field(FORM.trades.find(f=>f[2]==='accts'));calcT();[...$('ac').querySelectorAll('[data-ac]')].find(y=>y.dataset.ac===x.ac)?.focus()}
+  else if(x.as&&!ed.ro){ed.dirty=true;const a=ed.d.accts[x.i];a.n=cnt(cnt(a.n)+ +x.as);$('ac').querySelector(`[data-an="${x.i}"]`).value=a.n;calcT()}
+  else if(x.ix){ed.d[x.ix]='';drawEd()}
+  else if(x.zoom){const i=b.closest('.fg>*');i.style.gridColumn=i.style.gridColumn?'':'span 6'}
+});
+document.addEventListener('input',ev=>{const t=ev.target,x=t.dataset;
+  if(x.f&&ed&&!ed.ro){ed.d[x.f]=t.type==='checkbox'?t.checked:t.value;if(x.f==='rr')ed.auto=t.value===''&&!t.validity.badInput;else if(x.f==='total')ed.tauto=t.value===''&&!t.validity.badInput;else if(x.f==='pnl'||x.f==='riskusd'){calcR();calcT()}}
+  else if(x.an&&ed&&!ed.ro){ed.d.accts[x.an].n=cnt(t.value);calcT()}
+  else if(x.dn)dayNote(x.dn,t.value);
+  else if(x.w){week()[x.w]=t.value;saveW()}
+  else if(x.l&&t.type==='text'){week()[x.l][x.i].t=t.value;saveW()}
+  else if(t.id==='q'){U.q=t.value;const p=t.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)}});
+document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
+  if(t.id.startsWith('u-')){U[t.id.slice(2)]=t.value;keep();render();$(t.id)?.focus()}
+  else if(t.id==='start'){quiet(setMain({start:N(t.value)}).then(render))}
+  else if(x.l&&t.type==='checkbox'){week()[x.l][x.i].d=t.checked;t.parentNode.classList.toggle('done',t.checked);saveW()}
+  else if(x.sk)quiet(renameOpt(x.sk,+x.i,t.value));
+  else if(x.an&&ed)t.value=cnt(ed.d.accts[x.an].n);
+  else if(x.f==='total'&&ed)calcT();
+  else if(x.img)image(x.img,t.files[0]);else if(t.id==='rf'&&t.files[0]){restore(t.files[0]);t.value=''}});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const t=ev.target,x=t.dataset||{};
+  if(x.o){ev.preventDefault();const v=t.value.trim();if(!v||ed.ro)return;ed.dirty=true;if(x.ty==='accts'){if(!ed.d.accts.some(y=>y.a===v))ed.d.accts.push({a:v,n:1})}else if(x.ty==='multi')ed.d[x.o]=[...new Set([...(ed.d[x.o]||[]),v])];else ed.d[x.o]=v;drawEd()}
+  else if(x.sa){ev.preventDefault();quiet(addOpt(x.sa,t.value))}else if(x.sk){ev.preventDefault();t.blur()}
+  else if(x.l&&t.type==='text'){ev.preventDefault();addTask(x.l)}});
+dlg.addEventListener('submit',ev=>{ev.preventDefault();if(!ed.ro)submit()});
+dlg.addEventListener('close',()=>{const o=ed;ed=null;if(o&&!o.ro&&o.dirty)toast('Ikke gemt',()=>{ed=o;drawEd();dlg.showModal()},'Åbn igen')});
+for(const t of['input','change'])dlg.addEventListener(t,()=>{if(ed)ed.dirty=true},true);
+document.addEventListener('paste',ev=>{if(!ed||ed.kind!=='trades')return;const f=[...ev.clipboardData.files].find(f=>f.type.startsWith('image/'));if(!f)return;ev.preventDefault();const k=['htf','mtf','ltf'].find(k=>!ed.d[k]);if(k)image(k,f);else $('err').textContent='Alle tre felter er fyldt. Fjern et billede først.'});
+addEventListener('hashchange',()=>{flushAll();render();scrollTo(0,0)});
+addEventListener('pagehide',()=>flushAll());
+
+/* ---------- start ---------- */
+const typing=()=>main.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+// ---- Optional login with Google. The journal always saves on the device first; sync() then merges it with a copy in the
+// person's own Google Drive, in the hidden folder only this app can open. One file holds all documents, each picture has its own.
+// Windows: Google.cs does the login. Web: Google's own script, loaded when settings are opened or someone is logged in.
+const gid=document.querySelector('meta[name=tj-google]')?.content||'',GA='https://www.googleapis.com',GSI='https://accounts.google.com/gsi/client',GS='https://www.googleapis.com/auth/drive.appdata';
+const gs={on:!!(web&&gid),in:false,mail:'',msg:'',busy:false,need:false,hid:false,dirty:false,wait:false};
+let tok=null,kv=null,meta=null,hostIn=null,gw=null,gt,again=false;
+const kvPut=(k,v)=>new Promise((res,rej)=>{const t=kv.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});
+const kvGet=k=>new Promise((res,rej)=>{const q=kv.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const keepMeta=()=>kvPut('meta',meta);
+// base = what this device and Drive last agreed on, mt = when something was changed here since
+async function openMeta(){
+  kv=await new Promise((res,rej)=>{const q=indexedDB.open('na-trading-journal-sync',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+  meta=await kvGet('meta')||{acct:null,base:{},mt:{},last:0};gboot();
+}
+function gboot(){
+  if(!meta||host&&hostIn===null)return;const a=meta.acct;gs.mail=a?.mail||'';gs.in=!!(gs.on&&a&&!a.out&&(web||hostIn));
+  if(gs.on&&a&&!a.out&&host&&!hostIn)gs.msg='Du er logget ud af Google. Log ind igen for at synkronisere.';
+  if(gs.in&&web)gsi();gdraw();if(gs.in)sync();
+}
+const stamp=p=>{if(!gs.in||!meta)return;meta.mt[p]=Date.now();gs.dirty=true;keepMeta().catch(()=>{});gsoon(4000)};
+const gsoon=ms=>{clearTimeout(gt);gt=setTimeout(()=>sync(),ms)};
+const srt=v=>Array.isArray(v)?v.map(srt):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).filter(k=>v[k]!=null).sort().map(k=>[k,srt(v[k])])):v;
+// undefined: not there. null: something this version of the journal does not know, so it is left alone
+const canon=(p,d)=>{if(d===undefined)return;const o=clean(p,d);return o?JSON.stringify(srt(o)):null};
+// plans, notes and settings: two devices can each have changed their own field
+function fields(l,r,b,mine){
+  const o={},none=v=>v===undefined||v===''||Array.isArray(v)&&!v.length;
+  for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
+    const[x,y,z]=[l[k],r[k],b?.[k]],[X,Y,Z]=[x,y,z].map(v=>JSON.stringify(v));
+    const v=X===Y?x:k==='lists'&&x&&y?fields(x,y,z,mine):X===Z?y:Y===Z?x:none(x)?y:none(y)?x:mine?x:y;if(v!==undefined)o[k]=v;
+  }
+  return o;
+}
+// L: documents here. B: base. R: documents in Drive {d,m} or {x:1,m} for deleted. An edit always beats a deletion, the newest edit beats an older one.
+function merge(L,B,R,mt,now){
+  const out={...R},set={},del=[];let up=false;
+  for(const p of new Set([...Object.keys(L),...Object.keys(R),...Object.keys(B)])){
+    const r=R[p],l=canon(p,L[p]),q=r&&!r.x?canon(p,r.d):undefined,b=B[p];if(l===null||q===null||l===q)continue;
+    const m=mt[p]||(b===undefined?+L[p]?.created||0:now),put=s=>{out[p]={d:JSON.parse(s),m:Math.max(m,(r?.m||0)+1)};up=true;if(s!==l)set[p]=JSON.parse(s)};
+    if(l===undefined){if(b!==undefined&&q===b){out[p]={x:1,m:Math.max(m,(r?.m||0)+1)};up=true}else set[p]=JSON.parse(q)}
+    else if(q===undefined){if(r?.x&&l===b)del.push(p);else put(l)}
+    else if(l===b)set[p]=JSON.parse(q);
+    else if(q===b)put(l);
+    else{const mine=m>r.m;if(/^(weeks|days|settings)\//.test(p)){const s=JSON.stringify(srt(fields(JSON.parse(l),JSON.parse(q),b&&JSON.parse(b),mine)));if(s===q)set[p]=JSON.parse(q);else put(s)}else if(mine)put(l);else set[p]=JSON.parse(q)}
+  }
+  return{out,set,del,up};
+}
+const gerr=(t,x={})=>Object.assign(new Error(t),{own:1},x);
+function gsi(){if(window.google?.accounts||document.querySelector('script[data-g]'))return;const s=document.createElement('script');s.src=GSI;s.async=true;s.dataset.g=1;s.onerror=()=>s.remove();document.head.append(s)}
+function popup(){return new Promise((res,rej)=>{
+  if(!window.google?.accounts){gsi();return rej(gerr('Kunne ikke nå Google. Tjek din forbindelse, og prøv igen.'))}
+  google.accounts.oauth2.initTokenClient({client_id:gid,scope:GS,login_hint:gs.mail||undefined,
+    callback:r=>{if(r.error||!google.accounts.oauth2.hasGrantedAllScopes(r,GS))return rej(gerr('Journalen fik ikke lov til at gemme i dit Google Drev.'));tok={t:r.access_token,e:Date.now()+r.expires_in*1000};gs.need=false;res(tok.t)},
+    error_callback:x=>rej(gerr(x?.type==='popup_failed_to_open'?'Vinduet fra Google blev blokeret. Tillad pop op-vinduer, og prøv igen.':'Du blev ikke logget ind.'))}).requestAccessToken();
+})}
+const fromHost=(m,ms)=>new Promise((res,rej)=>{gw?.rej(gerr('Afbrudt'));const t=setTimeout(()=>{gw=null;rej(gerr('Du blev ikke logget ind.'))},ms);gw={res:v=>{clearTimeout(t);gw=null;res(v)},rej:x=>{clearTimeout(t);gw=null;rej(x)}};host.postMessage(m)});
+async function token(ask){
+  if(tok&&tok.e>Date.now()+6e4)return tok.t;
+  if(host)return fromHost('g-token',4e4);
+  if(ask)return popup();
+  gs.need=true;throw gerr('');
+}
+function gmsg(x){ // answers from Journal.cs; true when it was one
+  const[a,b,c]=x.split('\n');if(!a.startsWith('g-'))return false;
+  if(a==='g-on'){gs.on=true;hostIn=b==='1';gboot()}
+  else if(a==='g-token'){tok={t:b,e:Date.now()+c*1000};gw?.res(b)}
+  else if(a==='g-out'){gs.in=false;hostIn=false;gw?.rej(gerr('Du er logget ud af Google. Log ind igen for at synkronisere.'))}
+  else if(a==='g-fail')gw?.rej(gerr(b==='scope'?'Journalen fik ikke lov til at gemme i dit Google Drev.':b==='offline'?'Kunne ikke nå Google. Tjek din forbindelse, og prøv igen.':'Du blev ikke logget ind.'));
+  return true;
+}
+async function g(path,o={},n=0){
+  const t=await token();let r;
+  try{r=await fetch(path.startsWith('https:')||path.startsWith('http:')?path:GA+path,{...o,headers:{...o.headers,Authorization:'Bearer '+t}})}catch{throw gerr('Ingen forbindelse. Dine trades er gemt her og bliver synkroniseret senere.')}
+  if(r.ok)return r;
+  if(r.status===401){tok=null;if(!n&&host)return g(path,o,1);gs.need=true;throw gerr('')}
+  const why=(await r.text().catch(()=>'')).slice(0,2000);
+  if(/storageQuotaExceeded/.test(why))throw gerr('Dit Google Drev er fyldt. Dine trades er stadig gemt her.');
+  if((r.status===429||r.status>=500||/rateLimit/i.test(why))&&n<2){await new Promise(f=>setTimeout(f,1500*(n+1)));return g(path,o,n+1)}
+  throw gerr('Google svarede ikke som ventet ('+r.status+'). Prøver igen senere.',{status:r.status});
+}
+async function glist(){const l=[];let t='';do{const j=await(await g('/drive/v3/files?spaces=appDataFolder&pageSize=1000&fields=nextPageToken,files(id,name,createdTime,headRevisionId)'+(t&&'&pageToken='+encodeURIComponent(t)))).json();l.push(...j.files||[]);t=j.nextPageToken||''}while(t);return l}
+// in two steps, because a chart picture can be larger than Google takes in one
+async function gput(name,id,blob){
+  const r=await g('/upload/drive/v3/files'+(id?'/'+encodeURIComponent(id):'')+'?uploadType=resumable&fields=id',{method:id?'PATCH':'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':blob.type},body:JSON.stringify(id?{}:{name,parents:['appDataFolder']})});
+  const to=r.headers.get('Location')||'';if(!to.startsWith(GA+'/'))throw gerr('Google svarede ikke som ventet. Prøver igen senere.');
+  return(await g(to,{method:'PUT',body:blob})).json();
+}
+const each=async(l,f)=>{const q=[...l];await Promise.all([1,2,3,4].map(async()=>{while(q.length)await f(q.shift())}))};
+const IMGS=FORM.trades.filter(f=>f[2]==='img').map(f=>f[0]),MIME=/^image\/(png|jpeg|webp|gif)$/;
+const pics=docs=>new Set(Object.entries(docs).flatMap(([p,r])=>p.startsWith('trades/')&&r.d?IMGS.map(k=>r.d[k]):[]).filter(i=>typeof i==='string'&&/^[\w-]{1,64}$/.test(i)));
+const gheld=()=>typing()||dlg.open||up>0;
+async function sync(ask,last){
+  if(!gs.in||!local||!meta)return;
+  if(gs.busy){again=true;return}
+  gs.busy=true;gs.msg='';again=false;clearTimeout(gt);let wait=0;
+  try{
+    if(ask)await token(true);else if(web&&!(tok&&tok.e>Date.now()+6e4)){gs.need=true;return}
+    gdraw();
+    for(let n=0;;n++){
+      const fs=await glist(),js=fs.filter(f=>f.name==='journal.json').sort((a,b)=>a.createdTime<b.createdTime?-1:a.createdTime>b.createdTime?1:a.id<b.id?-1:1),R={};
+      for(const f of js){
+        let x;try{x=await(await g('/drive/v3/files/'+encodeURIComponent(f.id)+'?alt=media')).json()}catch(y){if(y.own)throw y}
+        if(x?.app!=='na-trading-journal'||!x.docs||typeof x.docs!=='object')throw gerr('Journalen i dit Google Drev kunne ikke læses, så intet er ændret.');
+        if(x.v>1)throw gerr('Din journal i Google Drev er fra en nyere version. Opdater journalen her først.');
+        for(const[p,r]of Object.entries(x.docs))if(r&&typeof r==='object'&&!(R[p]?.m>=r.m))R[p]={...(r.x?{x:1}:{d:r.d}),m:+r.m||0};
+      }
+      flushAll();while(Object.keys(busy).length)await Promise.all(Object.values(busy));
+      if(!last&&gheld()){wait=15000;return} // never change a page someone is typing on
+      const L={};for(const c of COLS)for(const[i,d]of D[c])L[c+'/'+i]=d;
+      const mt={...meta.mt},x=merge(L,meta.base,R,mt,Date.now()),sets=Object.entries(x.set),split=p=>[p.slice(0,p.indexOf('/')),p.slice(p.indexOf('/')+1)];
+      for(const[p,d]of sets){const[c,i]=split(p);D[c]?.set(i,d)}for(const p of x.del){const[c,i]=split(p);D[c]?.delete(i)}
+      if(sets.length||x.del.length){W=null;await idb('docs','readwrite',s=>{let q;for(const[p,d]of sets)q=s.put(d,p);for(const p of x.del)q=s.delete(p);return q});changed=!!host||changed;if(!demo)render()}
+      // from here on this device knows everything Drive had, also if the rest fails
+      const now=p=>canon(p,L[p]===undefined&&!(p in x.set)||x.del.includes(p)?undefined:p in x.set?x.set[p]:L[p]);
+      for(const p of new Set([...Object.keys(R),...x.del])){const r=R[p],q=r&&!r.x?canon(p,r.d):undefined;if(q!==undefined&&q===now(p))meta.base[p]=q;else if(q===undefined&&now(p)===undefined)delete meta.base[p]}
+      await keepMeta();
+      const have=new Map(fs.filter(f=>f.name.startsWith('img-')).map(f=>[f.name.slice(4),f])),want=pics(x.out),mine=new Set(await idb('img','readonly',s=>s.getAllKeys()));
+      await each([...want].filter(i=>mine.has(i)&&!have.has(i)),async i=>gput('img-'+i,null,await idb('img','readonly',s=>s.get(i))));
+      if(x.up||js.length!==1){
+        // someone else saved in the meantime: start over with what they wrote
+        if(js[0]&&n<4){const c=await(await g('/drive/v3/files/'+encodeURIComponent(js[0].id)+'?fields=headRevisionId')).json();if(c.headRevisionId!==js[0].headRevisionId)continue}
+        await gput('journal.json',js[0]?.id,new Blob([JSON.stringify({app:'na-trading-journal',v:1,docs:x.out})],{type:'application/json'}));
+        for(const f of js.slice(1))await g('/drive/v3/files/'+encodeURIComponent(f.id),{method:'DELETE'});
+      }
+      for(const[p,r]of Object.entries(x.out)){const s=r.x?undefined:canon(p,r.d);if(s)meta.base[p]=s;else if(r.x)delete meta.base[p];if(meta.mt[p]===mt[p])delete meta.mt[p]}
+      for(const p in meta.mt)if(!(p in x.out)&&meta.mt[p]===mt[p])delete meta.mt[p];
+      gs.dirty=Object.keys(meta.mt).length>0;await keepMeta();
+      let got=0;
+      await each([...want].filter(i=>!mine.has(i)&&have.has(i)),async i=>{
+        const b=await(await g('/drive/v3/files/'+encodeURIComponent(have.get(i).id)+'?alt=media')).blob();if(!MIME.test(b.type))return;
+        await idb('img','readwrite',s=>s.put(b,i));if(!urls.has(i))urls.set(i,URL.createObjectURL(b));got++});
+      // pictures no trade uses any more; a day of patience, since another device may still be about to save the trade
+      const old=new Date(Date.now()-864e5).toISOString();for(const[i,f]of have)if(!want.has(i)&&f.createdTime<old)await g('/drive/v3/files/'+encodeURIComponent(f.id),{method:'DELETE'}).catch(()=>{});
+      meta.last=Date.now();await keepMeta();if(got&&!demo&&!gheld())render();if(ask)toast('Synkroniseret');break;
+    }
+  }catch(x){gs.msg=x.own?x.message:'Synkronisering mislykkedes. Dine trades er gemt her.';if(ask&&gs.msg)toast(gs.msg)}
+  finally{gs.busy=false;if(changed&&host)touched();gdraw();if(wait||again)gsoon(wait||1000)}
+}
+async function glogin(){
+  if(gs.wait)return;gs.wait=true;gs.msg='';
+  try{
+    const p=host?fromHost('g-login',31e4):popup();gdraw();await p;
+    const u=(await(await g('/drive/v3/about?fields=user(permissionId,emailAddress)')).json()).user;
+    if(meta.acct&&meta.acct.id!==u.permissionId){
+      if(COLS.some(c=>D[c].size)&&!confirm('Du brugte en anden Google-konto sidst. Trades på denne enhed bliver lagt sammen med dem på '+u.emailAddress+'. Vil du fortsætte?')){tok=null;host?.postMessage('g-logout');throw gerr('Du blev ikke logget ind.')}
+      meta.base={};meta.mt={};
+    }
+    meta.acct={id:u.permissionId,mail:u.emailAddress};gs.mail=u.emailAddress;gs.in=true;hostIn=!!host;await keepMeta();gs.wait=false;await sync();if(!gs.msg)toast('Logget ind');
+  }catch(x){gs.msg=x.own?x.message:'Du blev ikke logget ind.'}
+  gs.wait=false;gdraw();
+}
+async function glogout(){tok=null;gs.in=gs.need=gs.dirty=false;gs.msg='';clearTimeout(gt);meta.acct.out=1;await keepMeta();host?.postMessage('g-logout');gdraw();toast('Logget ud. Dine trades ligger stadig her.')}
+const glast=()=>{if(!meta?.last)return'';const d=new Date(meta.last),t=d.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'});return ds(d)===today()?'i dag kl. '+t:fd(ds(d))+' kl. '+t};
+const GL='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const PRIV='<p class="dim"><a href="https://chefenaz.github.io/na-trading-journal/privatliv.html" target="_blank" rel="noopener">Læs, hvordan journalen behandler dine data</a></p>';
+function gbox(){
+  if(!gs.on||!local||!meta)return'';if(web&&!gs.in)gsi();const err=gs.msg?`<p class="gerr" role="status">${e(gs.msg)}</p>`:'';
+  return gs.in?`<h2>Synkronisering</h2><p>Logget ind som <b>${e(gs.mail)}</b>. Dine trades og billeder følger med på alle enheder, hvor du logger ind.</p><p class="dim">${gs.busy?'Synkroniserer nu.':gs.need?'Google skal bekræfte dig igen, før der kan synkroniseres.':meta.last?'Senest synkroniseret '+glast()+'.':'Ikke synkroniseret endnu.'}</p>${err}<div class="row"><button class="pri" data-a="g-sync"${gs.busy?' disabled':''}>Synkroniser nu</button><button data-a="g-out"${gs.busy?' disabled':''}>Log ud</button></div>${PRIV}`
+    :`<h2>Brug journalen på flere enheder</h2><p>Log ind med Google på hver enhed, så følger dine trades og billeder med. De bliver gemt i dit eget Google Drev, og journalen kan ikke se dine andre filer. Har du allerede trades flere steder, bliver de lagt sammen.</p>${err}<div class="row"><button class="goog" data-a="g-in"${gs.wait?' disabled':''}>${GL}<span>${gs.wait?host?'Log ind i din browser':'Venter på Google':'Log ind med Google'}</span></button>${gs.wait&&host?'<button class="link" data-a="g-stop">Annuller</button>':''}</div>${PRIV}`;
+}
+const gdraw=()=>{if(document.body.classList.contains('guide'))return;bar();foot();const b=$('g-box');if(b&&!b.contains(document.activeElement?.matches?.('input')?document.activeElement:null))b.innerHTML=gbox()};
+addEventListener('online',()=>gsoon(1500));setInterval(()=>{if(!document.hidden)sync()},3e5);
+document.addEventListener('visibilitychange',()=>{if(document.hidden?gs.dirty:Date.now()-(meta?.last||0)>6e4)sync()});
+function start(st){
+  if(st?.ed){ed=st.ed;drawEd();dlg.showModal()}
+  render();
+}
+async function checkWeb(){try{await reg.update();if(!reg.installing&&!reg.waiting)toast('Du har den nyeste version')}catch{toast('Kunne ikke søge efter opdatering. Tjek din forbindelse.')}}
+async function goWeb(){flushAll();await Promise.all(Object.values(busy)).catch(()=>{});if(reg?.waiting)reg.waiting.postMessage('go');else location.reload()}
+if(web){
+  try{stay=!!localStorage.tjw}catch{}
+  $('ver').innerHTML='Version '+e(web)+' <button class="link" data-a="check">Søg efter opdatering</button>';
+  addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();inst=ev;if(!stay)render()});
+  const sw=navigator.serviceWorker;
+  if(sw){
+    sw.addEventListener('message',ev=>{const x=ev.data;if(x?.v&&x.v!==web&&!upd){upd={v:x.v,n:x.n};if(!document.body.classList.contains('guide'))bar()}});
+    sw.addEventListener('controllerchange',()=>{if(upd?.busy)location.reload()});
+    sw.register('sw.js').then(r=>{
+      reg=r;let last=Date.now();const ask=()=>r.waiting?.postMessage('info');ask();
+      r.addEventListener('updatefound',()=>{const n=r.installing;n?.addEventListener('statechange',()=>{if(n.state==='installed'&&sw.controller)ask()})});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>36e5){last=Date.now();r.update().catch(()=>{})}});
+    }).catch(()=>{});
+  }
+}
+window.claude?.hot?.snapshot?.(()=>({ed:ed&&!ed.ro?ed:null}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+(async()=>{
+  if(!window.claude?.use){try{await startLocal()}catch{mode='temp';ok.weeks=ok.days=true}foot();render();if(local&&(host||web))openMeta().catch(()=>{});return}
+  claude.use('assets').then(a=>{assets=a;if(ed)drawEd()}).catch(()=>{});
+  claude.use('downloads').then(a=>{dl=a;if(page==='trades'&&!typing())render()}).catch(()=>{});
+  try{db=await claude.use('db')}catch{}
+  if(!db){mode='temp';ok.weeks=ok.days=true;render();return}
+  const timer=setTimeout(()=>{late=true;if(mode==='load')main.innerHTML='<div class="w empty"><h2>Kan ikke hente din journal endnu</h2><p class="dim">Prøver stadig. Tjek din forbindelse, hvis det bliver ved.</p></div>';render()},10000);
+  for(const c of COLS)db.collection(c).onSnapshot(s=>{
+    const m=new Map(s.docs.map(d=>[d.id,d.data()]));
+    if(c==='weeks'&&(wt||busy['weeks/'+Wk])&&W)m.set(Wk,structuredClone(W));
+    if(c==='days'&&dd_)m.set(dd_.id,dd_.data);
+    D[c]=m;if(c==='weeks'&&!wt&&!typing())W=null;
+    if(!s.metadata.fromCache)ok[c]=true;
+    if(COLS.every(k=>ok[k])){clearTimeout(timer);late=false}
+    if(ok.trades||m.size&&c==='trades')mode='on';
+    if(!typing()&&!demo)render();
+  },x=>{clearTimeout(timer);late=true;if(mode==='load')main.innerHTML='<div class="w empty"><h2>Din journal kunne ikke åbnes</h2><p class="dim">Genindlæs siden for at prøve igen.</p></div>';render()});
+})();
+}
+</script>
+</body>
+</html>
