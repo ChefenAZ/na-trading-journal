@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W35hQM8BDj93/kPz0DqhTCNq6NJi51P2sEfMZJkh+E4=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.4.1"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver pÃ¥ din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oq07SHCWGZpun2BOyQMeiTvLED4HsqHwXhGA/qA1t3E=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.5.0"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver pÃ¥ din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <title>NA Trading Journal</title>
 <meta name="claude:search" content="NA Trading Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -102,12 +102,15 @@ dialog form{padding:0 max(16px,3vw)}
 .hm{display:grid;gap:4px;margin:16px 0 12px;align-items:center}.hm span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:visible}.hm i{aspect-ratio:1;border-radius:4px;border:1px solid var(--line)}.hm .no{border-color:transparent}.hm .td{outline:2px solid #fff;outline-offset:1px}
 .lgd{gap:5px;font-size:13px;color:var(--dim);margin-bottom:14px}.lgd i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}.lgd span:first-child{margin-right:4px}.lgd span:last-child{margin-left:4px}
 i.q0{background:#7f1d1d}i.q1{background:#1e3a8a}i.q2{background:#1d4ed8}i.q3{background:#3b82f6}i.q4{background:#93c5fd}.hm i[class^=q]{border-color:transparent}
+.kp .fig{display:block;font-size:28px;margin:6px 0 8px;white-space:nowrap}.fl{gap:16px;font-size:13px;color:var(--dim)}.fl i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.fl .ds{background:repeating-linear-gradient(90deg,var(--loss) 0 5px,transparent 5px 8px)}.xb{grid-template-columns:1fr auto}.xb .tr{grid-column:1/-1}.br>b small{font-weight:500}.mvr{display:grid;grid-template-columns:1.3fr 1.1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}.mvr select{width:100%}.mvr .link{margin:0 0 0 6px}
 .btn{border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;font-weight:600;color:var(--ink);text-decoration:none}.btn:hover{border-color:var(--sky)}
 @media(max-width:900px){.c21{grid-template-columns:minmax(0,1fr)}}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}
 .slot{border:1px dashed var(--line);border-radius:8px;min-height:120px;display:grid;place-items:center;text-align:center;overflow:hidden;position:relative;color:var(--dim);font-size:14px;cursor:pointer;padding:8px}
 .slot:focus-within{outline:2px solid var(--sky)}
 .slot input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}.brk button{display:flex;align-items:center;gap:14px;border-radius:14px;padding:12px 14px;text-align:left;font-size:17px}.brk i{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#2563eb45;color:#fff;font:800 15px Montserrat,"Segoe UI",sans-serif}
+.ist{display:flex;gap:6px;margin-top:14px}.ist i{flex:1;height:4px;border-radius:9px;background:var(--line)}.ist .on{background:var(--blue)}.iop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;padding:18px 0 10px;align-items:end}.dh .row{flex-wrap:nowrap;flex:none}#im-go{white-space:nowrap;flex:none}#im-sum b{white-space:nowrap}.iop select{width:100%}.itb{margin:14px 0}.itb td:first-child{width:36px}
 .slot img{width:100%;border-radius:4px}
 .bar{background:#1d3a8a;color:#fff;padding:10px 0;font-size:15px}.upd{background:#2563eb}.upd span{flex:1 1 260px}.upd button{background:#fff;color:#0b1a44;border-color:#fff}
 #tip{position:fixed;pointer-events:none;background:#0a122e;border:1px solid #93c5fd66;color:#fff;padding:7px 10px;border-radius:6px;font-size:14px;z-index:20;display:none;white-space:pre-line}
@@ -115,7 +118,7 @@ i.q0{background:#7f1d1d}i.q1{background:#1e3a8a}i.q2{background:#1d4ed8}i.q3{bac
 #toast button{background:none;border:0;color:#1d4ed8;font-weight:800}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-block:22px 34px;font-size:14px;color:var(--dim)}footer a{color:#fff;font-weight:800;text-decoration:none}
 @media(max-width:900px){.mpl{justify-items:start}.cal .wr i{display:none}.cal div.wk{margin-left:4px;padding:6px}header .w{flex-wrap:wrap}nav{order:3;flex-basis:100%}.lock{flex:1}}
-@media(max-width:600px){.mnav{gap:8px}.mnav h1{font-size:24px;min-width:8.4em}.mpl{justify-items:start}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis b{font-size:22px}.fg>.s2{grid-column:span 3}.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal .wk{display:none}.cal button{padding:4px}.cal b{font-size:13px;letter-spacing:-.03em}.cal small{display:none}
+@media(max-width:600px){.mnav{gap:8px}.mnav h1{font-size:24px;min-width:8.4em}.mpl{justify-items:start}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis b{font-size:22px}.fg>.s2{grid-column:span 3}.mvr{grid-template-columns:1fr 1fr;padding-bottom:10px;border-bottom:1px solid var(--line)}.mvr .link{text-align:right}.dash>.kpg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp{padding:14px}.kp .fig{font-size:22px}.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal .wk{display:none}.cal button{padding:4px}.cal b{font-size:13px;letter-spacing:-.03em}.cal small{display:none}
 dialog{height:100dvh;border-radius:0}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
@@ -156,7 +159,15 @@ const OPT={symbol:['NQ','ES','MNQ','MES'],direction:['Long','Short'],session:['A
  dol:['PDL/PDH','9:30 Wick','Sessions Liquidity','NWOG/NDOG','Untapped FVG','LRLR','EQH/EQL','1HR/4HR Swing','PWL/PWH','No Wick Candle','Data Wick','Weekly/Daily Low/High'],
  emotion:['Fokuseret','Rolig','Confident','Nervøs','FOMO','Frustreret','Træt'],market:['Trending','Ranging','Reversing','Lav Volatilitet','Høj Volatilitet'],
  mistakes:['Gik ind for tidligt','Flyttede stop loss','For stor position','Revenge trade','Overtrading','Intet setup','Lukkede for tidligt'],
- size:['25K','50K','100K','150K'],status:['Aktiv','Bestået','Payout','Tabt']};
+ size:['25K','50K','100K','150K'],status:['Aktiv','Bestået','Payout','Tabt'],
+  kind:['Konto','Abonnement','Andet'],lostin:['Eval','Funded'],reason:['Max drawdown','Dagligt tab','Overtrading','For stor position','Revenge trade','Tidspres']};
+// Prop firms with the account types they sell or have sold, in alphabetical order. Checked December 2026. Anything else can be typed, and is offered the next time.
+// The pattern catches other ways to write the name.
+const FIRMS=[['Alpha Futures',['Zero','Standard','Advanced','Premium'],/^alpha ?futures$/i],['Apex',['EOD','Intraday'],/^apex( trader( funding)?)?$/i],['FTMO',['1-Step','2-Step','2-Step Swing'],/^ftmo$/i],['Lucid',['Pro','Flex','Daily','Direct'],/^lucid( ?trading)?$/i],
+  ['MyFundedFutures',['Rapid','Rapid EOD','Pro','Builder','Flex','Core'],/^(my ?funded ?futures|mffu)$/i],['Take Profit Trader',[],/^(take ?profit ?trader|tpt)$/i],['Topstep',[],/^top ?step(trader)?$/i],['Tradeify',['Growth','Select','Lightning'],/^tradeify$/i]];
+const firmOf=v=>{v=String(v||'').trim();return FIRMS.find(x=>x[2].test(v))?.[0]||v};
+const typesOf=v=>[...new Set([...(FIRMS.find(x=>x[0]===v)?.[1]||[]),...all('expenses').filter(t=>t.type&&!isSub(t)&&firmOf(t.firm)===v).map(t=>t.type)])];
+const DIRECT=/^(direct|lightning|instant|straight)/i;
 const FORM={
  trades:[['date','Dato','date',2],['time','Tidspunkt','time',2],['name','Navn (valgfrit)','text',2],['symbol','Marked','pick'],['direction','Retning','pick',3],['result','Resultat','pick',3],
   ['pnl','P&L i $','number',2],['rr','Resultat i R','number',2],['riskusd','Risiko i $','number',2],['account','Konti','accts'],
@@ -165,8 +176,12 @@ const FORM={
   ['mistakes','Fejl','multi'],['emotion','Følelser','pick'],['market','Markedsforhold','pick'],
   ['htf','Higher timeframe (HTF)','img',2],['mtf','Mid timeframe (MTF)','img',2],['ltf','Lower timeframe (LTF)','img',2],
   ['notes','Noter og refleksion','area'],['improve','Én ting jeg gør bedre næste gang','area']],
- expenses:[['firm','Propfirm eller udgift','text',3],['date','Købsdato','date',3],['size','Kontostørrelse','pick'],['status','Status','pick'],['cost','Pris i $','number',3],['payout','Modtagne payouts i $','number',3]]};
-const FIXED=['direction','result'];
+ expenses:[['kind','Hvad har du købt?','pick'],['firm','Propfirm','pick'],['type','Kontotype','pick'],['direct','Startede som funded, uden eval','check'],['size','Kontostørrelse','pick'],['date','Købsdato','date',3],['cost','Pris ved køb i $','number',3],['status','Status','pick'],
+  ['lostin','Hvornår mistede du den?','pick'],['reason','Hvorfor?','pick'],['closed','Dato du mistede den','date',3],['log','Payouts og flere udgifter','moves'],['note','Note','area']]};
+// not an account at a prop firm: no size, status or result
+const isSub=t=>t.kind?t.kind!=='Konto':!t.size;
+const shown=(k,d)=>['lostin','reason','closed'].includes(k)?d.kind==='Konto'&&d.status==='Tabt':['type','direct'].includes(k)?d.kind==='Konto'&&!!d.firm:['size','status'].includes(k)?d.kind==='Konto':true;
+const FIXED=['direction','result','kind','lostin'];
 // sections whose choices each person can change under Indstillinger; stored in settings/main as lists
 const CUST=[['setup','Setup'],['confluences','Confluences'],['dol','DOL'],['symbol','Marked']];
 const cleanList=l=>[...new Set(l.filter(v=>typeof v==='string').map(v=>v.trim().slice(0,60)).filter(Boolean))].slice(0,100);
@@ -229,6 +244,8 @@ host?.addEventListener('message',async ev=>{
   else if(ev.data==='backup-failed')toast('Automatisk backup mislykkedes');
   else if(ev.data.startsWith('version\n'))$('ver').innerHTML='Version '+e(ev.data.slice(8))+' <button class="link" data-a="check">Søg efter opdatering</button>';
   else if(ev.data.startsWith('update\n')){const[,v,...n]=ev.data.split('\n');if(upd?.v!==v)upd={v,n:n.join(' ')};bar()}
+  else if(ev.data.startsWith('file\n'))found(ev.data);
+  else if(ev.data==='watch-failed'){setW({on:false});toast('Journalen kan ikke åbne mappen Overførsler')}
   else if(ev.data==='update-none')toast('Du har den nyeste version');
   else if(ev.data==='update-offline')toast('Kunne ikke søge efter opdatering. Tjek din forbindelse.');
   else if(ev.data==='update-failed'){if(upd)upd.busy=false;bar();toast('Opdateringen kunne ikke hentes. Prøv igen om lidt.')}
@@ -257,7 +274,7 @@ function clean(path,d){
     for(const k of['priorities','reminders','d0','d1','d2','d3','d4','d5','d6'])if(Array.isArray(d[k]))o[k]=d[k].filter(t=>t&&typeof t==='object').slice(0,500).map(t=>({t:S(t.t??''),d:!!t.d}));
     return o;
   }
-  const T=Object.fromEntries((FORM[c]||[]).map(f=>[f[0],f[2]]));if(c==='trades'){T.total='number';if(Array.isArray(d.accts))o.accts=d.accts.filter(z=>z&&typeof z==='object'&&typeof z.a==='string'&&z.a).slice(0,50).map(z=>({a:S(z.a),n:cnt(typeof z.n==='object'?1:z.n)}))}
+  const T=Object.fromEntries((FORM[c]||[]).map(f=>[f[0],f[2]]));if(c==='expenses')T.payout='number';if(c==='trades'){T.total='number';if(Array.isArray(d.accts))o.accts=d.accts.filter(z=>z&&typeof z==='object'&&typeof z.a==='string'&&z.a).slice(0,50).map(z=>({a:S(z.a),n:cnt(typeof z.n==='object'?1:z.n)}))}
   for(const[k,v]of Object.entries(d)){
     if(v==null||!/^[a-z]\w{0,30}$/i.test(k)||k==='id'||k==='accts')continue;const y=T[k];
     if(y==='multi')o[k]=(Array.isArray(v)?v:[v]).filter(z=>typeof z==='string').slice(0,100).map(S);
@@ -294,11 +311,19 @@ const totOf=t=>{const n=nOf(acOf(t));return n>1?t.total??(t.pnl==null?null:+(t.p
 const trades=()=>all('trades').map(t=>{const ac=acOf(t);return{...t,ac,nk:nOf(ac),pnl:totOf(t)}}).sort((a,b)=>key(a)<key(b)?-1:1).map((t,i,a)=>{t.no=i&&a[i-1].date===t.date?a[i-1].no+1:1;return t});
 const share=(t,a)=>{const ac=t.ac.filter(x=>x.a===a),n=nOf(ac);return{...t,ac,nk:n,pnl:t.pnl==null?t.pnl:+(t.pnl*n/t.nk).toFixed(2)}};
 const many=t=>t.nk>1?t.nk+' konti':'';
+// An expense keeps cost and payout as totals, as older versions do. log has the dated parts of them, one per line: date;kind;amount.
+// What the lines do not explain is the price at the purchase, and payouts without a date.
+const MK=['Payout','Reset','Aktivering','Månedlig betaling','Andet'],r2=v=>+(+v).toFixed(2);
+function parts(t){
+  const l=String(t.log||'').split('\n').map(x=>x.split(';')).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])&&!isNaN(pd(x[0]))&&MK.includes(x[1])&&N(x[2])>0).map(([d,k,a])=>({d,k,a:+a})),sum=p=>l.filter(x=>(x.k==='Payout')===p).reduce((s,x)=>s+x.a,0);
+  return{l,base:Math.max(0,r2((N(t.cost)||0)-sum(false))),rest:Math.max(0,r2((N(t.payout)||0)-sum(true)))};
+}
+const moves=t=>{const p=parts(t);return[{d:t.date,k:'Køb',a:-p.base},...p.l.map(x=>({...x,a:x.k==='Payout'?x.a:-x.a})),{d:t.date,k:'Payout',a:p.rest,u:true}].filter(x=>x.a)};
 const tname=t=>t.name||[t.symbol,t.direction].filter(Boolean).join(' ')||wd(t.date);
 // choices that used to be built in: still shown on trades that have them, no longer offered
 const OLD={setup:['NA Modellen','Judas swing','PO3','FVG','Order block'],confluences:['HTF bias','Draw on liquidity','15m gap','Liquidity sweep','Inverse FVG','Displacement','Kill zone'],market:['Trend','Range','Choppy','Nyheder']};
 const own=k=>{const l=CUST.some(c=>c[0]===k)&&D.settings.get('main')?.lists?.[k];return Array.isArray(l)?l:null};
-const picks=k=>own(k)||opts(k); // offered in the trade form; opts also has everything used in trades, for filters
+const picks=k=>k==='type'?typesOf(ed.d.firm):k==='firm'?[...new Set([...FIRMS.map(x=>x[0]),...all('expenses').filter(t=>!isSub(t)).map(t=>firmOf(t.firm)).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'da')):own(k)||opts(k); // offered in the trade form; opts also has everything used in trades, for filters
 async function setMain(x){
   if(!ok.settings&&mode!=='temp')throw{message:'Dine indstillinger er ved at blive hentet. Prøv igen om lidt.'};
   await save('settings','main',{...(D.settings.get('main')||{}),...x});
@@ -320,7 +345,7 @@ async function renameOpt(k,i,v){
   if(k==='symbol'&&U.symbol===old){U.symbol=v;keep()}
   l[i]=v;await setList(k,l);render();toast('Omdøbt');
 }
-const opts=k=>[...new Set([...(own(k)||OPT[k]||[]),...all(k==='size'||k==='status'?'expenses':'trades').flatMap(t=>k==='account'?acOf(t).map(x=>x.a):t[k]||[]).filter(v=>!OLD[k]?.includes(v))])];
+const opts=k=>[...new Set([...(own(k)||OPT[k]||[]),...all(['size','status','kind','lostin','reason'].includes(k)?'expenses':'trades').flatMap(t=>k==='account'?acOf(t).map(x=>x.a):t[k]||[]).filter(v=>!OLD[k]?.includes(v))])];
 
 function stats(ts){
   const w=ts.filter(t=>t.result==='Win'),l=ts.filter(t=>t.result==='Loss'),sum=a=>a.reduce((s,t)=>s+(t.pnl||0),0);
@@ -335,7 +360,7 @@ function stats(ts){
 
 /* ---------- pages ---------- */
 const PAGES=[['dashboard','Overblik'],['trades','Trades'],['calendar','Kalender'],['week','Uge'],['expenses','Udgifter']];
-const U={period:'all',account:'',symbol:'',unit:'$',by:'week',q:'',res:'',group:'',view:'table',sort:'new'};
+const U={period:'all',account:'',symbol:'',unit:'$',by:'week',q:'',res:'',group:'',view:'table',sort:'new',xper:'all',xfirm:'',xdim:'firm',xpass:'firm',xview:'acc'};
 try{Object.assign(U,JSON.parse(localStorage.tj||'{}'),{q:''})}catch{}
 if(U.res==='todo')U.res='';if(U.account==='Privat')U.account='Live';
 const keep=()=>{try{localStorage.tj=JSON.stringify(U)}catch{}};
@@ -350,7 +375,9 @@ function remind(){
 function bar(){
   $('bar').innerHTML=(upd?`<div class="bar upd"><div class="w row sp"><span><b>Version ${e(upd.v)} er klar.</b> ${e(upd.n)}</span><button data-a="update"${upd.busy?' disabled':''}>${upd.busy?'Henter opdatering':'Opdater'}</button></div></div>`:'')+(demo?'<div class="bar"><div class="w row sp"><span>Eksempel-trades. Intet af det her bliver gemt.</span><button data-a="demo-off">Tilbage til min journal</button></div></div>'
     :mode==='temp'?'<div class="bar"><div class="w">Der kan ikke gemmes her, så det du skriver forsvinder, når du lukker siden.</div></div>'
+    :pend.length?`<div class="bar"><div class="w row sp"><span><b>${pend[0].n} ${pend[0].n===1?'ny trade':'nye trades'}</b> ${pend[0].b?'fra '+BRK[pend[0].b][0]+' ':''}i ${e(pend[0].f.name)}</span><span class="row"><button data-a="pick">Se og importér</button><button data-a="pick-no">Ikke nu</button></span></div></div>`
     :gs.in&&gs.need&&!gs.hid&&navigator.onLine?'<div class="bar"><div class="w row sp"><span>Bekræft din Google-konto for at synkronisere.</span><span class="row"><button data-a="g-sync">Synkroniser</button><button data-a="g-hide">Ikke nu</button></span></div></div>'
+    :host&&local&&Wt.on==null&&all('trades').some(t=>t.imp)?'<div class="bar"><div class="w row sp"><span>Skal journalen selv opdage nye filer fra din platform? Den ser kun i mappen Overførsler på denne computer.</span><span class="row"><button data-a="w-on">Ja, slå til</button><button data-a="w-off">Nej tak</button></span></div></div>'
     :remind()?'<div class="bar"><div class="w row sp"><span>Det er tid til en backup af dine trades.</span><span class="row"><button data-a="backup">Hent backup</button><button data-a="later">Ikke nu</button></span></div></div>'
     :late?'<div class="bar"><div class="w">Kan ikke hente dine data endnu. Det du ser, kan være forældet.</div></div>':'');
 }
@@ -369,10 +396,11 @@ function render(){
   if(!demo&&mode==='load'){return}
   charts=[];main.innerHTML=VIEW[page]();charts.forEach(f=>f());
 }
-const noTrades=()=>`<div class="w empty"><h1>Log din første trade</h1><p style="margin-top:12px">Så bygger journalen selv din equity-kurve, win rate og statistik over, hvad der tjener og koster dig penge.</p><div class="row"><button class="pri" data-a="new">Log trade</button><button data-a="demo">Se den med eksempel-trades</button></div></div>`;
+const noTrades=()=>`<div class="w empty"><h1>Log din første trade</h1><p style="margin-top:12px">Så bygger journalen selv din equity-kurve, win rate og statistik over, hvad der tjener og koster dig penge.</p><div class="row"><button class="pri" data-a="new">Log trade</button><button data-a="import">Importér trades</button><button data-a="demo">Se den med eksempel-trades</button></div></div>`;
 const PER=[['all','Hele perioden'],['week','Denne uge'],['month','Denne måned'],['30','Seneste 30 dage'],['90','Seneste 90 dage'],['year','I år']];
+const since=p=>{const t=today();return{all:'',week:mon(t),month:t.slice(0,8)+'01',30:addD(t,-29),90:addD(t,-89),year:t.slice(0,4)+'-01-01'}[p]||''};
 function filtered(){
-  const t=today(),from={all:'',week:mon(t),month:t.slice(0,8)+'01',30:addD(t,-29),90:addD(t,-89),year:t.slice(0,4)+'-01-01'}[U.period]||'';
+  const from=since(U.period);
   return trades().filter(x=>x.date>=from&&(!U.account||x.ac.some(y=>y.a===U.account))&&(!U.symbol||x.symbol===U.symbol)).map(x=>U.account?share(x,U.account):x);
 }
 const half=x=>{const m=/^(\d\d):(\d\d)/.exec(x||'');if(!m)return'';const h=+m[1],l=+m[2]>29;return m[1]+(l?':30-':':00-')+(l?p2((h+1)%24)+':00':m[1]+':30')};
@@ -442,7 +470,7 @@ const VIEW={
 settings(){
   if(demo)return'<div class="w empty"><h1>Indstillinger</h1><p style="margin-top:12px">Gå tilbage til din egen journal for at ændre dine valg.</p></div>';
   if(!ok.settings&&mode!=='temp')return'<div class="w empty"><p class="dim">Henter dine indstillinger.</p></div>';
-  return`<div class="w"><section><h1>Indstillinger</h1>${gs.on?`<div id="g-box" class="gbox">${gbox()}</div></section><section style="border-top:1px solid var(--line)">`:''}<p class="dim" style="margin-top:6px;max-width:70ch">Vælg selv, hvad du kan vælge imellem, når du logger en trade. Klik på et valg for at omdøbe det, så bliver det også omdøbt i dine gamle trades. Fjerner du et valg, beholder dine gamle trades det.</p>
+  return`<div class="w"><section><h1>Indstillinger</h1>${gs.on?`<div id="g-box" class="gbox">${gbox()}</div></section><section style="border-top:1px solid var(--line)">`:''}${host&&local?`<div class="gbox"${gs.on?' style="margin:0"':''}><h2>Automatisk import</h2><p>Når du henter en fil med trades fra din platform, opdager journalen den og spørger, om du vil importere dem.</p><p class="dim">Den ser kun på nye CSV- og HTML-filer i mappen Overførsler. Intet forlader computeren.</p><div class="row"><button data-a="${Wt.on?'w-off':'w-on'}"${Wt.on?'':' class="pri"'}>${Wt.on?'Slå fra':'Slå til'}</button></div></div></section><section style="border-top:1px solid var(--line)"><h2>Dine valg</h2>`:''}<p class="dim" style="margin-top:6px;max-width:70ch">Vælg selv, hvad du kan vælge imellem, når du logger en trade. Klik på et valg for at omdøbe det, så bliver det også omdøbt i dine gamle trades. Fjerner du et valg, beholder dine gamle trades det.</p>
   <div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${CUST.map(([k,l])=>`<div id="s-${k}"><div class="row sp" style="min-height:44px"><h2>${l}</h2>${own(k)?`<button class="link" data-sr="${k}" style="margin:0">Nulstil</button>`:''}</div>${picks(k).map((v,i)=>`<div class="task"><input type="text" maxlength="60" data-sk="${k}" data-i="${i}" aria-label="Omdøb ${e(v)}" value="${e(v)}"><button data-sx="${k}" data-i="${i}" aria-label="Fjern ${e(v)}">Fjern</button></div>`).join('')||'<p class="dim" style="padding:10px 0">Ingen valg endnu.</p>'}<div class="row" style="flex-wrap:nowrap;margin-top:12px"><input id="sa-${k}" data-sa="${k}" maxlength="60" placeholder="Nyt valg" aria-label="Nyt valg under ${l}"><button data-sb="${k}" style="flex:none">Tilføj</button></div></div>`).join('')}</div></section></div>`;
 },
 dashboard(){
@@ -468,7 +496,7 @@ trades(){
   ts.sort({new:(a,b)=>key(a)<key(b)?1:-1,old:(a,b)=>key(a)<key(b)?-1:1,best:(a,b)=>(b.pnl||0)-(a.pnl||0),worst:(a,b)=>(a.pnl||0)-(b.pnl||0)}[U.sort]);
   const g=new Map();
   for(const t of ts){const k=U.group==='result'?t.result||'Intet resultat':U.group==='month'?fd(t.date,{month:'long',year:'numeric'}):U.group==='setup'?t.setup||'Intet setup':'';if(!g.has(k))g.set(k,[]);g.get(k).push(t)}
-  return`<div class="w"><section><div class="row sp"><h1>Trades</h1>${dl&&!demo?'<button data-a="csv">Eksportér CSV</button>':''}</div><div class="row" style="margin:18px 0"><input id="q" type="search" placeholder="Søg i noter, setups og fejl" aria-label="Søg" value="${e(U.q)}" style="max-width:300px">
+  return`<div class="w"><section><div class="row sp"><h1>Trades</h1>${demo?'':`<div class="row"><button data-a="import">Importér trades</button>${dl?'<button data-a="csv">Eksportér CSV</button>':''}</div>`}</div><div class="row" style="margin:18px 0"><input id="q" type="search" placeholder="Søg i noter, setups og fejl" aria-label="Søg" value="${e(U.q)}" style="max-width:300px">
   ${sel_('u-res','Resultat',U.res,[['','Alle resultater'],'Win','Loss',['BE','Break-even']])}${sel_('u-group','Gruppér',U.group,[['','Ingen gruppering'],['result','Efter resultat'],['month','Efter måned'],['setup','Efter setup']])}${sel_('u-sort','Sortér',U.sort,[['new','Nyeste først'],['old','Ældste først'],['best','Største win'],['worst','Største loss']])}${sel_('u-view','Visning',U.view,[['table','Tabel'],['gallery','Chart-galleri']])}</div>
   ${ts.length?[...g].map(([k,a])=>`${k?`<div class="row sp" style="margin:26px 0 8px"><h2>${e(k)}</h2><span class="dim">${a.length} trade${a.length===1?'':'s'}, ${money(stats(a).pnl)}</span></div>`:''}${U.view==='gallery'?gallery(a):table(a)}`).join(''):'<p class="dim">Ingen trades passer. Ryd søgningen, eller vælg et andet resultat.</p>'}</section></div>`;
 },
@@ -497,10 +525,35 @@ week(){
   <div class="grid" style="margin-top:24px">${area('good','Hvad gik godt','')}${area('fix','Hvad kostede dig penge','')}${area('next','Fokus i næste uge','')}</div></section></div>`;
 },
 expenses(){
-  const x=all('expenses').sort((a,b)=>a.date<b.date?1:-1),c=x.reduce((s,t)=>s+(t.cost||0),0),p=x.reduce((s,t)=>s+(t.payout||0),0);
-  if(!x.length)return`<div class="w empty"><h1>Hold styr på dine propfirm-udgifter</h1><p style="margin-top:12px">Tilføj hver eval, reset eller abonnement med pris og payouts. Så ser du profit og ROI pr. konto.</p><div class="row"><button class="pri" data-a="new-x">Tilføj udgift</button></div></div>`;
-  return`<div class="w"><section><div class="row sp"><h1>Udgifter</h1><button data-a="new-x">Tilføj udgift</button></div><div class="kpis" style="margin-bottom:14px"><div><span>Brugt</span><b>${money(c,0)}</b></div><div><span>Payouts</span><b>${money(p,0)}</b></div><div><span>Profit</span><b class="${cls(p-c)}">${money(p-c)}</b></div><div><span>ROI</span><b>${c?Math.round((p-c)/c*100)+' %':'–'}</b></div></div>
-  <table class="stack"><thead><tr><th>Firma</th><th>Størrelse</th><th>Status</th><th>Købt</th><th class="num">Pris</th><th class="num">Payout</th><th class="num">Profit</th><th class="num">ROI</th></tr></thead><tbody>${x.map(t=>{const f=(t.payout||0)-(t.cost||0);return`<tr><td data-l="Firma"><button class="link" data-x="${e(t.id)}">${e(t.firm||'Uden navn')}</button></td><td data-l="Størrelse">${e(t.size)}</td><td data-l="Status">${e(t.status)}</td><td data-l="Købt">${fd(t.date,{day:'numeric',month:'short',year:'numeric'})}</td><td data-l="Pris" class="num">${money(t.cost||0,0)}</td><td data-l="Payout" class="num">${money(t.payout||0,0)}</td><td data-l="Profit" class="num ${cls(f)}">${money(f)}</td><td data-l="ROI" class="num">${t.cost?Math.round(f/t.cost*100)+' %':''}</td></tr>`}).join('')}</tbody></table></section></div>`;
+  const X=all('expenses').map(t=>({...t,firm:firmOf(t.firm)||'Uden navn',m:moves(t)})).sort((a,b)=>a.date<b.date?1:-1);
+  if(!X.length)return`<div class="w empty"><h1>Hvad koster dine propfirms dig?</h1><p style="margin-top:12px">Tilføj hver konto med pris, resets og payouts. Så ser du din profit og ROI, hvilke firmaer der tjener dig penge, og hvor mange evals du består.</p><div class="row"><button class="pri" data-a="new-x">Tilføj konto eller udgift</button><button data-a="demo">Se den med eksempler</button></div></div>`;
+  const firms=[...new Set(X.map(t=>t.firm))].sort((a,b)=>a.localeCompare(b,'da')),F=firms.includes(U.xfirm)?U.xfirm:'',from=since(U.xper);
+  const A=X.filter(t=>!F||t.firm===F).map(t=>({...t,m:t.m.filter(x=>x.d>=from)})),M=A.flatMap(t=>t.m.map(x=>({...x,t}))),S=l=>{const c=-l.reduce((s,x)=>s+Math.min(0,x.a),0),p=l.reduce((s,x)=>s+Math.max(0,x.a),0);return{c,p,n:p-c,roi:c?(p-c)/c*100:null}};
+  const s=S(M),pc=v=>v==null?'–':(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString('da-DK')+' %',dec=v=>v.toFixed(2).replace('.',','),pl=(n,a,b)=>n+' '+(n===1?a:b);
+  const K=A.filter(t=>!isSub(t)),now=K.filter(t=>t.status!=='Tabt'),fun=t=>t.direct||t.status==='Bestået'||t.status==='Payout'||t.payout>0,new_=K.filter(t=>t.date>=from),lost=K.filter(t=>t.status==='Tabt'&&(t.closed||t.date)>=from);
+  // an account that reached funded was passed, also if it was lost later. Accounts still in eval are not counted yet
+  const res=t=>t.direct?null:t.lostin==='Funded'||fun(t)?1:t.status==='Tabt'?0:null,done=new_.filter(t=>res(t)!=null),won=done.filter(res),evc=done.reduce((n,t)=>n+parts(t).base+parts(t).l.filter(x=>x.k==='Reset').reduce((q,x)=>q+x.a,0),0);
+  const pays=M.filter(x=>x.a>0),first=new_.map(t=>{const d=parts(t).l.filter(x=>x.k==='Payout').map(x=>x.d).sort()[0];return d?Math.round((pd(d)-pd(t.date))/864e5):null}).filter(x=>x>=0&&x!=null),avg=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:null;
+  const card=(l,v,sub,c='')=>`<div class="card kp"><span class="dim">${l}</span><b class="fig ${c}">${v}</b><span class="dim">${sub}</span></div>`;
+  const dims=[['firm','Firma'],['type','Kontotype'],['size','Størrelse']],key=(t,k)=>k!=='firm'&&isSub(t)?'Ikke en konto':k==='type'&&t.type?t.firm+' '+t.type:t[k]||'Ikke valgt',grp=(l,f)=>{const m=new Map();for(const x of l){const k=f(x);m.set(k,[...(m.get(k)||[]),x])}return[...m]};
+  const g=grp(M,x=>key(x.t,U.xdim)).map(([k,l])=>[k,S(l)]).sort((a,b)=>b[1].n-a[1].n),mx=Math.max(1,...g.map(x=>Math.abs(x[1].n)));
+  const kinds=grp(M.filter(x=>x.a<0),x=>x.k==='Køb'?(isSub(x.t)?(x.t.kind==='Andet'?'Andet':'Abonnementer'):'Køb af konti'):{Reset:'Resets',Aktivering:'Aktivering','Månedlig betaling':isSub(x.t)?'Abonnementer':'Månedlige betalinger'}[x.k]||x.k).map(([k,l])=>[k,S(l).c]).sort((a,b)=>b[1]-a[1]);
+  const why=lost.some(t=>t.reason)?grp(lost,t=>t.reason||'Årsag ikke valgt').sort((a,b)=>(a[0]==='Årsag ikke valgt')-(b[0]==='Årsag ikke valgt')||b[1].length-a[1].length):[],days=avg(lost.filter(t=>t.closed).map(t=>Math.round((pd(t.closed)-pd(t.date))/864e5)).filter(x=>x>=0)),waste=lost.filter(t=>!(t.payout>0)).reduce((n,t)=>n+(t.cost||0),0);
+  const lf=lost.filter(t=>t.lostin==='Funded'||!t.lostin&&t.payout>0).length,share_=(n,m)=>`<div class="scl"><i style="width:${m?n/m*100:0}%"></i></div>`;
+  charts.push(()=>flow(M));
+  const D_={day:'numeric',month:'short',year:'numeric'},und=M.filter(x=>x.u).length;
+  const list=U.xview==='tx'?`<table class="stack"><thead><tr><th>Dato</th><th>Hvad</th><th>Firma</th><th>Konto</th><th class="num">Beløb</th></tr></thead><tbody>${[...M].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(x=>`<tr><td data-l="Dato">${x.u?'Uden dato':fd(x.d,D_)}</td><td data-l="Hvad">${e(x.k)}</td><td data-l="Firma"><button class="link" data-x="${e(x.t.id)}">${e(x.t.firm)}</button></td><td data-l="Konto">${e([x.t.type,x.t.size].filter(Boolean).join(' '))}</td><td data-l="Beløb" class="num ${cls(x.a)}">${money(x.a)}</td></tr>`).join('')}</tbody></table>`
+    :`<table class="stack"><thead><tr><th>Firma</th><th>Kontotype</th><th>Størrelse</th><th>Status</th><th>Købt</th><th class="num">Brugt</th><th class="num">Payouts</th><th class="num">Profit</th><th class="num">ROI</th></tr></thead><tbody>${A.filter(t=>t.m.length||t.date>=from).map(t=>{const y=S(t.m);return`<tr><td data-l="Firma"><button class="link" data-x="${e(t.id)}">${e(t.firm)}</button></td><td data-l="Kontotype">${e(isSub(t)?t.kind||'':t.type)}</td><td data-l="Størrelse">${e(t.size)}</td><td data-l="Status">${t.status?`<span class="tag ${t.status==='Tabt'?'Loss':t.status==='Payout'||t.status==='Bestået'?'Win':''}">${e(t.status)}</span>${t.status==='Tabt'&&t.reason?`<small class="nk">${e(t.reason)}</small>`:''}`:''}</td><td data-l="Købt">${fd(t.date,D_)}</td><td data-l="Brugt" class="num">${money(y.c,0)}</td><td data-l="Payouts" class="num">${money(y.p,0)}</td><td data-l="Profit" class="num ${cls(y.n)}">${money(y.n)}</td><td data-l="ROI" class="num">${y.roi==null?'':pc(y.roi)}</td></tr>`}).join('')}</tbody></table>`;
+  return`<div class="w dash"><div class="row sp" style="display:flex;padding-top:8px"><h1>Udgifter</h1><button class="pri" data-a="new-x">Tilføj konto eller udgift</button></div>
+  <div class="row" style="display:flex">${sel_('u-xper','Periode',U.xper,PER)}${firms.length>1?sel_('u-xfirm','Firma',F,[['','Alle firmaer'],...firms]):''}</div>
+  <div class="c4 kpg">${card('Brugt',money(s.c,0),K.length?pl(new_.length,'konto købt','konti købt'):'I alt')}${card('Payouts',money(s.p,0),pays.length?pl(pays.length,'payout','payouts')+', '+money(Math.round(s.p/pays.length),0)+' i snit':'Ingen payouts endnu')}${card('Profit',money(s.n),s.n<0?'Mangler '+money(-s.n,0)+' for at gå i nul':s.c?(U.hide?'Du er i plus':'$'+dec(s.p/s.c)+' tilbage pr. $1 brugt'):'Ingen udgifter',cls(s.n))}${card('ROI',pc(s.roi),'Profit i forhold til det, du har brugt',cls(s.roi||0))}</div>
+  <div class="c4 kpg">${card('Evals bestået',done.length?pc(won.length/done.length*100):'–',done.length?won.length+' af '+pl(done.length,'afsluttet eval','afsluttede evals'):'Ingen afsluttede evals endnu')}${card('Pris pr. bestået eval',won.length?money(Math.round(evc/won.length),0):'–','Med resets og de evals, du tabte')}${card('Aktive konti',now.length,now.filter(fun).length+' funded, '+now.filter(t=>!fun(t)).length+' i eval')}${card('Tid til første payout',first.length?pl(Math.round(avg(first)),'dag','dage'):'–',first.length?'I snit fra købet, '+pl(first.length,'konto','konti'):'Skriv dato på dine payouts')}</div>
+  <div class="c21"><div class="card"><div class="row sp"><h2>Udvikling</h2><div class="row fl"><span><i style="background:var(--win)"></i>Payouts</span><span><i class="ds"></i>Udgifter</span><span><i style="background:#fff"></i>Profit</span></div></div><svg id="flow" style="margin-top:16px;flex:1;min-height:270px" role="img" aria-label="Payouts, udgifter og profit over tid"></svg>${und?`<p class="dim" style="margin:12px 0 0">${und===1?'En payout har':und+' payouts har'} ingen dato og tæller fra købsdatoen.</p>`:''}</div>
+  <div class="card"><div class="row sp"><h2>Hvem tjener du på</h2>${sel_('u-xdim','Opdel efter',U.xdim,dims)}</div><div style="margin-top:12px">${g.map(([k,y])=>`<div class="br xb"><div>${e(k)}<small>${money(y.c,0)} brugt, ${money(y.p,0)} payouts</small></div><b class="${cls(y.n)}">${money(y.n)}<small>${y.roi==null?'':pc(y.roi)+' ROI'}</small></b><div class="tr"><i class="${y.n<0?'n':'p'}" style="width:${Math.abs(y.n)/mx*50}%"></i></div></div>`).join('')||'<p class="dim">Ingen udgifter i perioden.</p>'}</div></div></div>
+  <div class="c3"><div class="card"><div class="row sp"><h2>Består du dine evals?</h2>${sel_('u-xpass','Opdel efter',U.xpass,dims)}</div><div style="margin-top:12px">${grp(done,t=>key(t,U.xpass)).map(([k,l])=>[k,l.filter(res).length,l.length]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]||b[2]-a[2]).map(([k,n,m])=>`<div class="br"><div>${e(k)}<small>${n} af ${m} bestået</small></div>${share_(n,m)}<b>${pc(n/m*100)}</b></div>`).join('')||'<p class="dim">Når en eval er bestået eller tabt, ser du her, hvor det går bedst.</p>'}</div></div>
+  <div class="card"><h2>Hvorfor mister du konti?</h2>${lost.length?`<div style="margin-top:12px">${why.map(([k,l])=>`<div class="br"><div>${e(k)}<small>${pl(l.length,'konto','konti')}</small></div>${share_(l.length,lost.length)}<b>${pc(l.length/lost.length*100)}</b></div>`).join('')||'<p class="dim" style="margin-bottom:12px">Åbn en tabt konto, og vælg årsagen. Så ser du her, hvad der går igen.</p>'}<div class="row sp in"><span>Tabt i eval og som funded</span><b>${lost.length-lf} og ${lf}</b></div>${days==null?'':`<div class="row sp in"><span>Tid før du mistede dem</span><b>${pl(Math.round(days),'dag','dage')} i snit</b></div>`}<div class="row sp in"><span>Brugt på tabte konti uden payout</span><b>${money(waste,0)}</b></div></div>`:'<p class="dim" style="margin-top:12px">Du har ikke mistet nogen konti i perioden.</p>'}</div>
+  <div class="card"><h2>Hvad gik pengene til?</h2><div style="margin-top:12px">${kinds.map(([k,c])=>`<div class="br"><div>${e(k)}<small>${pc(c/s.c*100)} af udgifterne</small></div>${share_(c,s.c)}<b>${money(c,0)}</b></div>`).join('')||'<p class="dim">Ingen udgifter i perioden.</p>'}</div></div></div>
+  <div class="card"><div class="row sp" style="margin-bottom:8px"><h2>${U.xview==='tx'?'Alle bevægelser':'Dine konti og udgifter'}</h2>${sel_('u-xview','Vis',U.xview,[['acc','Konti'],['tx','Bevægelser']])}</div>${list}</div></div>`;
 }};
 const table=a=>`<table class="stack"><thead><tr><th>Trade</th><th>Dato</th><th>Session</th><th>Setup</th><th>Karakter</th><th>Resultat</th><th>Regler</th><th class="num">R</th><th class="num">P&amp;L</th></tr></thead><tbody>${a.map(t=>`<tr><td data-l="Trade"><button class="link" data-t="${e(t.id)}">${e(tname(t))}</button></td><td data-l="Dato">${fd(t.date)}${t.time?' '+e(t.time):''}</td><td data-l="Session">${e(t.session)}</td><td data-l="Setup">${e(t.setup)}</td><td data-l="Karakter">${e(t.grade)}</td><td data-l="Resultat">${t.result?`<span class="tag ${e(t.result)}">${e(t.result)}</span>`:''}</td><td data-l="Regler">${t.rules?'Fulgt':'Brudt'}</td><td data-l="R" class="num">${rr(t.rr)}</td><td data-l="P&amp;L" class="num ${cls(t.pnl)}">${t.pnl==null?'':money(t.pnl)}${t.nk>1?`<small class="nk">${many(t)}</small>`:''}</td></tr>`).join('')}</tbody></table>`;
 const blob=i=>local?urls.get(i)||'':'/_blob/'+encodeURIComponent(i);
@@ -545,6 +598,21 @@ function bars(ts){
   s.innerHTML=a.map(([d,v],i)=>{const x=i*bw+(bw-b)/2,y0=Y(0),y1=Y(v),t=Math.min(4,Math.abs(y1-y0)),q=v<0?-1:1;return`<path d="M${x},${y0}V${y1+q*t}Q${x},${y1} ${x+t},${y1}H${x+b-t}Q${x+b},${y1} ${x+b},${y1+q*t}V${y0}Z" fill="var(${v<0?'--loss':'--win'})"/>${a.length<=w/58?`<text x="${x+b/2}" y="${v<0?y1+16:y1-6}" text-anchor="middle" font-size="13" fill="var(--ink)">${short(v)}</text>`:''}${i%st===0?`<text x="${x+b/2}" y="${h-4}" text-anchor="middle" font-size="13" fill="var(--dim)">${nm(d)}</text>`:''}<rect data-b="${i}" x="${i*bw}" y="0" width="${bw}" height="${h}" fill="transparent"/>`}).join('')+`<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#47598a"/>`;
   s.onpointermove=ev=>{const r=ev.target.dataset?.b;if(r!=null)showTip(ev,(U.by==='week'?'Uge '+isoW(a[r][0])+', fra '+fd(a[r][0]):nm(a[r][0]))+'\n'+money(a[r][1]))};s.onpointerleave=hideTip;
 }
+// payouts, expenses and profit added up over time, on one axis
+function flow(M){
+  const s=$('flow');if(!s)return;const w=s.clientWidth,h=Math.max(270,s.clientHeight);s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const by=new Map();for(const x of M){const v=by.get(x.d)||[0,0];v[x.a>0?0:1]+=Math.abs(x.a);by.set(x.d,v)}
+  if(!by.size){s.innerHTML='<text x="0" y="40" font-size="15" fill="var(--dim)">Ingen udgifter eller payouts i perioden.</text>';return}
+  let p=0,c=0;const P=[...by].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,v])=>({d,t:+pd(d),p:p+=v[0],c:c+=v[1],n:p-c,v})),end=Math.max(+pd(today()),P.at(-1).t),t0=Math.min(P[0].t,end-864e5*7);
+  const vs=P.flatMap(a=>[a.p,a.c,a.n]),raw=(Math.max(1,...vs)-Math.min(0,...vs))/4,pw=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*pw>=raw)*pw,lo=Math.floor(Math.min(0,...vs)/st)*st,hi=Math.ceil(Math.max(1,...vs)/st)*st;
+  const L=54,X=t=>L+(t-t0)/(end-t0)*(w-L-10),Y=v=>12+(hi-v)/(hi-lo)*(h-44),path=k=>'M'+X(t0).toFixed(1)+','+Y(0).toFixed(1)+P.map(a=>'H'+X(a.t).toFixed(1)+'V'+Y(a[k]).toFixed(1)).join('')+'H'+X(end).toFixed(1);
+  let o='';for(let v=lo;v<=hi+st/2;v+=st)o+=`<line x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v)<st/2?'#47598a':'var(--line)'}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--dim)">${U.hide?'':Math.abs(v)<st/2?'0':short(v).replace('+','')}</text>`;
+  const n=Math.max(2,Math.min(6,Math.floor(w/110))),far=end-t0>864e5*150;for(let i=0;i<n;i++){const t=t0+(end-t0)*i/(n-1);o+=`<text x="${X(t)}" y="${h-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="var(--dim)">${new Date(t).toLocaleDateString('da-DK',far?{month:'short',year:'2-digit'}:{day:'numeric',month:'short'})}</text>`}
+  s.innerHTML=o+`<path d="${path('c')}" fill="none" stroke="var(--loss)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path('p')}" fill="none" stroke="var(--win)" stroke-width="2"/><path d="${path('n')}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><g id="fh" visibility="hidden"><line y1="12" y2="${h-32}" stroke="#93c5fd"/><circle r="6" fill="#fff" stroke="#2563eb" stroke-width="2"/></g>`;
+  const hv=s.querySelector('#fh');s.onpointermove=ev=>{const x=ev.clientX-s.getBoundingClientRect().left,a=P.reduce((q,y)=>Math.abs(X(y.t)-x)<Math.abs(X(q.t)-x)?y:q);hv.setAttribute('visibility','visible');for(const k of['x1','x2'])hv.firstChild.setAttribute(k,X(a.t));hv.lastChild.setAttribute('cx',X(a.t));hv.lastChild.setAttribute('cy',Y(a.n));
+    showTip(ev,fd(a.d,{day:'numeric',month:'long',year:'numeric'})+(a.v[0]?'\nPayout '+money(a.v[0]):'')+(a.v[1]?'\nUdgift '+money(-a.v[1]):'')+'\n\nPayouts i alt '+money(a.p,0)+'\nUdgifter i alt '+money(a.c,0)+'\nProfit '+money(a.n))};
+  s.onpointerleave=()=>{hv.setAttribute('visibility','hidden');hideTip()};
+}
 let lastW=innerWidth;const roChart=new ResizeObserver(()=>{if(innerWidth!==lastW){lastW=innerWidth;charts.forEach(f=>f())}});roChart.observe(document.body);
 
 /* ---------- editor ---------- */
@@ -567,12 +635,15 @@ function open_(kind,id,init){
     const last=id?null:all('trades').reduce((a,b)=>!a||(b.created||0)>(a.created||0)?b:a,null);
     d.accts=structuredClone(id?acOf(d):last?.accts||[]);
   }
+  if(kind==='expenses'){const p=parts(d);d.kind=!id?'Konto':isSub(d)?d.kind||'Abonnement':'Konto';if(d.kind==='Konto')d.firm=firmOf(d.firm);if(id)d.cost=N(d.cost)==null?'':p.base;d.mv=[...p.l,...(p.rest?[{d:'',k:'Payout',a:p.rest}]:[])]}
   ed={kind,id:id||null,d,ro:!!demo,auto:N(d.rr)==null||d.rr===rOf(d),tauto:N(d.total)==null};drawEd();dlg.showModal();dlg.scrollTop=0;
 }
 function field([k,l,ty,sp]){
   const v=ed.d[k],c=sp?'s'+sp:'',a=`id="f-${k}" data-f="${k}"`;
-  if(ty==='pick'||ty==='multi'){const os=[...new Set([...picks(k),...[].concat(v||[])])];return`<div class="${c}" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="chips">${os.map(o=>`<button type="button" data-p="${k}" data-v="${e(o)}" data-ty="${ty}" aria-pressed="${ty==='multi'?(v||[]).includes(o):v===o}">${e(o)}</button>`).join('')}${FIXED.includes(k)?'':`<input data-o="${k}" data-ty="${ty}" placeholder="Andet" aria-label="Andet under ${l}, tryk Enter">`}</div></div>`}
+  if(k==='firm'&&ed.d.kind!=='Konto')return`<label class="f"><span>Hvad betaler du for?</span><input ${a} type="text" placeholder="${ed.d.kind==='Abonnement'?'For eksempel TradingView':'For eksempel et kursus'}" value="${e(v)}"></label>`;
+  if(ty==='pick'||ty==='multi'){const os=[...new Set([...picks(k),...[].concat(v||[])])];return`<div class="${c}" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="chips">${os.map(o=>`<button type="button" data-p="${k}" data-v="${e(o)}" data-ty="${ty}" aria-pressed="${ty==='multi'?(v||[]).includes(o):v===o}">${e(o)}</button>`).join('')}${FIXED.includes(k)?'':`<input data-o="${k}" data-ty="${ty}" placeholder="${k==='type'&&!os.length?'Skriv typen':'Andet'}" aria-label="Andet under ${l}, tryk Enter"${k==='firm'||k==='type'?' maxlength="60" style="width:170px"':''}>`}</div></div>`}
   if(ty==='accts'){const l_=ed.d.accts;return`<div id="ac" role="group" aria-label="${l}"><span class="lab">Konti, vælg flere hvis traden blev copytradet</span><div class="chips">${[...new Set([...opts(k),...l_.map(x=>x.a)])].map(o=>`<button type="button" data-ac="${e(o)}" aria-pressed="${l_.some(x=>x.a===o)}">${e(o)}</button>`).join('')}<input data-o="${k}" data-ty="accts" placeholder="Andet" aria-label="Anden konto, tryk Enter"></div>${l_.map((x,i)=>`<div class="acn"><span>${e(x.a)}</span><button type="button" data-as="-1" data-i="${i}" aria-label="Færre ${e(x.a)}-konti">−</button><input type="number" min="1" max="99" step="1" inputmode="numeric" data-an="${i}" aria-label="Antal ${e(x.a)}-konti" value="${cnt(x.n)}"><button type="button" data-as="1" data-i="${i}" aria-label="Flere ${e(x.a)}-konti">+</button></div>`).join('')}<label class="f act" id="ac-t" hidden><span id="ac-l"></span><input id="f-total" data-f="total" type="number" step="any" inputmode="text" placeholder="Automatisk" value="${e(ed.d.total)}"></label></div>`}
+  if(ty==='moves')return`<div id="mv"><span class="lab">${l}</span>${ed.d.mv.map((x,i)=>`<div class="mvr"><select data-mf="k" data-i="${i}" aria-label="Hvad">${MK.map(o=>`<option${o===x.k?' selected':''}>${o}</option>`).join('')}</select><input type="date" data-mf="d" data-i="${i}" aria-label="Dato" value="${e(x.d)}"><input type="number" step="any" min="0" inputmode="decimal" data-mf="a" data-i="${i}" placeholder="Beløb i $" aria-label="Beløb i $" value="${e(x.a)}">${ed.ro?'':`<button type="button" class="link" data-mx="${i}">Fjern</button>`}</div>`).join('')}${ed.ro?'':'<div class="row"><button type="button" data-ma="Payout">Tilføj payout</button><button type="button" data-ma="Reset">Tilføj udgift</button></div>'}</div>`;
   if(ty==='check')return`<label class="ck ${c}"><input type="checkbox" ${a}${v?' checked':''}> ${l}</label>`;
   if(ty==='area')return`<label class="f"><span>${l}</span><textarea ${a}>${e(v)}</textarea></label>`;
   if(ty==='img')return`<div class="${c}"><span class="lab">${l}</span><div class="slot">${v?`<img src="${blob(v)}" alt="${l} chart">`:assets?'Vælg eller indsæt et screenshot':'Billeder kan ikke gemmes her'}${assets&&!ed.ro?`<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-img="${k}" aria-label="${l} chart">`:''}</div>${v?`<div class="row"><button type="button" class="link" data-zoom="${k}">Forstør</button>${ed.ro?'':`<button type="button" class="link" data-ix="${k}">Fjern</button>`}</div>`:''}</div>`;
@@ -580,9 +651,11 @@ function field([k,l,ty,sp]){
 }
 function drawEd(){
   const y=dlg.scrollTop,t=ed.kind==='trades';
-  dlg.innerHTML=`<form id="ef" novalidate><div class="dh"><h2>${t?(ed.id?e(tname(ed.d)):'Ny trade'):ed.id?'Ret udgift':'Ny udgift'}</h2><button type="button" data-a="close">Luk</button></div><div class="fg">${FORM[ed.kind].map(field).join('')}</div><p id="err" role="alert" class="neg"></p><div class="df">${ed.ro?'<span class="dim">Eksempel, kan ikke rettes</span>':`${ed.id?'<button type="button" data-a="del">Slet</button>':'<span></span>'}<button class="pri" id="sv">${t?'Gem trade':'Gem udgift'}</button>`}</div></form>`;
+  dlg.innerHTML=`<form id="ef" novalidate><div class="dh"><h2>${t?(ed.id?e(tname(ed.d)):'Ny trade'):ed.id?'Ret udgift':'Ny udgift'}</h2><button type="button" data-a="close">Luk</button></div>${t&&ed.d.imp?`<p class="dim" style="padding-top:14px">Importeret fra ${e(ed.d.src)}: ${px(N(ed.d.qty)||0)} ${/^Meta/.test(ed.d.src)?'lot':'stk.'}, ind ${px(N(ed.d.pin)||0)}, ud ${px(N(ed.d.pout)||0)}${ed.d.fees?', kommission '+money(-ed.d.fees):''}.</p>`:''}<div class="fg">${FORM[ed.kind].filter(x=>t||shown(x[0],ed.d)).map(field).join('')}</div><p id="err" role="alert" class="neg"></p><div class="df">${ed.ro?'<span class="dim">Eksempel, kan ikke rettes</span>':`${ed.id?'<button type="button" data-a="del">Slet</button>':'<span></span>'}<button class="pri" id="sv">${t?'Gem trade':'Gem udgift'}</button>`}</div></form>`;
   calcT();dlg.scrollTop=y;
 }
+// another firm has other account types, and some types have no eval
+function newFirm(k){if(ed.kind!=='expenses')return;const d=ed.d;if(k==='kind')d.firm='';if(k==='kind'||k==='firm')if(!typesOf(d.firm).includes(d.type))d.type='';if(k!=='status')d.direct=DIRECT.test(d.type||'')}
 async function submit(){
   if(up){$('err').textContent='Et screenshot er ved at blive gemt. Prøv igen om lidt.';return}
   const d={...ed.d};
@@ -594,6 +667,15 @@ async function submit(){
     const p=d.pnl??d.total;if(!d.result&&p!=null)d.result=p>0?'Win':p<0?'Loss':'BE';if(d.total!=null)d.total=neg(d,d.total);
     if(d.result==='Loss'){if(d.rr>0)d.rr=-d.rr;if(d.pnl>0)d.pnl=-d.pnl}
     if(d.result==='Win'&&((d.pnl??0)<0||(d.rr??0)<0||(d.total??0)<0)){$('err').textContent='Traden er markeret som win, men P&L eller R er negativ. Ret en af dem.';return}
+  }
+  if(ed.kind==='expenses'){
+    for(const i of dlg.querySelectorAll('[data-o]')){const v=i.value.trim();if(v){d[i.dataset.o]=i.dataset.o==='firm'?firmOf(v):v;if(i.dataset.o==='type')d.direct=d.direct||DIRECT.test(v)}} // typed without Enter
+    if(!d.firm){$('err').textContent=d.kind==='Konto'?'Vælg propfirm først.':'Skriv, hvad du betaler for.';return}
+    for(const[k]of FORM.expenses)if(!shown(k,d))delete d[k];
+    const l=d.mv.map(x=>({...x,a:r2(Math.abs(N(x.a)||0))})).filter(x=>x.a),sum=p=>l.filter(x=>(x.k==='Payout')===p).reduce((s,x)=>s+x.a,0);
+    if(d.closed&&d.closed<d.date){$('err').textContent='Datoen, du mistede kontoen, ligger før købet. Ret en af dem.';return}
+    d.cost=r2(Math.abs(d.cost||0)+sum(false));d.payout=r2(sum(true));delete d.mv;
+    d.log=l.map(x=>({...x,d:x.d||(x.k==='Payout'?'':d.date)})).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(x=>[x.d,x.k,x.a].join(';')).join('\n');
   }
   d.created??=Date.now();for(const k in d)if(d[k]===undefined)delete d[k];
   const b=$('sv');b.disabled=true;b.textContent='Gemmer';
@@ -621,23 +703,216 @@ function makeDemo(){
   for(let i=95;i>=0;i--){const d=addD(today(),-i);if([0,6].includes(pd(d).getDay())||r()<.3)continue;for(let j=0,n=r()<.25?2:1;j<n;j++){
     const rules=r()<.8,x=r(),res=x<(rules?.55:.25)?'Win':x<(rules?.63:.3)?'BE':'Loss',R=res==='Win'?+(1+r()*2).toFixed(2):res==='BE'?0:-1;
     t.push({id:'x'+i+j,date:d,time:(15+j)+':'+p2(30+Math.floor(r()*28)),symbol:pick(['NQ','NQ','ES','MNQ']),direction:pick(OPT.direction),session:pick(['New York AM','New York AM','New York PM','London']),entrytf:pick(['1m','1m','2m','3m','5m']),dol:OPT.dol.filter(()=>r()<.12),setup:pick(OPT.setup),grade:rules?pick(['A+','A','B']):'C',result:res,rr:R,...(k=>({pnl:Math.round(R*k),riskusd:k}))(300+Math.floor(r()*3)*50),...(a=>({account:a,...(a==='Funded'&&i<40?{accts:[{a,n:3},{a:'Live',n:1}]}:{})}))(pick(['Funded','Funded','Eval'])),confluences:OPT.confluences.filter(()=>r()<.35),mistakes:rules?[]:[pick(OPT.mistakes)],emotion:rules?pick(['Fokuseret','Rolig']):pick(['FOMO','Frustreret','Nervøs']),market:pick(OPT.market),rules,notes:'',improve:rules?'':'Vent på at candlen lukker, før jeg går ind.',created:i})}}
-  return{trades:t,expenses:[{id:'a',firm:'Eksempelfirma',size:'50K',status:'Payout',date:addD(today(),-60),cost:120,payout:1500},{id:'b',firm:'Eksempelfirma',size:'50K',status:'Tabt',date:addD(today(),-80),cost:120,payout:0}],week:{intention:'To gode trades om dagen, så stopper jeg.',priorities:[{t:'Følg planen',d:true},{t:'Backtest en time',d:false}],d0:[{t:'Marker HTF levels',d:true}]}};
+  return{trades:t,expenses:[['Eksempelfirma','2-step','50K','Tabt',-150,[[-141,'Reset',80]],'Eval','Dagligt tab',-128],['Eksempelfirma','2-step','50K','Payout',-124,[[-96,'Aktivering',130],[-70,'Payout',900],[-41,'Payout',1450]]],['Eksempelfirma','1-step','100K','Tabt',-110,[],'Eval','Max drawdown',-104],['Andet firma','1-step','50K','Tabt',-88,[[-60,'Payout',650]],'Funded','Max drawdown',-38],['Andet firma','1-step','50K','Bestået',-52,[[-30,'Aktivering',130]]],['Andet firma','1-step','100K','Tabt',-45,[],'Eval','Max drawdown',-33],['Eksempelfirma','2-step','50K','Aktiv',-12,[]],['Charting','Abonnement','','',-90,[[-60,'Månedlig betaling',35],[-30,'Månedlig betaling',35]]]].map(([firm,type,size,status,o,l,lostin,reason,c],i)=>{const D=n=>addD(today(),n),q=p=>l.filter(x=>(x[1]==='Payout')===p).reduce((a,x)=>a+x[2],0);return{id:'e'+i,firm,...(type==='Abonnement'?{kind:type}:{kind:'Konto',type}),size,status,date:D(o),cost:(type==='Abonnement'?35:size==='100K'?210:120)+q(false),payout:q(true),log:l.map(([n,k,a])=>[D(n),k,a].join(';')).join('\n'),...(lostin?{lostin,reason,closed:D(c)}:{})}}),week:{intention:'To gode trades om dagen, så stopper jeg.',priorities:[{t:'Følg planen',d:true},{t:'Backtest en time',d:false}],d0:[{t:'Marker HTF levels',d:true}]}};
+}
+
+/* ---------- import of trades from a broker's file ---------- */
+// Read on this device only. im: what the import window is showing. raw: rows as they stand in the file. build() turns them into trades.
+const BRK={tradovate:['Tradovate','TV','local',['Åbn <b>Reports</b> i Tradovate.','Vælg <b>Orders</b>, din konto og dine datoer, og klik på <b>Go</b>.','Hent rapporten som <b>CSV</b>.']],
+ mt5:['MetaTrader 5','M5','srv',['Tryk Ctrl+T, og åbn fanen <b>History</b>.','Højreklik, og vælg perioden.','Højreklik igen, og vælg <b>Report</b> og så <b>HTML</b>.']],
+ mt4:['MetaTrader 4','M4','srv',['Tryk Ctrl+T, og åbn fanen <b>Account History</b>.','Højreklik, og vælg perioden.','Højreklik igen, og vælg <b>Save as Report</b>.']],
+ rithmic:['Rithmic','R','local',['Åbn <b>Order History</b> i R|Trader Pro, og vælg konto og dato.','Højreklik på en kolonne under Completed Orders, vælg <b>Add/Remove Columns</b>, og slå Symbol, Status, Buy/Sell, Qty Filled, Avg Fill Price, Update Time og Commission Fill Rate til.','Eksportér tabellen som <b>CSV</b>.']],
+ tradesea:['Tradesea','TS','local',['Åbn fanen <b>Orders</b> nederst i Tradesea.','Klik på <b>Export</b>, så henter du en CSV-fil.','Filen har kun dagens ordrer, så gør det efter hver session.']]};
+const TZ=[['local','Min egen tid'],['America/New_York','New York'],['America/Chicago','Chicago'],['srv','MetaTrader-server (GMT+2/+3)'],['UTC','UTC']];
+const ABB={CET:'Europe/Berlin',CEST:'Europe/Berlin',MEZ:'Europe/Berlin',MESZ:'Europe/Berlin',EST:'America/New_York',EDT:'America/New_York',ET:'America/New_York',CST:'America/Chicago',CDT:'America/Chicago',CT:'America/Chicago',UTC:'UTC',GMT:'UTC',Z:'UTC'};
+// dollars per point for one contract; anything else gets no P&L instead of a wrong one
+const MULT={NQ:20,MNQ:2,ES:50,MES:5,RTY:50,M2K:5,YM:5,MYM:.5,CL:1000,MCL:100,QM:500,NG:10000,GC:100,MGC:10,SI:5000,SIL:1000,HG:25000,MHG:2500,PL:50,'6E':125000,'6B':62500,'6A':100000,'6C':100000,'6S':125000,M6E:12500,M6B:6250,M6A:10000,BTC:5,MBT:.1,ETH:50,MET:.1,NKD:5};
+const root=s=>{s=String(s).trim().toUpperCase().replace(/^.*:/,'').replace(/^[@\/]/,'').replace(/\.[A-Z]+$/,'');const m=/^([A-Z0-9]{1,4}?)\s?(?:[FGHJKMNQUVXZ]\d{1,4}|\d!)$/.exec(s);return(m?m[1]:s).slice(0,20)};
+let im=null;
+const ierr=t=>Object.assign(new Error(t),{own:1});
+async function fileText(f){
+  if(f.size>3e7)throw ierr('Filen er for stor. Vælg en kortere periode.');
+  const b=new Uint8Array(await f.arrayBuffer());
+  if(b[0]===0x50&&b[1]===0x4b)throw ierr('Det er en Excel-fil. Gem rapporten som HTML eller CSV i stedet.');
+  if(b[0]===0x25&&b[1]===0x50)throw ierr('Det er en PDF. Hent rapporten som CSV i stedet.');
+  if(b[0]===0xff&&b[1]===0xfe||b[1]===0&&b[3]===0)return new TextDecoder('utf-16le').decode(b);
+  if(b[0]===0xfe&&b[1]===0xff)return new TextDecoder('utf-16be').decode(b);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}
+}
+function csvRows(s){
+  const c=s.split(/\r?\n/).slice(0,40).join('\n'),d=[',',';','\t'].map(x=>[x,c.split(x).length]).sort((a,b)=>b[1]-a[1])[0][0],o=[];let r=[],v='',q=false;
+  for(let i=0;i<s.length;i++){const h=s[i];
+    if(q){if(h==='"'){if(s[i+1]==='"'){v+='"';i++}else q=false}else v+=h}
+    else if(h==='"'&&!v.trim()){q=true;v=''}
+    else if(h===d){r.push(v.trim());v=''}
+    else if(h==='\n'){r.push(v.trim());v='';o.push(r);r=[]}
+    else if(h!=='\r')v+=h}
+  if(v||r.length){r.push(v.trim());o.push(r)}return o;
+}
+// eu: this file writes 21.500,25
+function fnum(s,eu){
+  let t=String(s??'').replace(/[\s\u00a0\u202f'$€£]|USD/g,'').replace(/[−–]/g,'-');if(!t)return null;
+  const n=/^-?\(.*\)$/.test(t)||t.startsWith('-');t=t.replace(/[()+-]/g,'');if(!/^[\d.,]+$/.test(t))return null;
+  const c=t.lastIndexOf(','),p=t.lastIndexOf('.');
+  if(eu||c>-1&&p>-1&&c>p)t=t.replace(/\./g,'').replace(',','.');
+  else if(p>-1||/^\d{1,3}(,\d{3})+$/.test(t))t=t.replace(/,/g,'');
+  else t=t.replace(',','.');
+  const v=Number(t);return t===''||isNaN(v)?null:n?-v:v;
+}
+const DRE=/^(?:(\d{4})[-.\/](\d\d?)[-.\/](\d\d?)|(\d\d?)([-.\/])\s?(\d\d?)[-.\/]\s?(\d{4}|\d\d))(?:[T,\s]+(\d\d?)[:.](\d\d)(?:[:.](\d\d))?(?:[.,]\d+)?\s*([AP]M)?\s*(Z|[+-]\d\d:?\d\d|[A-Z]{2,4})?)?/i;
+// a date and time as written, z: the time zone if the file itself says so
+function ftime(s,dmy){
+  const m=DRE.exec(String(s).trim());if(!m||m[8]==null)return null;
+  let y,mo,d;if(m[1]){y=+m[1];mo=+m[2];d=+m[3]}else{y=+m[7]+(m[7].length===2?2000:0);const f=dmy||m[5]==='.';[d,mo]=f?[+m[4],+m[6]]:[+m[6],+m[4]]}
+  let h=+m[8];if(m[11])h=h%12+(/p/i.test(m[11])?12:0);if(mo<1||mo>12||d<1||d>31||h>23)return null;
+  return{w:Date.UTC(y,mo-1,d,h,+m[9],+(m[10]||0)),z:(m[12]||'').toUpperCase()};
+}
+const zf={};
+function zoneT(w,z){ // wall clock in a time zone to a moment
+  if(z==='UTC')return w;
+  if(z==='srv')return zoneT(w-252e5,'America/New_York'); // most MetaTrader servers run seven hours ahead of New York all year
+  if(z==='local'){const d=new Date(w);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()).getTime()}
+  zf[z]??=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  const off=t=>{const p={};for(const x of zf[z].formatToParts(t))p[x.type]=+x.value;return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-t};
+  const t=w-off(w);return w-off(t);
+}
+// The user's own session times, in Danish time: Asia 02-06, London 08-12, New York AM 15:30-17, New York PM 19:30-22, Premarket from 12 until New York opens. Outside these the session is left empty.
+// The New York ones are kept on New York's clock, so they also fit in the weeks when only one of the countries has changed its clocks
+const mins=(t,z)=>{zf[z+'m']??=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',hour:'numeric',minute:'numeric'});const p={};for(const x of zf[z+'m'].formatToParts(t))p[x.type]=+x.value;return p.hour*60+p.minute};
+function sess(t){const n=mins(t,'America/New_York'),d=mins(t,'Europe/Copenhagen');return n>=570&&n<660?'New York AM':n>=810&&n<960?'New York PM':d>=120&&d<360?'Asia':d>=480&&d<720?'London':d>=720&&n<570?'Premarket':''}
+const when=(s,o)=>{const p=ftime(s,o.dmy);if(!p)return null;const m=/^([+-])(\d\d):?(\d\d)$/.exec(p.z);return m?p.w-(m[1]==='-'?-1:1)*(+m[2]*60+ +m[3])*6e4:zoneT(p.w,ABB[p.z]||o.hz||o.tz)};
+const buySell=s=>/^\s*(b|buy|bot|bought|køb)\s*$/i.test(s)?1:/^\s*(s|sell|sld|sold|short|sell short|salg)\s*$/i.test(s)?-1:0;
+const hn=s=>s.replace(/\(.*?\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// file text -> {k:kind, rows, ...}; k is mt (finished positions), pair (finished round trips) or ord (single orders)
+function readFile(s){
+  if(/<table|<html/i.test(s.slice(0,5000))){
+    // DOMParser does not run scripts or load anything. The words are translated in MetaTrader, so rows are known by their shape
+    const doc=new DOMParser().parseFromString(s,'text/html'),rows=[],D_=/^\d{4}[.\-\/]\d\d[.\-\/]\d\d \d\d?:\d\d/,cur=/\b(USD|EUR|GBP|DKK|CHF|AUD|CAD|JPY|SEK|NOK|PLN)\b/.exec((doc.body?.textContent||'').slice(0,3000))?.[1];
+    for(const tr of doc.querySelectorAll('tr')){
+      const c=[...tr.cells].filter(x=>!x.classList.contains('hidden')&&!/display:\s*none/i.test(x.getAttribute('style')||'')).map(x=>x.textContent.trim()),t=c.map((x,i)=>D_.test(x)?i:-1).filter(i=>i>-1),b=c.findIndex(x=>buySell(x));
+      if(t.length!==2||b<0||b>t[1])continue;const five=t[0]===0,z=c.slice(t[1]+1).map(x=>fnum(x)),sy=five?c[2]:c[b+2],q=fnum(c[b+1]),p=fnum(five?c[b+2]:c[b+3]);
+      if(z[0]==null||z.length<4||q==null||p==null||!sy)continue;
+      rows.push({five,sym:sy.toUpperCase().slice(0,20),s:buySell(c[b]),q,a:p,b:z[0],t0:c[t[0]],t1:c[t[1]],gross:z.at(-1),fee:-z.slice(1,-1).reduce((x,y)=>x+(y||0),0)});
+    }
+    if(!rows.length)throw ierr('Der er ingen lukkede trades i rapporten.');
+    return{k:'mt',b:/ticket/i.test(doc.body.textContent.slice(0,5000))||!rows[0].five?'mt4':'mt5',rows,cur:cur&&cur!=='USD'?cur:'',fees:true};
+  }
+  const all_=csvRows(s.replace(/^\ufeff/,'')),W_=['time','timestamp','filltime','lastfilltime','updatetime','boughttimestamp','entrytime','date'];
+  const hi=all_.slice(0,40).findIndex(r=>{const h=r.map(hn);return r.length>4&&h.some(x=>W_.includes(x))&&h.some(x=>['symbol','contract','product','instrument'].includes(x))});
+  if(hi<0)throw ierr('Filen ligner ikke en liste med ordrer eller trades. Tjek, at du har hentet den rigtige rapport.');
+  const H=all_[hi],h=H.map(hn),body=all_.slice(hi+1).filter(r=>r.length>=h.length-2&&r.some(Boolean)),col=(...n)=>{for(const x of n){const i=h.indexOf(x);if(i>-1)return i}return-1},eu=body.some(r=>r.some(x=>/^-?\d{1,3}(\.\d{3})+,\d+$/.test(x))),hz=i=>ABB[(/\(([A-Z]{2,4})\)/.exec(H[i]||'')||[])[1]]||'';
+  const F=(r,i)=>i<0?null:fnum(r[i],eu),sy=col('symbol','contract','instrument','product'),ac=col('account','accountid','accountname');
+  let i=col('boughttimestamp'),j=col('soldtimestamp');
+  if(i>-1&&j>-1){
+    const q=col('qty','quantity'),bp=col('buyprice'),sp=col('sellprice'),pl=col('pnl');
+    return{k:'pair',b:'tradovate',hz:'',rows:body.map(r=>({acc:r[ac]||'',raw:r[sy],q:F(r,q),bp:F(r,bp),sp:F(r,sp),gross:F(r,pl),bt:r[i],st:r[j]})).filter(r=>r.raw&&r.q>0&&r.bp!=null&&r.sp!=null),fees:false};
+  }
+  i=col('entrytime');j=col('exittime');
+  if(i>-1&&j>-1){
+    const q=col('fillsize','qty','quantity','size'),a=col('entryprice'),b=col('exitprice'),sd=col('entrybuysell','buysell','side'),fe=col('commissionfees','commission','fees');
+    return{k:'pair',b:'rithmic',hz:hz(i),rows:body.map(r=>{const s=buySell(r[sd]||''),l=s>=0;return{acc:r[ac]||'',raw:r[sy],q:F(r,q),bp:F(r,l?a:b),sp:F(r,l?b:a),s,bt:r[l?i:j],st:r[l?j:i],fee:Math.abs(F(r,fe)||0)}}).filter(r=>r.raw&&r.s&&r.q>0&&r.bp!=null&&r.sp!=null),fees:fe>-1};
+  }
+  const sd=col('bs','buysell','side','orderaction','action'),fq=col('filledqty','qtyfilled','filledquantity'),q=fq>-1?fq:col('qty','quantity','size'),pr=col('decimalfillavg','avgfillprice','avgprice','averageprice','fillprice','price'),ti=col('filltime','lastfilltime','updatetime','time','timestamp','date'),st=col('status'),fe=col('commission','commissions','fees'),per=col('commissionfillrate');
+  if(sd<0||q<0||pr<0||sy<0){const m=[[sd,'Buy/Sell'],[q,'Qty'],[pr,'Avg Price'],[sy,'Symbol']].filter(x=>x[0]<0).map(x=>x[1]);throw ierr('Filen mangler '+m.join(', ')+'. Slå kolonnerne til, og eksportér igen.')}
+  const rows=body.filter(r=>st<0||fq>-1||/fill|complete/i.test(r[st])).map(r=>({acc:r[ac]||'',raw:r[sy],s:buySell(r[sd]||''),q:Math.abs(F(r,q)||0),p:F(r,pr),t:r[ti],fee:per>-1&&F(r,per)!=null?Math.abs(F(r,per)):null,feeT:Math.abs(F(r,fe)||0)})).filter(r=>r.raw&&r.s&&r.q>0&&r.p);
+  if(!rows.length)throw ierr('Der er ingen gennemførte ordrer i filen.');
+  const b=h.includes('contract')&&h.includes('bs')?'tradovate':per>-1||h.includes('updatetime')||h.includes('lastfilltime')?'rithmic':h.includes('avgprice')&&h.includes('side')?'tradesea':'';
+  return{k:'ord',b,hz:hz(ti),rows,fees:per>-1||fe>-1};
+}
+// 03/04 can be two dates. true when nothing in the file settles it
+function dayOrder(r){
+  const l=r.rows.flatMap(x=>[x.t,x.t0,x.bt,x.st]).filter(Boolean).map(s=>DRE.exec(s.trim())).filter(m=>m&&m[4]&&m[5]!=='.');
+  if(!l.length)return{ask:false,dmy:false};if(l.some(m=>+m[4]>12))return{ask:false,dmy:true};if(l.some(m=>+m[6]>12))return{ask:false,dmy:false};
+  return{ask:true,dmy:l.some(m=>Date.UTC(+m[7]+(m[7].length===2?2000:0),m[4]-1,+m[6])>Date.now()+1728e5)};
+}
+function build(r,o){
+  const out=[],T=s=>when(s,{...o,hz:r.hz}),rows=r.rows.filter(x=>!o.acc||x.acc===o.acc);let open=0,bad=0;
+  const fin=x=>{const m=MULT[x.sym],g=x.gross??(m?x.s*(x.b-x.a)*x.q*m:null);x.gross=g==null?null:+g.toFixed(2);out.push(x)};
+  if(r.k!=='ord'){
+    const l=[];for(const x of rows){const c=x.k||x;const y=r.k==='mt'?{...c,t0:T(c.t0),t1:T(c.t1)}:(()=>{const b=T(x.bt),s=T(x.st),d=x.s||(b<=s?1:-1);return{sym:root(x.raw),s:d,q:x.q,a:d>0?x.bp:x.sp,b:d>0?x.sp:x.bp,t0:d>0?b:s,t1:d>0?s:b,gross:x.gross??undefined,fee:x.fee||0}})();if(y.t0==null||y.t1==null)bad++;else l.push(y)}
+    l.sort((a,b)=>a.t0-b.t0||a.t1-b.t1);const last={};
+    for(const y of l){ // the parts of one position become one trade
+      const k=y.sym+y.s,c=last[k];
+      if(c&&(r.k==='mt'?c.t0===y.t0&&c.a===y.a&&c.t1!==y.t1:y.t0<c.t1||y.t0===c.t0)){c.a=(c.a*c.q+y.a*y.q)/(c.q+y.q);c.b=(c.b*c.q+y.b*y.q)/(c.q+y.q);c.q=+(c.q+y.q).toFixed(4);c.t1=Math.max(c.t1,y.t1);c.fee+=y.fee;if(c.gross!=null)c.gross=y.gross==null?null:c.gross+y.gross}
+      else{last[k]=y;out.push(y)}
+    }
+    out.splice(0).forEach(fin);
+  }else{
+    const by=new Map();let l=rows.map(x=>({...x,t:T(x.t)}));bad=l.filter(x=>x.t==null).length;l=l.filter(x=>x.t!=null);
+    if(l.length>1&&l[0].t>l.at(-1).t)l.reverse();l.sort((a,b)=>a.t-b.t);
+    for(const x of l){const k=x.acc+'|'+x.raw;if(!by.has(k))by.set(k,[]);by.get(k).push(x)}
+    for(const xs of by.values()){let c=null,pos=0;
+      for(const x of xs){let q=x.q;const f=x.fee??x.feeT/x.q;
+        while(q>1e-9){
+          if(!c){c={sym:root(x.raw),s:x.s,q:0,oq:0,a:0,b:0,t0:x.t,fee:0};pos=0}
+          if(x.s===c.s){c.a=(c.a*c.q+x.p*q)/(c.q+q);c.q+=q;pos+=q;c.fee+=f*q;q=0}
+          else{const n=Math.min(q,pos);c.b=(c.b*c.oq+x.p*n)/(c.oq+n);c.oq+=n;pos-=n;c.fee+=f*n;q-=n;if(pos<1e-9){c.t1=x.t;delete c.oq;fin(c);c=null}}
+        }}
+      if(c)open++}
+  }
+  const ex=all('trades').map(t=>({t,p:String(t.imp||'').split('|')}));
+  for(const x of out){
+    x.fee=+(r.fees?x.fee:(o.fee||0)*x.q).toFixed(2);x.a=+x.a.toFixed(6);x.b=+x.b.toFixed(6);x.net=x.gross==null?null:+(x.gross-x.fee).toFixed(2);
+    const d=new Date(x.t0);x.date=ds(d);x.time=p2(d.getHours())+':'+p2(d.getMinutes());x.dir=x.s>0?'Long':'Short';x.ses=sess(x.t0);
+    x.imp=[x.sym,x.dir,x.q,Math.round(x.t0/1000),Math.round(x.t1/1000)].join('|');const p=x.imp.split('|'),mi=s=>{const m=/^(\d\d):(\d\d)/.exec(s||'');return m?m[1]*60+ +m[2]:null};
+    x.dup=ex.some(y=>y.p.length===5&&y.p[0]===p[0]&&y.p[1]===p[1]&&y.p[2]===p[2]&&Math.abs(y.p[3]-p[3])<3&&Math.abs(y.p[4]-p[4])<3)?'Allerede importeret':ex.some(y=>y.p.length!==5&&y.t.date===x.date&&y.t.symbol===x.sym&&y.t.direction===x.dir&&mi(y.t.time)!=null&&Math.abs(mi(y.t.time)-mi(x.time))<=10)?'Ligner en trade, du selv har logget':'';
+  }
+  return{list:out.sort((a,b)=>b.t0-a.t0),open,bad};
+}
+function rebuild(){const x=build(im.raw,im);im.list=x.list;im.open=x.open;im.bad=x.bad;im.off=new Set(x.list.filter(t=>t.dup).map(t=>t.imp))}
+// The Windows app can look for new reports in Downloads. Wt: on, since (older files are never read), done (files already handled)
+let Wt={},pend=[],top_=0;try{Wt=JSON.parse(localStorage.tjd||'{}')||{}}catch{}
+const setW=x=>{Object.assign(Wt,x);try{localStorage.tjd=JSON.stringify(Wt)}catch{}};
+const watch=()=>{if(host&&local&&Wt.on)host.postMessage('watch\n'+(+Wt.since||Date.now()))};
+function drop(p){pend=pend.filter(x=>x!==p);top_=Math.max(top_,p.t);setW({done:[...(Wt.done||[]),p.k].slice(-60),since:pend.length?Math.min(...pend.map(x=>x.t)):Math.max(+Wt.since||0,top_)});bar()}
+async function found(m){
+  if(!Wt.on)return;const[,name,t,b]=m.split('\n'),k=name+'|'+t;if((Wt.done||[]).includes(k)||pend.some(p=>p.k===k))return;
+  const p={k,t:+t,n:0,f:new File([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],name)};
+  try{const raw=readFile(await fileText(p.f)),acs=[...new Set(raw.rows.map(r=>r.acc).filter(Boolean))];p.b=raw.b;p.n=build(raw,{acc:acs[0]||'',tz:raw.k==='mt'?'srv':'local',dmy:dayOrder(raw).dmy}).list.filter(x=>!x.dup).length}catch{}
+  if(!p.n)return drop(p); // not a list of trades, or nothing new in it
+  pend=[...pend.filter(x=>x.f.name!==name),p].sort((a,b)=>a.t-b.t);bar();
+}
+function openImport(){if(demo){demo=null;render()}ed=null;im={step:1};drawIm();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+async function takeFile(f){
+  const me=im;me.err='';
+  try{const s=await fileText(f),raw=readFile(s);if(im!==me)return;
+    const acs=[...new Set(raw.rows.map(r=>r.acc).filter(Boolean))],d=dayOrder(raw),last=all('trades').reduce((a,b)=>!a||(b.created||0)>(a.created||0)?b:a,null),la=last?acOf(last)[0]:null;
+    Object.assign(im,{raw,acs,acc:acs[0]||'',ask:d.ask,dmy:d.dmy,tz:raw.k==='mt'?'srv':'local',fix:!!raw.hz||raw.rows.every(r=>ftime(r.t||r.t0||r.bt||'',d.dmy)?.z),fee:0,ac:la?.a||'',n:1,rules:true,step:3});
+    rebuild();if(!im.list.length){const o=im.open;Object.assign(im,{step:2,raw:null});throw ierr(o?'Der er ingen lukkede trades i filen endnu.':im.bad?'Datoerne i filen kunne ikke læses.':'Der er ingen lukkede trades i filen.')}
+  }catch(x){if(im!==me)return;im.step=2;im.err=x.own?x.message:'Filen kunne ikke læses. Hent den igen, og prøv en gang til.'}
+  drawIm();dlg.scrollTop=0;
+}
+const chosen=()=>im.list.filter(t=>!im.off.has(t.imp)),px=v=>v.toLocaleString('da-DK',{maximumFractionDigits:5});
+function imSum(){const l=chosen(),u=l.filter(t=>t.net==null).length;$('im-sum').innerHTML=`<b class="${cls(l.reduce((s,t)=>s+(t.net||0),0))}">${money(l.reduce((s,t)=>s+(t.net||0),0))}</b> <span class="dim">på ${l.length} valgt${l.length===1?'':'e'}${u?', '+u+' uden P&amp;L':''}</span>`;$('im-go').textContent='Importér '+l.length+' trade'+(l.length===1?'':'s');$('im-go').disabled=!l.length}
+function drawIm(){
+  const y=dlg.scrollTop,B=BRK[im.b],head=(t,b)=>`<div class="dh"><h2>${t}</h2><span class="row">${b?'<button type="button" data-a="im-back">Tilbage</button>':''}<button type="button" data-a="close">Luk</button></span></div><div class="ist" role="img" aria-label="Trin ${im.step} af 3">${[1,2,3].map(i=>`<i${i<=im.step?' class="on"':''}></i>`).join('')}</div>`;
+  if(im.step===1)dlg.innerHTML=`<form>${head('Importér trades')}<p style="margin:18px 0 14px">Hvor handler du?</p><div class="brk">${Object.entries(BRK).map(([k,b])=>`<button type="button" data-im="${k}"><i>${b[1]}</i>${b[0]}</button>`).join('')}</div><p class="dim" style="margin:16px 0 22px">Handler du gennem en propfirm, så vælg den platform, du bruger. Filen bliver læst her på din enhed og ikke sendt nogen steder hen.</p></form>`;
+  else if(im.step===2)dlg.innerHTML=`<form>${head(B[0],1)}<ol class="steps" style="max-width:none">${B[3].map(s=>`<li><span>${s}</span></li>`).join('')}</ol><div class="slot">Vælg filen, eller træk den herind<input type="file" id="im-file" accept=".csv,.txt,.htm,.html,text/csv,text/html" aria-label="Vælg fil fra ${B[0]}"></div><p role="alert" class="neg" style="margin:14px 0 22px">${e(im.err)}</p></form>`;
+  else{
+    const l=im.list,show=l.slice(0,300),dup=l.filter(t=>t.dup).length,unk=[...new Set(l.filter(t=>t.net==null).map(t=>t.sym))],S=(id,lb,v,os)=>`<label class="f"><span>${lb}</span>${sel_(id,lb,v,os)}</label>`;
+    const msg=[dup&&`${dup} trade${dup===1?'':'s'} ser ud til at være i din journal allerede, så ${dup===1?'den':'de'} er ikke valgt.`,im.open&&`${im.open} position${im.open===1?' er':'er er'} ikke lukket i filen og bliver sprunget over.`,im.bad&&`${im.bad} ${im.bad===1?'linje':'linjer'} kunne ikke læses.`,unk.length&&`P&L kan ikke regnes ud for ${unk.join(', ')}. Skriv det selv i traden bagefter.`,im.raw.cur&&`Kontoen er i ${im.raw.cur}. Beløbene bliver ikke omregnet til dollar.`].filter(Boolean);
+    dlg.innerHTML=`<form>${head('Tjek dine trades',1)}<div class="iop">${im.acs.length>1?S('im-acc','Konto i filen',im.acc,im.acs):''}${S('im-ac','Gem under konto',im.ac,[['','Ingen konto'],...opts('account')])}<label class="f"><span>Antal konti</span><input id="im-n" type="number" min="1" max="99" inputmode="numeric" value="${im.n}"${im.ac?'':' disabled title="Vælg en konto først"'}></label>${im.fix?'':S('im-tz','Tiderne i filen er',im.tz,TZ)}${im.ask?S('im-dmy','Datoer i filen',im.dmy?'1':'',[['','Måned/dag'],['1','Dag/måned']]):''}${im.raw.fees?'':`<label class="f"><span>Kommission pr. kontrakt</span><input id="im-fee" type="number" step="any" min="0" inputmode="decimal" placeholder="$ ind og ud i alt" value="${im.fee||''}"></label>`}</div>
+    <label class="ck"><input type="checkbox" id="im-rules"${im.rules?' checked':''}> Jeg fulgte mine regler</label>${msg.map(m=>`<p class="dim" style="margin-top:6px">${e(m)}</p>`).join('')}
+    <table class="itb"><thead><tr><th></th><th>Trade</th><th class="num">Ind og ud</th><th class="num">P&amp;L</th></tr></thead><tbody>${show.map((t,i)=>`<tr><td><input type="checkbox" data-ir="${i}" aria-label="Importér ${e(t.sym)} ${fd(t.date)} ${t.time}"${im.off.has(t.imp)?'':' checked'}></td><td><b>${e(t.sym)} ${t.dir}</b> <span class="dim">${px(t.q)} ${im.raw.k==='mt'?'lot':'stk.'}</span><br><span class="dim">${fd(t.date,{day:'numeric',month:'short',year:'numeric'})} ${t.time}${t.ses?', '+t.ses:''}${t.dup?'. '+t.dup:''}</span></td><td class="num">${px(t.a)}<br><span class="dim">${px(t.b)}</span></td><td class="num ${cls(t.net)}">${t.net==null?'–':money(t.net)}${t.fee?`<small class="nk">kommission ${money(-t.fee)}</small>`:''}</td></tr>`).join('')}</tbody></table>${l.length>300?`<p class="dim" style="margin:10px 0">Her er de nyeste 300 af ${l.length}. Resten kommer også med, hvis de ikke er i din journal i forvejen.</p>`:''}
+    <p id="err" role="alert" class="neg"></p><div class="df"><span id="im-sum"></span><button type="button" class="pri" id="im-go" data-a="im-go"></button></div></form>`;imSum()}
+  dlg.scrollTop=y;
+}
+async function doImport(){
+  const l=chosen(),n=cnt(im.n),me=im,b=$('im-go'),ids=[],now=Date.now();if(!l.length||me.go)return;me.go=true;b.disabled=true;b.textContent='Gemmer';
+  try{
+    const q=l.reverse().map((t,i)=>[uid()+i.toString(36),{date:t.date,time:t.time,session:t.ses,symbol:t.sym,direction:t.dir,result:t.gross==null?'':t.gross===0||t.net===0?'BE':t.net>0?'Win':'Loss',pnl:t.net,account:me.ac,...(me.ac&&n>1?{accts:[{a:me.ac,n}]}:{}),rules:me.rules,confluences:[],dol:[],mistakes:[],created:now+i,imp:t.imp,src:BRK[me.raw.b||me.b]?.[0]||'fil',qty:t.q,pin:t.a,pout:t.b,fees:t.fee}]);
+    while(q.length)await Promise.all(q.splice(0,20).map(async([i,d])=>{await save('trades',i,d);ids.push(i)}));
+    dlg.close();if(me.pick)drop(me.pick);location.hash==='#trades'?render():location.hash='trades';
+    toast(ids.length+(ids.length===1?' trade':' trades')+' importeret',()=>quiet(Promise.all(ids.map(i=>save('trades',i,null))).then(render)));
+  }catch(x){me.go=false;render();if(im===me){rebuild();drawIm();$('err').textContent=`Kun ${ids.length} af ${l.length} blev gemt. `+(x?.message||'Prøv igen.')}}
 }
 
 /* ---------- events ---------- */
 const shift=(m,n)=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+n);return ds(d).slice(0,7)};
-const ACT={hide:()=>{U.hide=!U.hide;keep();render()},new:()=>open_('trades'),'new-day':()=>open_('trades',null,{date:sel}),'new-x':()=>open_('expenses'),demo:()=>{demo=makeDemo();render()},'demo-off':()=>{demo=null;W=null;render()},csv,backup:()=>quiet(backup()),restore:()=>$('rf').click(),folder:()=>host.postMessage('folder'),check:()=>web?checkWeb():host.postMessage('check'),update:()=>{upd.busy=true;bar();web?goWeb():host.postMessage('update')},later:()=>{later=true;bar()},'g-in':()=>glogin(),'g-out':()=>quiet(glogout()),'g-sync':()=>sync(true),'g-hide':()=>{gs.hid=true;bar()},'g-stop':()=>{host.postMessage('g-stop');gw?.rej(gerr('Du blev ikke logget ind.'))},stay:()=>{stay=true;try{localStorage.tjw='1'}catch{}render();scrollTo(0,0)},install:async()=>{const p=inst;inst=null;await p.prompt();render()},close:()=>dlg.close(),
+const ACT={hide:()=>{U.hide=!U.hide;keep();render()},new:()=>open_('trades'),import:openImport,pick:()=>{const p=pend[0];openImport();im.b=p.b;im.pick=p;takeFile(p.f)},'pick-no':()=>drop(pend[0]),'w-on':()=>{setW({on:true,since:Date.now(),done:[]});watch();page==='settings'?render():bar();toast('Slået til')},'w-off':()=>{setW({on:false});pend=[];host.postMessage('watch\noff');page==='settings'?render():bar()},'im-back':()=>{im.err='';im.pick=null;im.step=im.b?im.step-1:1;drawIm();dlg.scrollTop=0},'im-go':doImport,'new-day':()=>open_('trades',null,{date:sel}),'new-x':()=>open_('expenses'),demo:()=>{demo=makeDemo();render()},'demo-off':()=>{demo=null;W=null;render()},csv,backup:()=>quiet(backup()),restore:()=>$('rf').click(),folder:()=>host.postMessage('folder'),check:()=>web?checkWeb():host.postMessage('check'),update:()=>{upd.busy=true;bar();web?goWeb():host.postMessage('update')},later:()=>{later=true;bar()},'g-in':()=>glogin(),'g-out':()=>quiet(glogout()),'g-sync':()=>sync(true),'g-hide':()=>{gs.hid=true;bar()},'g-stop':()=>{host.postMessage('g-stop');gw?.rej(gerr('Du blev ikke logget ind.'))},stay:()=>{stay=true;try{localStorage.tjw='1'}catch{}render();scrollTo(0,0)},install:async()=>{const p=inst;inst=null;await p.prompt();render()},close:()=>dlg.close(),
  del:()=>{const{kind,id}=ed;ed.dirty=false;dlg.close();remove(kind,id)},'m-':()=>{cal=shift(cal,-1);sel=cal+'-01';render()},'m+':()=>{cal=shift(cal,1);sel=cal+'-01';render()},m0:()=>{sel=today();cal=sel.slice(0,7);render()},
  'w-':()=>{flushAll();wk=addD(wk,-7);render()},'w+':()=>{flushAll();wk=addD(wk,7);render()},w0:()=>{flushAll();wk=mon(today());render()}};
 $('new').onclick=()=>open_('trades');
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const x=b.dataset;
-  if(x.a)ACT[x.a]();else if(x.t)open_('trades',x.t);else if(x.x)open_('expenses',x.x);else if(x.day){flushD();sel=x.day;render()}
+  if(x.a)ACT[x.a]();else if(x.im){im.b=x.im;im.step=2;drawIm();dlg.scrollTop=0}else if(x.t)open_('trades',x.t);else if(x.x)open_('expenses',x.x);else if(x.day){flushD();sel=x.day;render()}
   else if(x.sb)quiet(addOpt(x.sb,$('sa-'+x.sb).value));
   else if(x.sx){const k=x.sx,was=own(k),l=[...picks(k)],[v]=l.splice(+x.i,1);quiet(setList(k,l).then(()=>{render();toast(v+' fjernet',()=>quiet(setList(k,was||[...l.slice(0,+x.i),v,...l.slice(+x.i)]).then(render)))}))}
   else if(x.sr){const k=x.sr,was=own(k);quiet(setList(k,null).then(()=>{render();toast('Nulstillet',()=>quiet(setList(k,was).then(render)))}))}
   else if(x.la)addTask(x.la);else if(x.lx){week()[x.lx].splice(+x.i,1);reTasks(x.lx);saveW()}
-  else if(x.p&&!ed.ro){ed.dirty=true;const v=x.v;if(x.ty==='multi'){const a=ed.d[x.p]||[];ed.d[x.p]=a.includes(v)?a.filter(y=>y!==v):[...a,v];b.setAttribute('aria-pressed',!a.includes(v))}else{const on=ed.d[x.p]===v;ed.d[x.p]=on?'':v;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b&&!on));if(x.p==='result'){calcR();calcT()}}}
+  else if(x.p&&!ed.ro){ed.dirty=true;const v=x.v;if(x.ty==='multi'){const a=ed.d[x.p]||[];ed.d[x.p]=a.includes(v)?a.filter(y=>y!==v):[...a,v];b.setAttribute('aria-pressed',!a.includes(v))}else{const on=ed.d[x.p]===v;ed.d[x.p]=on?'':v;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b&&!on));if(x.p==='result'){calcR();calcT()}if(ed.kind==='expenses'&&['kind','firm','type','status'].includes(x.p)){newFirm(x.p);drawEd();dlg.querySelector(`[data-p="${x.p}"][data-v="${CSS.escape(v)}"]`)?.focus()}}}
+  else if(x.ma&&!ed.ro){ed.dirty=true;ed.d.mv.push({d:today(),k:x.ma,a:''});drawEd();dlg.querySelector(`[data-mf="a"][data-i="${ed.d.mv.length-1}"]`).focus()}
+  else if(x.mx&&!ed.ro){ed.dirty=true;ed.d.mv.splice(+x.mx,1);drawEd()}
   else if(x.ac&&!ed.ro){ed.dirty=true;const l=ed.d.accts,i=l.findIndex(y=>y.a===x.ac);if(i<0)l.push({a:x.ac,n:1});else l.splice(i,1);$('ac').outerHTML=field(FORM.trades.find(f=>f[2]==='accts'));calcT();[...$('ac').querySelectorAll('[data-ac]')].find(y=>y.dataset.ac===x.ac)?.focus()}
   else if(x.as&&!ed.ro){ed.dirty=true;const a=ed.d.accts[x.i];a.n=cnt(cnt(a.n)+ +x.as);$('ac').querySelector(`[data-an="${x.i}"]`).value=a.n;calcT()}
   else if(x.ix){ed.d[x.ix]='';drawEd()}
@@ -645,13 +920,18 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',ev=>{const t=ev.target,x=t.dataset;
   if(x.f&&ed&&!ed.ro){ed.d[x.f]=t.type==='checkbox'?t.checked:t.value;if(x.f==='rr')ed.auto=t.value===''&&!t.validity.badInput;else if(x.f==='total')ed.tauto=t.value===''&&!t.validity.badInput;else if(x.f==='pnl'||x.f==='riskusd'){calcR();calcT()}}
+  else if(x.mf&&ed&&!ed.ro)ed.d.mv[x.i][x.mf]=t.value;
   else if(x.an&&ed&&!ed.ro){ed.d.accts[x.an].n=cnt(t.value);calcT()}
   else if(x.dn)dayNote(x.dn,t.value);
   else if(x.w){week()[x.w]=t.value;saveW()}
   else if(x.l&&t.type==='text'){week()[x.l][x.i].t=t.value;saveW()}
   else if(t.id==='q'){U.q=t.value;const p=t.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)}});
 document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
-  if(t.id.startsWith('u-')){U[t.id.slice(2)]=t.value;keep();render();$(t.id)?.focus()}
+  if(im&&t.id==='im-file'){if(t.files[0])takeFile(t.files[0])}
+  else if(im&&x.ir){const k=im.list[x.ir].imp;t.checked?im.off.delete(k):im.off.add(k);imSum()}
+  else if(im&&t.id==='im-rules')im.rules=t.checked;else if(im&&t.id==='im-ac'){im.ac=t.value;if(!im.ac)im.n=1;$('im-n').disabled=!im.ac;$('im-n').value=im.n}else if(im&&t.id==='im-n')t.value=im.n=cnt(t.value);
+  else if(im&&/^im-(acc|tz|dmy|fee)$/.test(t.id)){const k=t.id.slice(3);im[k]=k==='dmy'?!!t.value:k==='fee'?Math.abs(N(t.value)||0):t.value;rebuild();drawIm();$(t.id)?.focus()}
+  else if(t.id.startsWith('u-')){U[t.id.slice(2)]=t.value;keep();render();$(t.id)?.focus()}
   else if(t.id==='start'){quiet(setMain({start:N(t.value)}).then(render))}
   else if(x.l&&t.type==='checkbox'){week()[x.l][x.i].d=t.checked;t.parentNode.classList.toggle('done',t.checked);saveW()}
   else if(x.sk)quiet(renameOpt(x.sk,+x.i,t.value));
@@ -659,11 +939,11 @@ document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
   else if(x.f==='total'&&ed)calcT();
   else if(x.img)image(x.img,t.files[0]);else if(t.id==='rf'&&t.files[0]){restore(t.files[0]);t.value=''}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const t=ev.target,x=t.dataset||{};
-  if(x.o){ev.preventDefault();const v=t.value.trim();if(!v||ed.ro)return;ed.dirty=true;if(x.ty==='accts'){if(!ed.d.accts.some(y=>y.a===v))ed.d.accts.push({a:v,n:1})}else if(x.ty==='multi')ed.d[x.o]=[...new Set([...(ed.d[x.o]||[]),v])];else ed.d[x.o]=v;drawEd()}
+  if(x.o){ev.preventDefault();const v=t.value.trim();if(!v||ed.ro)return;ed.dirty=true;if(x.ty==='accts'){if(!ed.d.accts.some(y=>y.a===v))ed.d.accts.push({a:v,n:1})}else if(x.ty==='multi')ed.d[x.o]=[...new Set([...(ed.d[x.o]||[]),v])];else{ed.d[x.o]=x.o==='firm'?firmOf(v):v;newFirm(x.o)}drawEd();if(x.o==='firm')dlg.querySelector('[data-p=type],[data-o=type]')?.focus()}
   else if(x.sa){ev.preventDefault();quiet(addOpt(x.sa,t.value))}else if(x.sk){ev.preventDefault();t.blur()}
   else if(x.l&&t.type==='text'){ev.preventDefault();addTask(x.l)}});
-dlg.addEventListener('submit',ev=>{ev.preventDefault();if(!ed.ro)submit()});
-dlg.addEventListener('close',()=>{const o=ed;ed=null;if(o&&!o.ro&&o.dirty)toast('Ikke gemt',()=>{ed=o;drawEd();dlg.showModal()},'Åbn igen')});
+dlg.addEventListener('submit',ev=>{ev.preventDefault();if(ed&&!ed.ro)submit()});
+dlg.addEventListener('close',()=>{const o=ed;ed=null;im=null;if(o&&!o.ro&&o.dirty)toast('Ikke gemt',()=>{ed=o;drawEd();dlg.showModal()},'Åbn igen')});
 for(const t of['input','change'])dlg.addEventListener(t,()=>{if(ed)ed.dirty=true},true);
 document.addEventListener('paste',ev=>{if(!ed||ed.kind!=='trades')return;const f=[...ev.clipboardData.files].find(f=>f.type.startsWith('image/'));if(!f)return;ev.preventDefault();const k=['htf','mtf','ltf'].find(k=>!ed.d[k]);if(k)image(k,f);else $('err').textContent='Alle tre felter er fyldt. Fjern et billede først.'});
 addEventListener('hashchange',()=>{flushAll();render();scrollTo(0,0)});
@@ -858,7 +1138,7 @@ if(web){
 window.claude?.hot?.snapshot?.(()=>({ed:ed&&!ed.ro?ed:null}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 (async()=>{
-  if(!window.claude?.use){try{await startLocal()}catch{mode='temp';ok.weeks=ok.days=true}foot();render();if(local)tidy().catch(()=>{});if(local&&(host||web))openMeta().catch(()=>{});return}
+  if(!window.claude?.use){try{await startLocal()}catch{mode='temp';ok.weeks=ok.days=true}foot();render();if(local)tidy().catch(()=>{});if(local&&(host||web))openMeta().catch(()=>{});watch();return}
   claude.use('assets').then(a=>{assets=a;if(ed)drawEd()}).catch(()=>{});
   claude.use('downloads').then(a=>{dl=a;if(page==='trades'&&!typing())render()}).catch(()=>{});
   try{db=await claude.use('db')}catch{}
