@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.7.0', N = 'Nyt: menuen ligger nu i venstre side og kan minimeres. Lys tilstand under Indstillinger, også til dine P&L-kort.', H = 'd556da51cdb8056f9b90fa5805f860bc85aaad919fcd890aeaee986d273b821d', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.7.1', N = 'Ny kontakt til lys og mørk tilstand under Indstillinger.', H = '89024042b29a8f0228a3601439897f0db4ac8a62b28726fc5adf62f9ad0fbe31', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
