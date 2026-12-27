@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.5.0', N = 'Nyt: importér trades fra Tradovate, Tradesea, Rithmic og MetaTrader, og se din ROI under Udgifter.', H = 'a424a62edf15b826f3c377c2412b117379e9b080f5c32813feeecbeed47ca0e3', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.6.0', N = 'Nyt: lav P&L-kort af din dag eller måned, og vælg selv datoer på Overblik og Udgifter.', H = '821bc529fd757db36f85ed367a8defca7e17b1f529789cc4373ba96f0b746217', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
