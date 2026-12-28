@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tT22r5s38y4PvyVkTJQfHT7rJQMjdseVL3NLaZbm+/A=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.9.0"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver på din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m6bigYHYvJ3T7pMKxSfoO8HC6VqyMnDfdVr09QnrnA8=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.10.0"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver på din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <title>NA Trading Journal</title>
 <meta name="claude:search" content="NA Trading Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -200,6 +200,19 @@ body:not(.guide) header #fold{display:flex;order:3;margin-top:auto}body:not(.gui
 .fact{margin:0}.fact div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.fact div:first-child{border:0;padding-top:0}.fact div:last-child{padding-bottom:0}.fact dt{color:var(--dim)}.fact dd{margin:0;text-align:right;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .tgs+h2{margin-top:20px}.tgs .tag{font-size:14px;padding:5px 11px;margin:0 6px 6px 0}.tgs .bad{background:#b91c1c;color:#fff}.tv .txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.6;max-width:75ch}
 @media(max-width:1250px){.tv{grid-template-columns:minmax(0,1fr)}.tv>div+div{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+/* the week */
+.ug>.row{display:flex}.ugl{font-size:14px;font-weight:700;color:var(--rb)}.ugf{border-color:color-mix(in srgb,var(--rb) 55%,var(--line))}.ugf h2{font-size:clamp(22px,2.6vw,30px);margin-top:8px;overflow-wrap:anywhere}.ugf .link{margin:0;min-height:24px}.ugf h2+.dim{margin-top:6px}.ugs{margin-top:14px}.ugs .tag{font-size:15px;padding:4px 12px}.ugp{margin-top:auto;padding-top:18px}.ugp textarea{min-height:60px}.ugo{margin:8px 0 0}.ugn{margin-top:14px}.ugn input{width:130px}
+.ugb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ugb a{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;color:var(--txt);text-decoration:none}.ugb a:hover{border-color:var(--sky)}
+.ugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}.ugg button{border-radius:14px;padding:14px 16px;text-align:left;font-weight:500;color:var(--txt);display:flex;flex-direction:column;gap:6px;background:#2563eb14}.ugg button:hover{background:#2563eb2e}.ugg b{line-height:1.3}.ugg span{font-size:14px;color:var(--dim)}.ugg em{font-style:normal;font-weight:700;color:var(--losst);white-space:nowrap}
+.ugt{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:auto;padding-top:14px}.ugt div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--dim);white-space:nowrap}.ugt i{width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--dim) 55%,var(--card))}.ugt .z{background:var(--win)}.ugt em{font-style:normal}.ugt .on{color:var(--ink);font-weight:700}.ugt .on i:not(.z){background:var(--rb)}.card>p.ugv{margin:14px 0 0;font-size:15px}
+.ugd{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}.ugd button{border-radius:16px;background:#0a122ecc;padding:14px 16px;text-align:left;font-weight:500;color:var(--txt);display:flex;flex-direction:column;justify-content:flex-start;gap:10px;min-height:148px}.ugd button.now{border-color:var(--rb)}.ugd button[aria-pressed=true]{background:#2563eb2e;border-color:var(--sky);box-shadow:0 0 0 1px var(--sky)}.ug1{font-size:14px;color:var(--dim)}.ug1 b{font-weight:700}.now .ug1 b{color:var(--rb)}.ug2 .fig{display:block;font-size:22px;white-space:nowrap}.ug2 .pos{color:var(--wint)}.ug2 .neg{color:var(--losst)}.ug2 .nul{color:var(--dim)}.ug2 small{display:block;min-height:1.5em;margin-top:3px;color:var(--dim);font-size:13px}.ug3{display:grid;gap:3px;font-size:13px;font-weight:600}
+:is(.ug3 span,.ugw li)>i{display:inline-block;width:8px;height:8px;border-radius:9px;margin-right:7px;background:var(--dim)}:is(.ug3,.ugw) .n2>i{background:#ef4444}:is(.ug3,.ugw) .n1>i{background:#f59e0b}.ugw{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.ugw b{display:inline-block;min-width:52px}.ugq{white-space:pre-wrap;margin:14px 0 0!important}.ugq span{display:block}
+.ugr{display:grid;grid-template-columns:minmax(110px,1fr) repeat(var(--n),34px) 34px;gap:4px 8px;align-items:center;margin-top:12px}.ugr>span{text-align:center;font-size:13px;color:var(--dim)}.ugr>.now{color:var(--rb);font-weight:700}.ugr input{border-color:transparent;background:none;padding-left:0;text-overflow:ellipsis}.ugr input:focus{padding-left:10px}.ugr button{padding:0;width:34px;height:34px;min-height:34px;border-radius:10px;display:grid;place-items:center;background:none;border:1.5px solid color-mix(in srgb,var(--dim) 60%,transparent)}.ugr svg{width:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}.ugr [aria-pressed=true]{background:#2563eb;border-color:#2563eb}.ugr [aria-pressed=true] svg{opacity:1}.ugr button:hover{border-color:var(--sky)}.ugr .no{border-style:dashed;opacity:.5}.ugr button:disabled{opacity:.3}.ugr button.ugx{border:0;color:var(--dim);font-size:20px;font-weight:500}.ugr button.ugx:hover{color:var(--losst)}.ugadd{margin-top:14px;flex-wrap:nowrap}.ugadd input{flex:1;min-width:0}.ug .chips button{font-size:14px}
+.ug12{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 28px;margin-top:16px}.ug12>div{display:grid;gap:14px;align-content:start}.ugk>a{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:6px;color:var(--txt);text-decoration:none;min-height:84px}.ugk>a:hover{border-color:var(--sky)}.ugk img{flex:none;width:96px;height:58px;object-fit:cover;border-radius:8px}.ugk a>span{flex:1;min-width:0;overflow-wrap:anywhere}.ugk small{display:block;font-size:13px;color:var(--dim)}.ugk a>b{white-space:nowrap}.ugno{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin-top:6px;min-height:84px;display:flex;align-items:center}
+.ugnx{margin:24px 0 18px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column}.ugnx label{margin-top:16px}.ugnx textarea{min-height:60px}.ugc{border:1px solid var(--rb);border-radius:14px;padding:10px 16px;margin-top:12px}.ugc .link{margin:0}.ugc b{flex:1}
+.light .ugd button{background:#fff}.light .ugd button[aria-pressed=true]{background:#e8effd}.light .ugg button{background:#2563eb0a}.light .ugg button:hover{background:#2563eb1a}.light :is(.ugr,.ugr input){background:none}
+@media(max-width:760px){.ugd{grid-template-columns:minmax(0,1fr);gap:8px}.ugd button{display:grid;grid-template-columns:1fr auto;gap:4px 12px;min-height:0;padding:12px 14px;align-items:center}.ug2{text-align:right}.ug2 .fig{font-size:18px}.ug2 small{min-height:0;margin:0}.ug3{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px}.ug3:empty{display:none}}
+@media(max-width:600px){.ug .card{padding:16px}.ugr{grid-template-columns:repeat(var(--n),minmax(30px,44px)) 1fr;gap:4px 8px}.ugr>span{display:none}.ugr input{grid-column:1/-1;margin-top:4px}.ugr button{width:100%}.ugr button:not(.ugx){position:relative}.ugr .ugx{justify-self:end;width:34px}.ugr [aria-pressed=false]::before{content:attr(data-d);font-size:13px;font-weight:600;color:var(--dim);grid-area:1/1}.ugr [aria-pressed] svg{grid-area:1/1}.ugk img{width:72px;height:46px}.ugk>a{gap:10px;padding:10px}}
 /* a chart in full size */
 #pic{--ink:#fff;--txt:#dbeafe;--dim:#a9bce4;--line:#ffffff40;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#03060f;color:#fff}html:has(#pic[open]){overflow:hidden}#pic[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #pic .row{padding:10px 16px;flex-wrap:nowrap;justify-content:space-between}#pic button{background:#0a122e;color:#fff;border-color:var(--line)}#pic button:hover{border-color:#60a5fa}#pic .gear{flex:none}#pic .pv{overflow:auto;display:grid;place-items:center;cursor:zoom-in;padding:0 16px 16px}#pic img{display:block;max-width:100%;max-height:calc(100dvh - 90px);width:100%;height:100%;object-fit:contain}
@@ -364,7 +377,7 @@ host?.addEventListener('message',async ev=>{
   else if(ev.data==='update-failed'){if(upd)upd.busy=false;bar();toast('Opdateringen kunne ikke hentes. Prøv igen om lidt.')}
   else if(ev.data==='closing'){
     if(ed&&ed.dirty&&!ed.ro){if(upd)upd.busy=false;bar();$('err').textContent='Gem eller luk traden, før du lukker programmet.';$('err').scrollIntoView({block:'center'});host.postMessage('stay');return}
-    try{flushAll();await Promise.all(Object.values(busy));if(gs.dirty)await Promise.race([sync(false,true),new Promise(r=>setTimeout(r,4000))]);if(changed)await autoBackup()}catch{}
+    try{if(document.activeElement?.dataset?.rn)document.activeElement.blur();flushAll();await Promise.all(Object.values(busy));if(gs.dirty)await Promise.race([sync(false,true),new Promise(r=>setTimeout(r,4000))]);if(changed)await autoBackup()}catch{}
     host.postMessage('closed');
   }
 });
@@ -383,7 +396,7 @@ function clean(path,d){
   if(c==='days'){if(!day.test(id)||isNaN(pd(id)))return null;for(const k of['plan','note'])if(d[k]!=null)o[k]=S(d[k]);return o}
   if(c==='weeks'){
     if(!day.test(id))return null;
-    for(const k of['intention','affirmation','good','fix','next'])if(d[k]!=null)o[k]=S(d[k]);
+    for(const k of['intention','affirmation','good','fix','next','goal','done'])if(d[k]!=null)o[k]=S(d[k]);
     for(const k of['priorities','reminders','d0','d1','d2','d3','d4','d5','d6'])if(Array.isArray(d[k]))o[k]=d[k].filter(t=>t&&typeof t==='object').slice(0,500).map(t=>({t:S(t.t??''),d:!!t.d}));
     return o;
   }
@@ -473,7 +486,7 @@ function stats(ts){
 
 /* ---------- pages ---------- */
 const ICO={dashboard:'<rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/>',trades:'<path d="M7 3v3M7 16v5M17 3v5M17 18v3"/><rect x="4" y="6" width="6" height="10" rx="1.5"/><rect x="14" y="8" width="6" height="10" rx="1.5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',reports:'<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>',week:'<path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6.5h9M12 13.5h9M12 20.5h9"/>',expenses:'<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M15 15h3"/>'};
-const PAGES=[['dashboard','Overblik'],['trades','Trades'],['calendar','Kalender'],['reports','Rapporter'],['week','Uge'],['expenses','Udgifter']];
+const PAGES=[['dashboard','Overblik'],['trades','Trades'],['calendar','Kalender'],['reports','Statistik'],['week','Uge'],['expenses','Udgifter']];
 const U={period:'all',account:'',symbol:'',unit:'$',by:'week',q:'',res:'',group:'',grp:'month',view:'table',sort:'new',xper:'all',xfirm:'',xdim:'firm',xpass:'firm',xview:'acc',rtab:'over',rm1:'pnl',rm2:'wr',ro1:'cum',ro2:'pnl',rxm:'pnl',rca:'Retning',rcav:'',rcb:'Retning',rcbv:''};
 try{Object.assign(U,JSON.parse(localStorage.tj||'{}'),{q:''})}catch{}
 if(U.res==='todo')U.res='';if(U.account==='Privat')U.account='Live';
@@ -576,7 +589,7 @@ const arc=ps=>`<svg viewBox="0 0 100 54" width="100" height="54" aria-hidden="tr
 const ring=(a,b)=>`<svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true">${seg([[a,'--win'],[b,'--loss']],'cx="37" cy="37" r="31" transform="rotate(-90 37 37)"','circle')}</svg>`;
 // discipline per day: every trade that followed the rules and every finished task in the daily routine counts one point
 function points(d,by){
-  const w=(demo?(d>=mon(today())?demo.week:null):Wk===mon(d)&&W?W:D.weeks.get(mon(d)))||{},k=(w['d'+(pd(d).getDay()+6)%7]||[]).filter(t=>t.t),t=by.get(d)||[];
+  const w=wdoc(mon(d)),k=(w['d'+(pd(d).getDay()+6)%7]||[]).filter(t=>t.t),t=by.get(d)||[];
   return{n:k.length+t.length,x:k.filter(y=>y.d).length+t.filter(y=>y.rules).length};
 }
 function tracker(){
@@ -659,14 +672,50 @@ calendar(){
 },
 week(){
   if(!demo&&!ok.weeks)return'<div class="w empty"><p class="dim">Henter dine uger.</p></div>';
-  const w=week(),ts=trades().filter(t=>t.date>=wk&&t.date<=addD(wk,6)),s=stats(ts);
-  const area=(k,l,ph)=>`<label class="f"><span>${l}</span><textarea id="w-${k}" data-w="${k}" placeholder="${ph}">${e(w[k])}</textarea></label>`;
-  return`<div class="w"><section><div><div class="mnav wnav"><button class="gear" data-a="w-" aria-label="Forrige uge" title="Forrige uge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Uge ${isoW(wk)}</h1><button class="gear" data-a="w+" aria-label="Næste uge" title="Næste uge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="w0">Denne uge</button></div><p class="dim" style="margin-top:10px">${fd(wk)} til ${fd(addD(wk,6),{day:'numeric',month:'short',year:'numeric'})}</p></div>
-  <div class="grid" style="margin-top:22px">${area('intention','Ugens intention','Hvad er vigtigst i denne uge?')}${area('affirmation','Affirmation','En sætning du kan vende tilbage til')}</div>
-  <div class="grid" style="margin-top:26px"><div><h2>Prioriteter</h2>${tasks('priorities')}</div><div><h2>Påmindelser</h2>${tasks('reminders')}</div></div></section>
-  <section style="border-top:1px solid var(--line)"><h2 style="margin-bottom:18px">Daglig rutine</h2><div class="grid">${WD.map((d,i)=>`<div><h3>${d} <span class="dim" style="font-weight:400">${fd(addD(wk,i))}</span></h3>${tasks('d'+i)}</div>`).join('')}</div></section>
-  <section style="border-top:1px solid var(--line)"><h2>Ugens gennemgang</h2>${ts.length?`<div class="kpis"><div><span>Netto P&amp;L</span><b class="${cls(s.pnl)}">${money(s.pnl)}</b></div><div><span>Trades</span><b>${s.w} win, ${s.l} loss</b></div><div><span>R i alt</span><b>${rr(s.rt)||'–'}</b></div><div><span>Regler fulgt</span><b>${s.ra.toFixed(0)} %</b></div></div>${table(ts)}`:'<p class="dim" style="margin-top:8px">Ingen trades logget i denne uge.</p>'}
-  <div class="grid" style="margin-top:24px">${area('good','Hvad gik godt','')}${area('fix','Hvad kostede dig penge','')}${area('next','Fokus i næste uge','')}</div></section></div>`;
+  const w=week(),T=trades(),in_=id=>T.filter(t=>t.date>=id&&t.date<=addD(id,6)),ts=in_(wk),pv=in_(addD(wk,-7)),s=stats(ts),p=stats(pv),now=mon(today()),end=addD(wk,6),nx=addD(wk,7),pw=addD(wk,-7);
+  const card=(l,v,sub,c='')=>`<div class="card kp"><span class="dim">${l}</span><b class="fig ${c}">${v}</b><span class="dim">${sub}</span></div>`,last=(v,x)=>x?'Sidste uge: '+v:'Ingen trades sidste uge';
+  const area=(id,k,l,ph,v)=>`<label class="f"><span>${l}</span><textarea id="w-${k}${id===wk?'':'-n'}" data-w="${k}" data-wi="${id}" placeholder="${ph}">${e(v)}</textarea></label>`;
+  const plan=id=>area(id,'intention','Sådan holder jeg det','Fx: Når jeg har taget et loss, lukker jeg platformen i 15 minutter.',planOf(id));
+  const r=routine(wk),q=rtDone(wk),qp=rtDone(pw);
+  // focus
+  const g=w.goal,gx=g&&gres(g,ts),over=today()>end,gt=n=>n+(n===1?' gang':' gange'),old=wdoc(pw).next,oldl=old&&w.intention!=null&&w.intention!==old?`<p class="dim ugo">Du skrev sidste uge: ${e(old)}</p>`:'';
+  const focus=g?`<div class="card ugf"><div class="row sp"><span class="ugl">Ugens fokus</span><button class="link" data-fg="" data-fi="${wk}">Skift</button></div><h2>${gname(g)}</h2>
+  <div class="row ugs">${!gx.n?'<span class="dim">Ingen trades at måle på endnu.</span>':gx.b.length?`<span class="tag Loss">Brudt ${gt(gx.b.length)}</span><span>${gx.b.length} af ${n_(gx.n)}, der tilsammen gav <b class="${cls(gx.c)}">${money(gx.c)}</b></span>`:`<span class="tag Win">${over||w.done?'Holdt':'Holder indtil nu'}</span><span>${gx.n===1?'Din ene trade':'Alle '+n_(gx.n)} fulgte dit fokus</span>`}</div>
+  ${gx.b.length?`<div class="ugb">${gx.b.slice(0,6).map(t=>`<a href="${thref(t)}">${wd(t.date).slice(0,3)}. ${e(tname(t))} <b class="${cls(t.pnl)}">${t.pnl==null?'':money(t.pnl)}</b></a>`).join('')}</div>`:''}
+  ${g.startsWith('risk')?`<label class="row ugn"><span class="dim">Højst i $ pr. trade</span><input type="number" inputmode="decimal" min="1" data-gr="${wk}" value="${e(gsplit(g)[1])}"></label>`:''}<div class="ugp">${plan(wk)}${oldl}</div></div>`
+  :`<div class="card ugf"><span class="ugl">Ugens fokus</span>${wk<now?'<h2>Intet fokus valgt</h2>':`<h2>Vælg én ting at blive bedre til</h2><p class="dim">Journalen måler den selv på dine trades hele ugen.</p>${picker(wk,T)}`}${wk<now&&!planOf(wk)?'<p class="dim" style="margin-top:8px">Du valgte ikke noget at arbejde med i denne uge.</p>':`<div class="ugp">${plan(wk)}${oldl}</div>`}</div>`;
+  const tr=g?gtrend(g,wk,T):[],av=tr.filter(x=>x.id<wk).reduce((a,x)=>[a[0]+x.b,a[1]+x.n],[0,0]),top_=Math.max(.01,...tr.map(x=>x.b/x.n)),me=gx?.n?gx.b.length/gx.n*100:null,ap=av[1]?av[0]/av[1]*100:null;
+  const trend=g?`<div class="card"><h2>Bliver du bedre?</h2><p class="dim" style="margin:6px 0 0">Trades, der brød dit fokus. Jo lavere, jo bedre.</p>${tr.length>1?`<div class="ugt">${tr.map(x=>`<div${x.id===wk?' class="on"':''}><span>${x.b} af ${x.n}</span><i style="height:${Math.max(3,x.b/x.n/top_*92)}px"${x.b?'':' class="z"'}></i><em>U${isoW(x.id)}</em></div>`).join('')}</div>${me!=null&&ap!=null?`<p class="ugv"><b class="${me<ap-.5?'pos':me>ap+.5?'neg':''}">${P0(me)}</b> i denne uge mod <b>${P0(ap)}</b> i ugerne før.</p>`:''}`:'<div class="nopic" style="margin-top:16px;padding:26px 18px"><p style="margin:0">Grafen kommer, når du har trades i mindst to uger.</p></div>'}</div>`:'';
+  // days
+  const N5=ts.some(t=>t.date>addD(wk,4))||today()>addD(wk,4)&&wk===now&&wday>addD(wk,4)?7:5,ds_=[...Array(N5)].map((_,i)=>addD(wk,i)),nw=Object.fromEntries(ds_.map(d=>[d,news(d)]));if(!ds_.includes(wday))wday='';
+  const day=d=>{const a=ts.filter(t=>t.date===d),v=stats(a).pnl,l=nw[d];return`<button data-wd="${d}" aria-pressed="${wday===d}" class="${d===today()?'now':''}"><span class="ug1"><b>${wd(d)}</b> ${+d.slice(8)}.</span><span class="ug2"><b class="fig ${a.length?cls(v):'nul'}">${a.length?money(v):'–'}</b><small>${a.length?n_(a.length):d<today()?'Ingen trades':d===today()?'I dag':''}</small></span><span class="ug3">${l.map(x=>`<span class="n${x.i}"><i></i>${x.t?x.t+' ':''}${x.k}</span>`).join('')}</span></button>`};
+  const sd=wday?ts.filter(t=>t.date===wday):ts,note=wday&&!demo&&D.days.get(wday);
+  const days=`<div class="ugd" style="--n:${N5}">${ds_.map(day).join('')}</div>`;
+  const det=`<div class="card"><div class="row sp"><h2>${wday?fd(wday,{weekday:'long',day:'numeric',month:'long'}):'Ugens trades'}</h2>${wday?`<div class="row"><button data-a="wd0">Vis hele ugen</button>${demo?'':'<button data-a="wd-new">Log trade på dagen</button>'}</div>`:''}</div>
+  ${wday&&nw[wday].length?`<ul class="ugw">${nw[wday].map(x=>`<li class="n${x.i}"><i></i><b>${x.t||'Hele dagen'}</b> ${x.l}</li>`).join('')}</ul>`:''}${note?.plan?`<p class="ugq"><span class="dim">Plan før session</span>${e(note.plan)}</p>`:''}${note?.note?`<p class="ugq"><span class="dim">Noter efter session</span>${e(note.note)}</p>`:''}
+  ${sd.length?'<div style="margin-top:12px">'+table(sd)+'</div>':`<p class="dim" style="margin:12px 0 0">Ingen trades ${wday?'denne dag':'i denne uge endnu'}.</p>`}</div>`;
+  // routine
+  const cols=U.wkend||r.a[5].length||r.a[6].length?7:5,ns=r.n;
+  const grid=`<div class="card"><div class="row sp"><h2>Daglig rutine</h2><span class="dim">${q.n?q.x+' af '+q.n+' klaret':''}</span></div>${ns.length?`<div class="ugr" style="--n:${cols}"><span></span>${WD.slice(0,cols).map((d,i)=>`<span class="${addD(wk,i)===today()?'now':''}">${d.slice(0,3)}</span>`).join('')}<span></span>${ns.map((n,j)=>`<input type="text" data-rn="${j}" aria-label="Opgave i rutinen" value="${e(n)}">${[...Array(cols)].map((_,i)=>{const f=r.a[i].filter(t=>t.t===n),on=f.length&&f.every(t=>t.d);return`<button data-rt="${j}" data-i="${i}" aria-pressed="${!!on}" class="${f.length?'':'no'}" data-d="${WD[i][0]}" aria-label="${e(n)}, ${WD[i].toLowerCase()}"${addD(wk,i)>today()?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`}).join('')}<button class="ugx" data-rx="${j}" aria-label="Fjern ${e(n)}" title="Fjern">×</button>`).join('')}</div>`:`<p class="dim" style="margin:8px 0 12px">Skriv din rutine én gang, så følger den med fra uge til uge. Start med en af disse, eller skriv din egen.</p><div class="chips">${['Markér nøgleniveauer','Tjek nyheder','Gennemgå mine regler','Log dagens trades'].map(x=>`<button data-rs="${x}">+ ${x}</button>`).join('')}</div>`}
+  <div class="row ugadd"><input type="text" id="rt-new" maxlength="80" placeholder="Tilføj til rutinen" aria-label="Tilføj til rutinen"><button data-a="rt-add">Tilføj</button></div>${ns.length&&!r.a[5].length&&!r.a[6].length?`<button class="link" style="min-height:32px;align-self:start" data-a="wkend">${U.wkend?'Skjul weekend':'Vis weekend'}</button>`:''}</div>`;
+  const todo=`<div class="card"><h2 style="margin-bottom:8px">Huskeliste</h2>${tasks('priorities')}${w.reminders?.length?tasks('reminders').replace(/<button class="link" data-la.*?<\/button>/,''):''}<div class="ugp">${area(wk,'affirmation','En sætning til dig selv','Valgfrit',w.affirmation)}</div></div>`;
+  // review
+  const best=[...ts].filter(t=>t.pnl>0).sort((a,b)=>b.pnl-a.pnl)[0],bad=ts.filter(t=>t.id!==best?.id&&(!t.rules||(t.mistakes||[]).length)).sort((a,b)=>(a.pnl||0)-(b.pnl||0))[0]||ts.filter(t=>t.pnl<0).sort((a,b)=>a.pnl-b.pnl)[0];
+  const pick=(t,l,no)=>`<div class="ugk"><span class="dim">${l}</span>${t?(i=>`<a href="${thref(t)}">${i?`<img src="${blob(i)}" alt="" loading="lazy">`:''}<span><b>${e(tname(t))}</b><small>${wd(t.date)}${t.setup?', '+e(t.setup):''}</small><small>${t.rules?'Fulgte dine regler':'Brød dine regler'}${(t.mistakes||[]).length?': '+e(t.mistakes.join(', ')):''}</small></span><b class="${cls(t.pnl)}">${t.pnl==null?'':money(t.pnl)}</b></a>`)(t.ltf||t.mtf||t.htf):`<p class="dim ugno">${no}</p>`}</div>`;
+  const open=wk<now||w.done||w.good||w.fix||rev===wk||today()>=addD(wk,4),ng=wdoc(nx).goal;
+  const review=wk>now?'':`<div class="card" id="ugrev"><div class="row sp"><h2>Ugens gennemgang</h2>${w.done?'<span class="tag Win">Afsluttet</span>':''}</div>${!open?'<p class="dim" style="margin-top:8px">Den er klar på fredag, når ugen er handlet færdig.</p><button data-a="rev" style="align-self:start">Åbn den nu</button>':`
+  <div class="ug12"><div>${pick(best,'Ugens bedste trade','Ingen trades i plus i denne uge.')}${area(wk,'good','Hvad gjorde du rigtigt?','',w.good)}</div><div>${pick(bad,'Traden du kan lære mest af','Ingen losses og ingen brudte regler i denne uge.')}${area(wk,'fix','Hvad gør du anderledes næste gang?','',w.fix)}</div></div>
+  <div class="ugnx"><h3>Fokus i uge ${isoW(nx)}</h3>${ng?`<div class="row sp ugc"><b>${gname(ng)}</b><button class="link" data-fg="" data-fi="${nx}">Skift</button></div>`:picker(nx,T,g)}${plan(nx)}</div>
+  <div class="row sp ft"><span class="dim">${w.done?'Du afsluttede ugen '+fd(w.done,{weekday:'long',day:'numeric',month:'long'})+'.':'Dit fokus står øverst på siden, når den nye uge begynder.'}</span><button class="${w.done?'':'pri'}" data-a="wdone">${w.done?'Åbn ugen igen':'Afslut ugen'}</button></div>`}</div>`;
+  // earlier weeks
+  const H=[];for(let i=0;i<53&&H.length<8;i++){const id=addD(wk,-7*i),d=wdoc(id);if(!d.goal)continue;const a=gres(d.goal,in_(id)),b=gres(d.goal,T.filter(t=>t.date<id&&t.date>=addD(id,-28)));if(a.n)H.push({id,g:d.goal,a,b,done:d.done})}
+  const ps=x=>x.n?x.b.length/x.n:null,hist=H.length>1?`<div class="card"><h2>Det har du arbejdet med</h2><table class="stack" style="margin-top:12px"><thead><tr><th>Uge</th><th>Fokus</th><th>Brud i de 4 uger før</th><th>Brud i ugen</th><th></th></tr></thead><tbody>${H.map(x=>{const a=ps(x.a),b=ps(x.b);return`<tr><td data-l="Uge"><button class="link" data-wk="${x.id}">Uge ${isoW(x.id)}</button></td><td data-l="Fokus">${gname(x.g)}</td><td data-l="4 uger før">${b==null?'–':x.b.b.length+' af '+x.b.n+' ('+P0(b*100)+')'}</td><td data-l="I ugen">${x.a.b.length} af ${x.a.n} (${P0(a*100)})</td><td data-l="Resultat">${!x.a.b.length?'<span class="tag Win">Holdt</span>':b!=null&&a<b?'<span class="tag">Bedre</span>':'<span class="dim">Ikke endnu</span>'}</td></tr>`}).join('')}</tbody></table></div>`:'';
+  const nudge=wk===now&&pv.length&&!wdoc(pw).done&&today()<addD(wk,4)?`<div class="card ugm"><div class="row sp"><span>Uge ${isoW(pw)} er ikke gennemgået endnu.</span><button data-a="w-rev">Gennemgå uge ${isoW(pw)}</button></div></div>`:'';
+  return`<div class="w dash ug"><div class="row sp" style="display:flex;padding-top:8px"><div><div class="mnav wnav"><button class="gear" data-a="w-" aria-label="Forrige uge" title="Forrige uge">${chev(0)}</button><h1>Uge ${isoW(wk)}</h1><button class="gear" data-a="w+" aria-label="Næste uge" title="Næste uge">${chev(1)}</button>${wk===now?'':'<button data-a="w0">Denne uge</button>'}</div><p class="dim" style="margin-top:10px">${fd(wk)} til ${fd(end,{day:'numeric',month:'short',year:'numeric'})}</p></div></div>
+  ${nudge}<div class="${g?'c21':''}">${focus}${trend}</div>
+  ${days}
+  ${ts.length||pv.length?`<div class="c4 kpg">${card('Netto P&amp;L',ts.length?money(s.pnl):'–',last(money(p.pnl),pv.length),ts.length?cls(s.pnl):'')}${card('Win rate',P0(s.wr),last(P0(p.wr),pv.length))}${card('Regler fulgt',P0(s.ra),last(P0(p.ra),pv.length))}${card('Rutine klaret',q.n?P0(q.x/q.n*100):'–',qp.n?'Sidste uge: '+P0(qp.x/qp.n*100):'Ingen rutine sidste uge')}</div>`:''}
+  ${ts.length||wday?'<div>'+det+'</div>':''}<div class="c21">${grid}${todo}</div>${review?'<div>'+review+'</div>':''}${hist?'<div>'+hist+'</div>':''}</div>`;
 },
 expenses(){
   const X=all('expenses').map(t=>({...t,firm:firmOf(t.firm)||'Uden navn',m:moves(t)})).sort((a,b)=>a.date<b.date?1:-1);
@@ -869,7 +918,7 @@ const cum=(a,f=t=>t.pnl||0)=>{let c=0;return[{v:0,l:'Start'},...a.map(t=>({v:c+=
 VIEW.reports=()=>{
   if(!trades().length)return noTrades();rprep();
   const tab=RV[U.rtab]?U.rtab:'over',ts=filtered();U.rtab=tab;
-  return`<div class="w dash rp"><div class="row sp rhd"><h1>Rapporter</h1><div class="row" id="flt" style="display:flex">${tab==='year'?'':per_('period')}${sel_('u-account','Konto',U.account,[['','Alle konti'],...opts('account')])}${sel_('u-symbol','Marked',U.symbol,[['','Alle markeder'],...opts('symbol')])}</div></div><div class="rpn_" role="group" aria-label="Vælg rapport">${RTAB.map(([k,l,i])=>`<button data-rp="tab" data-v="${k}" aria-pressed="${k===tab}"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${l}</button>`).join('')}</div>${ts.length||tab==='year'?RV[tab](ts):rnone('Ingen trades passer til filtrene. Vælg en anden periode.')}</div>`;
+  return`<div class="w dash rp"><div class="row sp rhd"><h1>Statistik</h1><div class="row" id="flt" style="display:flex">${tab==='year'?'':per_('period')}${sel_('u-account','Konto',U.account,[['','Alle konti'],...opts('account')])}${sel_('u-symbol','Marked',U.symbol,[['','Alle markeder'],...opts('symbol')])}</div></div><div class="rpn_" role="group" aria-label="Vælg visning">${RTAB.map(([k,l,i])=>`<button data-rp="tab" data-v="${k}" aria-pressed="${k===tab}"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${l}</button>`).join('')}</div>${ts.length||tab==='year'?RV[tab](ts):rnone('Ingen trades passer til filtrene. Vælg en anden periode.')}</div>`;
 };
 const RP={tab:v=>{U.rtab=v;rall=false;rsel=rsort=rcell='';keep()},dim:v=>{U['rd'+U.rtab]=v;rall=false;rsel=rsort=rcell='';keep()},gr:v=>{const[k,g]=v.split(' ');U['g_'+k]=g;keep()},xm:v=>{U.rxm=v;keep()},oi:v=>{U.roi=v;rsel='';keep()},sel:v=>{rsel=rsel===v?'':v;rcell='';rall=false},sort:v=>{const[k,d]=rsort.split(' ');rsort=v+' '+(k===v?d==='up'?'down':'up':v==='l'?'up':'down')},cell:v=>{rcell=rcell===v?'':v;rsel='';rall=false},yr:v=>{ryr+=+v},all:()=>{rall=true},mon:v=>{flushD();cal=v;sel=today().startsWith(v)?today():v+'-01';location.hash='calendar';return 1}};
 function rpClick(b){const{rp,v}=b.dataset;if(RP[rp](v))return;soft();[...main.querySelectorAll(`[data-rp="${rp}"]`)].find(x=>x.dataset.v===v)?.focus({preventScroll:true})}
@@ -884,11 +933,69 @@ function rline(id,S){
     showTip(ev,(S.length===1||S[0].n==='Uden dem'?S[0].p[i].l:i?'Trade '+i:'Start')+'\n'+S.map(q=>q.p[i]?(S.length>1?q.n+': ':'')+money(+q.p[i].v.toFixed(2)):'').filter(Boolean).join('\n'))};
   s.onpointerleave=()=>{hv.setAttribute('visibility','hidden');hideTip()};
 }
+/* ---------- week: focus, routine and news ---------- */
+let wday='',rev='';
+const planOf=id=>{const d=wdoc(id);return d.intention??wdoc(addD(id,-7)).next??''};
+// a focus is kept as text: what to measure, then a value. bad() gives the trades that broke it, of() the trades it can be measured on
+const gsplit=g=>{const i=g.indexOf(':');return i<0?[g,'']:[g.slice(0,i),g.slice(i+1)]};
+const FOCUS={
+ rules:[()=>'Følg mine regler på alle trades',t=>!t.rules],
+ m:[v=>'Undgå fejlen: '+e(v),(t,v)=>[].concat(t.mistakes||[]).includes(v)],
+ loss:[v=>'Stop for dagen efter '+(v>1?e(v)+' losses':'1 loss'),(t,v)=>t.lb>=v],
+ max:[v=>'Højst '+n_(+v)+' om dagen',(t,v)=>t.no>v],
+ grade:[()=>'Tag kun trades med karakter A+ eller A',t=>!/^A/.test(t.grade),t=>t.grade],
+ s:[v=>'Ingen trades i '+e(v),(t,v)=>t.session===v],
+ risk:[v=>'Højst '+money(+v,0)+' i risiko pr. trade',(t,v)=>+t.riskusd>+v,t=>N(t.riskusd)>0],
+ notes:[()=>'Skriv noter på alle trades',t=>!t.notes&&!t.improve]};
+const gname=g=>{const[k,v]=gsplit(g);return FOCUS[k]?FOCUS[k][0](v):e(g)};
+// lb: how many losses the day already had when the trade was taken
+function gres(g,ts){const[k,v]=gsplit(g),F=FOCUS[k];if(!F)return{n:0,b:[],c:0};let d='',l=0;ts=ts.map(t=>{if(t.date!==d){d=t.date;l=0}const x={...t,lb:l};if(t.result==='Loss')l++;return x});const a=F[2]?ts.filter(F[2]):ts,b=a.filter(t=>F[1](t,v));return{n:a.length,b,c:+b.reduce((s,t)=>s+(t.pnl||0),0).toFixed(2)}}
+const gtrend=(g,id,T)=>[...Array(12)].map((_,i)=>{const w=addD(id,-7*(11-i)),r=gres(g,T.filter(t=>t.date>=w&&t.date<=addD(w,6)));return{id:w,n:r.n,b:r.b.length}}).filter(x=>x.n).slice(-6);
+// what cost most lately comes first, one of each kind. With little to go on: good places to start
+function picker(id,T,cur){
+  let b=T.filter(t=>t.date<id&&t.date>=addD(id,-28)),few=b.length<5;if(few)b=T.filter(t=>t.date<id).slice(-20);
+  const ms=[...new Set(b.flatMap(t=>t.mistakes||[]))],ss=[...new Set(b.map(t=>t.session).filter(Boolean))],C=['rules','loss:1','loss:2','max:1','max:2','max:3','grade',...ms.map(x=>'m:'+x),...(ss.length>1?ss.map(x=>'s:'+x):[])].map(g=>({g,...gres(g,b)})).filter(x=>x.b.length>1&&x.c<0).sort((x,y)=>x.c-y.c),seen=new Set(),top=C.filter(x=>{const k=gsplit(x.g)[0];return!seen.has(k)&&seen.add(k)}).slice(0,3);
+  for(const g of['rules','max:2','notes'])if(top.length<3&&!top.some(x=>gsplit(x.g)[0]===gsplit(g)[0]))top.push({g,...gres(g,b)});
+  if(cur&&!top.some(x=>x.g===cur))top[2]={g:cur,...gres(cur,b)};
+  const rs=b.map(t=>N(t.riskusd)).filter(x=>x>0).sort((x,y)=>x-y),O=(l,a)=>a.length?`<optgroup label="${l}">${a.map(g=>`<option value="${e(g)}">${gname(g)}</option>`).join('')}</optgroup>`:'';
+  return`${b.length?`<p class="dim" style="margin:12px 0 0">Forslag ud fra ${few?'dine seneste '+n_(b.length):'dine seneste 4 uger'}</p>`:''}<div class="ugg">${top.map(x=>`<button data-fg="${e(x.g)}" data-fi="${id}"><b>${gname(x.g)}</b><span>${x.g===cur?'Behold det, du arbejder med nu':x.b.length?`Brudt på ${x.b.length} af ${n_(x.n)}${x.c<0?`, som kostede <em>${money(x.c)}</em>`:''}`:'Et godt sted at starte'}</span></button>`).join('')}</div><select data-fs="${id}" aria-label="Vælg et andet fokus" style="margin-top:10px;align-self:start"><option value="">Vælg et andet fokus</option>${O('Vaner',['rules','loss:1','loss:2','max:1','max:2','max:3','grade','risk:'+(rs[rs.length>>1]||200),'notes'])+O('Fejl',opts('mistakes').map(x=>'m:'+x))+O('Sessioner',opts('session').map(x=>'s:'+x))}</select>`;
+}
+// the routine is written once: a week without one of its own shows the one from the latest week that has it
+function routine(id){
+  const own=d=>[0,1,2,3,4,5,6].some(i=>Array.isArray(d['d'+i])),d=wdoc(id),get=d=>[0,1,2,3,4,5,6].map(i=>(d['d'+i]||[]).filter(t=>t.t)),names=a=>[...new Set(a.flat().map(t=>t.t))];
+  if(own(d)||id<mon(today())){const a=get(d);return{a,n:names(a)}}
+  const p=(demo?Object.keys(demo.weeks):[...D.weeks.keys()]).filter(k=>k<id&&own(wdoc(k))).sort().pop(),a=p?get(wdoc(p)):[[],[],[],[],[],[],[]],n=names(a),on=(x,l)=>l.some(i=>a[i].some(t=>t.t===x));
+  return{n,a:a.map((_,i)=>n.filter(x=>i>4?U.wkend&&on(x,[i]):on(x,[0,1,2,3,4])||!U.wkend).map(t=>({t,d:false})))};
+}
+const rtDone=id=>{const l=wdoc(id),a=[0,1,2,3,4,5,6].filter(i=>addD(id,i)<=today()).flatMap(i=>(l['d'+i]||[]).filter(t=>t.t));return{n:a.length,x:a.filter(t=>t.d).length}};
+const rtSave=a=>wset(wk,Object.fromEntries(a.map((x,i)=>['d'+i,x])));
+const again_=q=>{soft();main.querySelector(q)?.focus({preventScroll:true})};
+function rtTick(j,i){const r=routine(wk),n=r.n[j],f=r.a[i].filter(t=>t.t===n);if(f.length){const v=!f.every(t=>t.d);f.forEach(t=>t.d=v);if(!v&&i>4)r.a[i]=r.a[i].filter(t=>t.t!==n)}else r.a[i].push({t:n,d:true});rtSave(r.a);again_(`[data-rt="${j}"][data-i="${i}"]`)}
+// a new task counts from today, so the days already gone are not marked as missed
+function rtAdd(v){v=v.trim().slice(0,80);if(!v)return $('rt-new')?.focus();const r=routine(wk);if(r.n.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Den står allerede i din rutine');return}
+  const k=wk===mon(today())?(pd(today()).getDay()+6)%7:0;for(let i=0;i<5;i++)if(i>=k)r.a[i].push({t:v,d:false});if(k>4)r.a[k].push({t:v,d:false});rtSave(r.a);again_('#rt-new')}
+function rtDrop(j,to){const r=routine(wk),was=structuredClone(r.a),n=r.n[j],id=wk;to=(to||'').trim().slice(0,80);if(to===n)return;if(to&&r.n.some(x=>x!==n&&x.toLowerCase()===to.toLowerCase())){soft();toast('Den står allerede i din rutine');return}
+  rtSave(r.a.map(l=>to?l.map(t=>t.t===n?{...t,t:to}:t):l.filter(t=>t.t!==n)));soft();if(!to)toast('Fjernet fra rutinen',()=>{wset(id,Object.fromEntries(was.map((x,i)=>['d'+i,x])));render()})}
+// American news, month and day, from the official schedules read 28 December 2026: bls.gov, bea.gov, census.gov, federalreserve.gov, ismworld.org,
+// adpemploymentreport.com, umich.edu and nyse.com. Only dates and times, no figures. The colours are the owner's choice (2 red, 1 orange).
+// A new year is added when the schedules are out.
+const NEWS=[['NFP','Non-Farm Payrolls',2,'08:30'],['CPI','CPI, inflation',2,'08:30'],['PPI','PPI, producentpriser',2,'08:30'],['FOMC','FOMC, rentebeslutning. Pressemøde en halv time efter',2,'14:00'],['PCE','PCE, inflation',2,'08:30'],['GDP','GDP, amerikansk BNP',1,'08:30'],['Retail','Retail Sales og Core Retail Sales, detailsalg',2,'08:30'],['JOLTS','JOLTS, ledige stillinger',1,'10:00'],['Minutes','FOMC Minutes, referat af rentemødet',1,'14:00'],['ISM Services','ISM Services PMI, servicesektoren',1,'10:00'],['ADP','ADP Non-Farm Employment Change, nye job i den private sektor',1,'08:15'],['UoM','Prelim UoM Consumer Sentiment og Inflation Expectations, forbrugertillid og forventet inflation',1,'10:00'],['Lukket','Børserne i USA er lukket',0,'']];
+const NEWS_={2026:{Minutes:'1230'},2027:{NFP:'0108 0205 0305 0402 0507 0604 0702 0806 0903 1008 1105 1203',CPI:'0113 0211 0310 0413 0512 0610 0714 0811 0914 1014 1110 1210',PPI:'0114 0212 0312 0414 0513 0611 0715 0810 0910 1015 1112 1215',FOMC:'0127 0317 0428 0609 0728 0915 1117',PCE:'0128 0225 0331 0429 0527 0625 0729 0825 0930 1028 1124 1222',GDP:'0128 0225 0429 0527 0729 0825 1028 1124',Retail:'0115 0217 0316 0416 0514 0616 0716 0816 0916 1015 1116 1215',JOLTS:'0105 0202 0309 0330 0504 0602 0629 0803 0831 1005 1102 1201',Minutes:'0217 0407 0519 0630 0818 1006 1208','ISM Services':'0107 0203 0303 0405 0505 0603 0706 0804 0903 1005 1103 1203',ADP:'0106 0203 0303 0331 0505 0603 0630 0804 0901 1006 1103 1201',UoM:'0108 0212 0312 0409 0507 0611 0716 0813 0910 1008 1105 1203',Lukket:'0101 0118 0215 0326 0531 0618 0705 0906 1125 1224'}};
+// New York time to Danish time, also in the weeks when only one of the countries has changed its clocks
+const hm=(t,z)=>new Date(t).toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'});
+const nyDk=(d,t)=>{const[y,m,q]=d.split('-').map(Number),[h,i]=t.split(':').map(Number);for(const o of[4,5]){const x=Date.UTC(y,m-1,q,h+o,i);if(hm(x,'America/New_York')===t)return hm(x,'Europe/Copenhagen')}return''};
+const news=d=>{const y=NEWS_[d.slice(0,4)],k=d.slice(5,7)+d.slice(8);return y?NEWS.filter(x=>y[x[0]]?.split(' ').includes(k)).map(([k,l,i,t])=>({k,l,i,t:t&&nyDk(d,t)})).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:b.i-a.i):[]};
+
 /* ---------- week editing ---------- */
 let W=null,Wk='';
-function week(){if(demo)return demo.week;if(Wk!==wk||!W){Wk=wk;W=structuredClone(D.weeks.get(wk)||{})}return W}
-let wt;const saveW=()=>{if(demo)return;const id=Wk,data=structuredClone(W);D.weeks.set(id,data);clearTimeout(wt);wt=setTimeout(()=>{wt=0;quiet(save('weeks',id,data))},600);flushW=()=>{if(wt){clearTimeout(wt);wt=0;quiet(save('weeks',id,data))}}};
-let flushW=()=>{};
+function week(){if(demo)return demo.weeks[wk]??={};if(Wk!==wk||!W){Wk=wk;W=structuredClone(D.weeks.get(wk)||{})}return W}
+// weeks that are not written yet. The review also writes in the week after, so there can be two
+let wt;const wq=new Map();
+const saveWk=(id,d)=>{const data=structuredClone(d);D.weeks.set(id,data);wq.set(id,data);clearTimeout(wt);wt=setTimeout(flushW,600)};
+function flushW(){clearTimeout(wt);wt=0;const l=[...wq];wq.clear();for(const[id,d]of l)quiet(save('weeks',id,d))}
+const saveW=()=>{if(!demo)saveWk(Wk,W)};
+const wdoc=id=>demo?demo.weeks[id]||{}:id===Wk&&W?W:D.weeks.get(id)||{};
+function wset(id,x){if(demo)demo.weeks[id]={...demo.weeks[id],...x};else if(id===wk){Object.assign(week(),x);saveW()}else saveWk(id,{...wdoc(id),...x})}
 // notes for one day; an emptied note is deleted
 let dd_=null,dt_;
 const flushD=()=>{if(!dd_)return;clearTimeout(dt_);const{id,data}=dd_;dd_=null;quiet(save('days',id,data.plan||data.note?data:null))};
@@ -1142,7 +1249,7 @@ function makeDemo(){
     const rules=r()<.8,x=r(),res=x<(rules?.55:.25)?'Win':x<(rules?.63:.3)?'BE':'Loss',R=res==='Win'?+(1+r()*2).toFixed(2):res==='BE'?0:-1;
     t.push({id:'x'+i+j,date:d,time:(15+j)+':'+p2(30+Math.floor(r()*28)),symbol:pick(['NQ','NQ','ES','MNQ']),direction:pick(OPT.direction),session:pick(['New York AM','New York AM','New York PM','London']),entrytf:pick(['1m','1m','2m','3m','5m']),dol:OPT.dol.filter(()=>r()<.12),setup:pick(OPT.setup),grade:rules?pick(['A+','A','B']):'C',result:res,rr:R,...(k=>({pnl:Math.round(R*k),riskusd:k}))(300+Math.floor(r()*3)*50),...(a=>({account:a,...(a==='Funded'&&i<40?{accts:[{a,n:3},{a:'Live',n:1}]}:{})}))(pick(['Funded','Funded','Eval'])),confluences:OPT.confluences.filter(()=>r()<.35),mistakes:rules?[]:[pick(OPT.mistakes)],emotion:rules?pick(['Fokuseret','Rolig']):pick(['FOMO','Frustreret','Nervøs']),market:pick(OPT.market),rules,notes:rules&&(i+j)%3?{Win:'Ventede på sweep af likviditeten og gik ind på retracement. Holdt planen helt til target.',Loss:'Setuppet var rigtigt, men prisen tog min stop. Det er en del af spillet, og risikoen var som planlagt.',BE:'Flyttede stop til entry efter første push. Prisen kom tilbage, så jeg var ude uden tab.'}[res]:'',improve:rules?'':'Vent på at candlen lukker, før jeg går ind.',created:i})}}
   t.forEach((x,i)=>{if(i%6===4)return;for(const f of i%5===3?['ltf']:['htf','mtf','ltf'])x[f]=['demo',i+1,x.direction,x.result,x.rr,f].join(':')});
-  return{trades:t,expenses:[['Eksempelfirma','2-step','50K','Tabt',-150,[[-141,'Reset',80]],'Eval','Dagligt tab',-128],['Eksempelfirma','2-step','50K','Payout',-124,[[-96,'Aktivering',130],[-70,'Payout',900],[-41,'Payout',1450]]],['Eksempelfirma','1-step','100K','Tabt',-110,[],'Eval','Max drawdown',-104],['Andet firma','1-step','50K','Tabt',-88,[[-60,'Payout',650]],'Funded','Max drawdown',-38],['Andet firma','1-step','50K','Bestået',-52,[[-30,'Aktivering',130]]],['Andet firma','1-step','100K','Tabt',-45,[],'Eval','Max drawdown',-33],['Eksempelfirma','2-step','50K','Aktiv',-12,[]],['Charting','Abonnement','','',-90,[[-60,'Månedlig betaling',35],[-30,'Månedlig betaling',35]]]].map(([firm,type,size,status,o,l,lostin,reason,c],i)=>{const D=n=>addD(today(),n),q=p=>l.filter(x=>(x[1]==='Payout')===p).reduce((a,x)=>a+x[2],0);return{id:'e'+i,firm,...(type==='Abonnement'?{kind:type}:{kind:'Konto',type}),size,status,date:D(o),cost:(type==='Abonnement'?35:size==='100K'?210:120)+q(false),payout:q(true),log:l.map(([n,k,a])=>[D(n),k,a].join(';')).join('\n'),...(lostin?{lostin,reason,closed:D(c)}:{})}}),week:{intention:'To gode trades om dagen, så stopper jeg.',priorities:[{t:'Følg planen',d:true},{t:'Backtest en time',d:false}],d0:[{t:'Marker HTF levels',d:true}]}};
+  return{trades:t,expenses:[['Eksempelfirma','2-step','50K','Tabt',-150,[[-141,'Reset',80]],'Eval','Dagligt tab',-128],['Eksempelfirma','2-step','50K','Payout',-124,[[-96,'Aktivering',130],[-70,'Payout',900],[-41,'Payout',1450]]],['Eksempelfirma','1-step','100K','Tabt',-110,[],'Eval','Max drawdown',-104],['Andet firma','1-step','50K','Tabt',-88,[[-60,'Payout',650]],'Funded','Max drawdown',-38],['Andet firma','1-step','50K','Bestået',-52,[[-30,'Aktivering',130]]],['Andet firma','1-step','100K','Tabt',-45,[],'Eval','Max drawdown',-33],['Eksempelfirma','2-step','50K','Aktiv',-12,[]],['Charting','Abonnement','','',-90,[[-60,'Månedlig betaling',35],[-30,'Månedlig betaling',35]]]].map(([firm,type,size,status,o,l,lostin,reason,c],i)=>{const D=n=>addD(today(),n),q=p=>l.filter(x=>(x[1]==='Payout')===p).reduce((a,x)=>a+x[2],0);return{id:'e'+i,firm,...(type==='Abonnement'?{kind:type}:{kind:'Konto',type}),size,status,date:D(o),cost:(type==='Abonnement'?35:size==='100K'?210:120)+q(false),payout:q(true),log:l.map(([n,k,a])=>[D(n),k,a].join(';')).join('\n'),...(lostin?{lostin,reason,closed:D(c)}:{})}}),weeks:Object.fromEntries([['rules','Jeg læser min plan højt, før jeg trykker på knappen.'],['loss:1','Når jeg har taget et loss, lukker jeg platformen for i dag.'],['rules','Ingen plan, ingen trade.'],['max:1','Én god trade, så er jeg færdig.'],['s:London','Jeg venter til New York åbner.'],['rules','']].map(([goal,intention],i)=>{const w=addD(mon(today()),-7*i),x={goal,intention};if(i)x.done=addD(w,6);else x.priorities=[{t:'Backtest en time',d:true},{t:'Gennemgå sidste uges losses',d:false}];for(let k=0;k<5;k++)x['d'+k]=['Markér nøgleniveauer','Tjek nyheder','Log dagens trades'].map((n,j)=>({t:n,d:addD(w,k)<today()&&(i*5+k*3+j)%7!==4}));return[w,x]}))};
 }
 
 /* ---------- import of trades from a broker's file ---------- */
@@ -1345,11 +1452,15 @@ async function doImport(){
 const shift=(m,n)=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+n);return ds(d).slice(0,7)};
 const ACT={hide:()=>{U.hide=!U.hide;keep();render()},fold:()=>{U.fold=!U.fold;keep();look();charts.forEach(f=>f())},new:()=>open_('trades'),import:openImport,pick:()=>{const p=pend[0];openImport();im.b=p.b;im.pick=p;takeFile(p.f)},'pick-no':()=>drop(pend[0]),'w-on':()=>{setW({on:true,since:Date.now(),done:[]});watch();page==='settings'?render():bar();toast('Slået til')},'w-off':()=>{setW({on:false});pend=[];host.postMessage('watch\noff');page==='settings'?render():bar()},'im-back':()=>{im.err='';im.pick=null;im.step=im.b?im.step-1:1;drawIm();dlg.scrollTop=0},'im-go':doImport,'card-m':()=>openCard(cal),'card-d':()=>openCard(sel),'pk-save':()=>quietCard(cardSave),'pk-copy':()=>quietCard(cardCopy),'pk-share':()=>quietCard(cardShare),'pk-name':()=>{dlg.close();location.hash='settings';setTimeout(()=>$('uname')?.focus(),80)},'new-day':()=>open_('trades',null,{date:sel}),'new-x':()=>open_('expenses'),demo:()=>{demo=makeDemo();render()},'demo-off':()=>{demo=null;W=null;if(page==='trade')location.hash='trades';else render()},csv,backup:()=>quiet(backup()),restore:()=>$('rf').click(),folder:()=>host.postMessage('folder'),check:()=>web?checkWeb():host.postMessage('check'),update:()=>{upd.busy=true;bar();web?goWeb():host.postMessage('update')},later:()=>{later=true;bar()},'g-in':()=>glogin(),'g-out':()=>quiet(glogout()),'g-sync':()=>sync(true),'g-hide':()=>{gs.hid=true;bar()},'g-stop':()=>{host.postMessage('g-stop');gw?.rej(gerr('Du blev ikke logget ind.'))},stay:()=>{stay=true;try{localStorage.tjw='1'}catch{}render();scrollTo(0,0)},install:async()=>{const p=inst;inst=null;await p.prompt();render()},close:()=>dlg.close(),'pic-x':()=>pic.close(),'tv-edit':()=>open_('trades',tid()),'tv-del':()=>{const id=tid();location.hash=from;remove('trades',id)},'tv-pics':()=>{open_('trades',tid());dlg.querySelector('[data-img]')?.closest('.fg>*').scrollIntoView({block:'center'})},'tv-note':()=>{open_('trades',tid());$('f-notes').focus()},
  del:()=>{const{kind,id}=ed;ed.dirty=false;dlg.close();if(page==='trade')location.hash=from;remove(kind,id)},'m-':()=>{cal=shift(cal,-1);sel=cal+'-01';render()},'m+':()=>{cal=shift(cal,1);sel=cal+'-01';render()},m0:()=>{sel=today();cal=sel.slice(0,7);render()},
+ rev:()=>{rev=wk;soft()},'w-rev':()=>{flushAll();wk=addD(wk,-7);render();$('ugrev')?.scrollIntoView({block:'start'})},wd0:()=>{wday='';soft()},'wd-new':()=>open_('trades',null,{date:wday}),'rt-add':()=>rtAdd($('rt-new').value),wkend:()=>{U.wkend=!U.wkend;keep();soft()},wdone:()=>{const on=!wdoc(wk).done;wset(wk,{done:on?today():''});soft();if(on)toast('Uge '+isoW(wk)+' er afsluttet')},
  'w-':()=>{flushAll();wk=addD(wk,-7);render()},'w+':()=>{flushAll();wk=addD(wk,7);render()},w0:()=>{flushAll();wk=mon(today());render()}};
 $('new').onclick=()=>open_('trades');
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b){const r=ev.target.closest('tr[data-r]');if(r&&!ev.target.closest('a')&&!String(getSelection()))location.hash='trade/'+encodeURIComponent(r.dataset.r);return}const x=b.dataset;if(x.pk&&pk){pk[x.pk]=x.v;U['c'+x.pk]=x.v;if(!demo)keep();b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));drawCard();return}
   if(x.a)ACT[x.a]();else if(x.rp)rpClick(b);else if(x.im){im.b=x.im;im.step=2;drawIm();dlg.scrollTop=0}else if(x.t)location.hash='trade/'+encodeURIComponent(x.t);else if(x.shot){shot=x.shot;soft();main.querySelector(`[data-shot=${shot}]`)?.focus({preventScroll:true})}else if(x.pic)picOpen(x.pic);else if(x.pn)picStep(+x.pn);else if(x.x)open_('expenses',x.x);else if(x.day){flushD();sel=x.day;render()}
+  else if(x.fg!=null){const id=x.fi,was=wdoc(id).goal;wset(id,{goal:x.fg});soft();if(!x.fg&&was)main.querySelector('[data-fg][data-fi="'+id+'"]')?.focus({preventScroll:true})}
+  else if(x.wd){wday=wday===x.wd?'':x.wd;again_(`[data-wd="${x.wd}"]`)}else if(x.wk){flushAll();wk=x.wk;render();scrollTo(0,0)}
+  else if(x.rt)rtTick(+x.rt,+x.i);else if(x.rx)rtDrop(+x.rx);else if(x.rs)rtAdd(x.rs)
   else if(x.sb)quiet(addOpt(x.sb,$('sa-'+x.sb).value));
   else if(x.sx){const k=x.sx,was=own(k),l=[...picks(k)],[v]=l.splice(+x.i,1);quiet(setList(k,l).then(()=>{render();toast(v+' fjernet',()=>quiet(setList(k,was||[...l.slice(0,+x.i),v,...l.slice(+x.i)]).then(render)))}))}
   else if(x.sr){const k=x.sr,was=own(k);quiet(setList(k,null).then(()=>{render();toast('Nulstillet',()=>quiet(setList(k,was).then(render)))}))}
@@ -1367,7 +1478,7 @@ document.addEventListener('input',ev=>{const t=ev.target,x=t.dataset;
   else if(x.mf&&ed&&!ed.ro)ed.d.mv[x.i][x.mf]=t.value;
   else if(x.an&&ed&&!ed.ro){ed.d.accts[x.an].n=cnt(t.value);calcT()}
   else if(x.dn)dayNote(x.dn,t.value);
-  else if(x.w){week()[x.w]=t.value;saveW()}
+  else if(x.w)wset(x.wi,{[x.w]:t.value})
   else if(x.l&&t.type==='text'){week()[x.l][x.i].t=t.value;saveW()}
   else if(t.id==='q'){U.q=t.value;const p=t.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)}});
 document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
@@ -1382,6 +1493,9 @@ document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
   else if(t.id==='uname'){t.value=t.value.trim();quiet(setMain({name:t.value}).then(()=>toast(t.value?'Brugernavn gemt':'Brugernavn fjernet')))}
   else if(t.id==='start'){quiet(setMain({start:N(t.value)}).then(render))}
   else if(x.l&&t.type==='checkbox'){week()[x.l][x.i].d=t.checked;t.parentNode.classList.toggle('done',t.checked);saveW()}
+  else if(x.fs){if(t.value){wset(x.fs,{goal:t.value});soft()}}
+  else if(x.gr){const v=N(t.value);if(v>0)wset(x.gr,{goal:'risk:'+v});soft()}
+  else if(x.rn)rtDrop(+x.rn,t.value)
   else if(x.sk)quiet(renameOpt(x.sk,+x.i,t.value));
   else if(x.an&&ed)t.value=cnt(ed.d.accts[x.an].n);
   else if(x.f==='total'&&ed)calcT();
@@ -1389,7 +1503,8 @@ document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const t=ev.target,x=t.dataset||{};
   if(x.o){ev.preventDefault();const v=t.value.trim();if(!v||ed.ro)return;ed.dirty=true;if(x.ty==='accts'){if(!ed.d.accts.some(y=>y.a===v))ed.d.accts.push({a:v,n:1})}else if(x.ty==='multi')ed.d[x.o]=[...new Set([...(ed.d[x.o]||[]),v])];else{ed.d[x.o]=x.o==='firm'?firmOf(v):v;newFirm(x.o)}drawEd();if(x.o==='firm')dlg.querySelector('[data-p=type],[data-o=type]')?.focus()}
   else if(x.sa){ev.preventDefault();quiet(addOpt(x.sa,t.value))}else if(x.sk){ev.preventDefault();t.blur()}
-  else if(x.l&&t.type==='text'){ev.preventDefault();addTask(x.l)}});
+  else if(x.l&&t.type==='text'){ev.preventDefault();addTask(x.l)}
+  else if(t.id==='rt-new'){ev.preventDefault();rtAdd(t.value)}else if(x.rn||x.gr){ev.preventDefault();t.blur()}});
 // a chart in full size: click to go closer, arrow keys for the next one
 const pic=$('pic');
 function picDraw(){const t=trades().find(x=>x.id===tid()),ps=t?shots(t):[],i=ps.findIndex(x=>x[0]===shot);if(i<0){pic.close();return}
@@ -1607,9 +1722,9 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.cl
   const timer=setTimeout(()=>{late=true;if(mode==='load')main.innerHTML='<div class="w empty"><h2>Kan ikke hente din journal endnu</h2><p class="dim">Prøver stadig. Tjek din forbindelse, hvis det bliver ved.</p></div>';render()},10000);
   for(const c of COLS)db.collection(c).onSnapshot(s=>{
     const m=new Map(s.docs.map(d=>[d.id,d.data()]));
-    if(c==='weeks'&&(wt||busy['weeks/'+Wk])&&W)m.set(Wk,structuredClone(W));
+    if(c==='weeks')for(const[id,d]of D.weeks)if(wq.has(id)||busy['weeks/'+id])m.set(id,d);
     if(c==='days'&&dd_)m.set(dd_.id,dd_.data);
-    D[c]=m;if(c==='weeks'&&!wt&&!typing())W=null;
+    D[c]=m;if(c==='weeks'&&!wt&&!busy['weeks/'+Wk]&&!typing())W=null;
     if(!s.metadata.fromCache)ok[c]=true;
     if(COLS.every(k=>ok[k])){clearTimeout(timer);late=false}
     if(ok.trades||m.size&&c==='trades')mode='on';

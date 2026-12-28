@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.9.0', N = 'Ny side med rapporter over dage, tidspunkter, setups, risiko og vaner. Import fra Tradesea virker nu. Slet en trade direkte på dens side.', H = '84b73fae78dc44c7c382611604cc69ff68512ba3c9e9e7883fbf28ba60575344', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.10.0', N = 'Ny Uge-side: vælg ét fokus, se om du bliver bedre, og få USD-nyheder og rutine med. Rapporter hedder nu Statistik.', H = '9f58a665abc2027b4130933b192bdd16268570d7e3185ec20c316c7cb333f09e', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
