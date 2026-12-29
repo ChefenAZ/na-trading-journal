@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.12.0', N = 'Ny Hjem-side med din dag samlet ét sted. Spørg din journal om dine trades, og få en profil med navn og billede.', H = 'a67f6b52a57d604c2f6f7d9eeaa7ab78e2cf273038f005479e8fefa83d88869b', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.12.1', N = 'Tilføj dine egne valg med et plus, direkte i trade-formularen.', H = '6fe2eb84b045f1d19ed63c4aaf0976122d8d68e9b9f83e1e71444e04f419dea4', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
