@@ -2,9 +2,9 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9elFOTQxahCTJ3p3psd8OJJPdSMNdANUp1rsQ/ZkPGY=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.12.1"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="Trading Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver på din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
-<title>NA Trading Journal</title>
-<meta name="claude:search" content="NA Trading Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ViEOpZCWNu4M4ZNjKdFmXyCa2g84Ao6xlcIHv3XlOIw=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/"><meta name="tj-google" content="1092407175985-oajcmfn2jpdr50vsdfll6nlf641186v6.apps.googleusercontent.com"><meta name="tj-web" content="1.12.2"><meta name="theme-color" content="#060a1c"><meta name="apple-mobile-web-app-title" content="NA Journal"><meta name="description" content="Trading journal til Mac og iPhone. Dine trades bliver på din egen enhed."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<title>NA Journal</title>
+<meta name="claude:search" content="NA Journal, a trading journal app in Danish. Log trades with setup, session, grade, R, P&amp;L, mistakes and chart screenshots, then see an equity curve, win rate, profit factor, drawdown and rule adherence. Also has a P&amp;L calendar, weekly planner and review and prop firm expense tracker. Dark navy page with blue glow and the NA mark.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>@font-face{font-family:Montserrat;font-weight:500 900;src:url(montserrat.woff2) format("woff2")}</style>
 <style>
@@ -150,7 +150,8 @@ body:not(.guide)>:not(header) .w{max-width:1640px}
 @media(min-width:1120px){
 body:not(.guide,.fold){--side:220px}
 body:not(.guide,.fold) header .w{padding-inline:14px}
-body:not(.guide,.fold) .lock{justify-content:flex-start;padding-left:12px}
+body:not(.guide,.fold) .lock{gap:11px;font-size:22px;font-weight:800;min-height:44px;margin-bottom:12px}
+body:not(.guide,.fold) .lock .logo{width:29px;height:34px;opacity:1}
 body:not(.guide,.fold) :is(#nav a,header .gear){justify-content:flex-start;padding-inline:14px}
 body:not(.guide,.fold) :is(#nav a,.lock,#new,header .gear) span{display:inline}body:not(.guide,.fold) #new{display:flex;align-items:center;justify-content:center;gap:8px}body:not(.fold) #new i{font-size:20px}
 body:not(.fold) #toast{left:calc(50% + 110px)}
@@ -290,10 +291,10 @@ button.wpv:hover .card{border-color:#60a5fa}.wpt{display:flex;justify-content:ce
 </style>
 </head>
 <body>
-<header><div class="w"><a class="lock" href="#home"><i class="logo"></i><span>Trading journal</span></a><nav id="nav" aria-label="Sider"></nav><button class="pri" id="new" aria-label="Ny trade" title="Ny trade"><i aria-hidden="true">+</i><span>Ny trade</span></button><button class="gear" id="fold" data-a="fold"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg><span>Minimer menu</span></button><div id="who"><button class="gear" id="me" data-a="me" aria-expanded="false" aria-controls="mm"></button><button class="gear" id="eye" data-a="hide"></button></div></div></header>
+<header><div class="w"><a class="lock" href="#home"><i class="logo"></i><span>Journal</span></a><nav id="nav" aria-label="Sider"></nav><button class="pri" id="new" aria-label="Ny trade" title="Ny trade"><i aria-hidden="true">+</i><span>Ny trade</span></button><button class="gear" id="fold" data-a="fold"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg><span>Minimer menu</span></button><div id="who"><button class="gear" id="me" data-a="me" aria-expanded="false" aria-controls="mm"></button><button class="gear" id="eye" data-a="hide"></button></div></div></header>
 <div id="mm" hidden></div>
 <div id="bar"></div>
-<main id="main"><div class="w empty"><h1>Trading journal</h1><p class="dim">Henter dine trades.</p></div></main>
+<main id="main"><div class="w empty"><h1>NA Journal</h1><p class="dim">Henter dine trades.</p></div></main>
 <footer><div class="w row sp"><span id="foot"></span><span id="ver"></span><span>Resultater varierer, trading indebærer risiko. <a href="https://natrading.dk" target="_blank" rel="noopener">natrading.dk</a></span></div></footer>
 <dialog id="dlg"></dialog><dialog id="pic" aria-label="Billede"></dialog>
 <div id="tip"></div><div id="toast" role="status"></div>
@@ -1345,7 +1346,7 @@ function paint(x,H,story,{k,ts,month,unit,fmt}){
         box(a,y,cw,h,14,z?q>0?'#14532d':q<0?'#7f1d1d':'#26355f':'#0a122e',z?q>0?'#22c55e80':q<0?'#ef444480':'#93c5fd55':'#1f2d52');T(+d.slice(8),a+cw-14,y+28,600,20,z?'#ffffffc7':'#6f82a8','right');
         if(z){const low=h<130,c=y+h/2+(low?14:0),r=z.wr==null?'':Math.round(z.wr)+' %';T(big(z,1),a+cw/2,c+4,800,34,'#fff','center',cw-20);T(pl(z.n)+(low&&r?', '+r:''),a+cw/2,c+31,600,19,'#ffffffd9','center',cw-16);if(!low&&r)T(r,a+cw/2,c+54,600,19,'#ffffffd9','center')}}
       const a=L+RW-wkw,z=stats(all_);box(a,y,wkw,h,14,'#101b40','#93c5fd40');T('Uge '+isoW(w),a+20,y+h/2-26,600,20,'#9fb1d1');T(all_.length?big(z,1):unit==='R'?'0R':'$0',a+20,y+h/2+12,800,34,all_.length?tone(val(z)):'#fff','left',wkw-36);T(days_(all_),a+20,y+h/2+42,600,19,'#d6e0f2');y+=h+gp}
-    const ft=demo?'Eksempel, ikke rigtige trades':'NA Trading Journal';F(700,24);const fw=x.measureText(ft).width+48,fx=(CW-fw)/2;logo(fx,H-52-62,40);T(ft,fx+48,H-52-33,700,24,'#fff');return;
+    const ft=demo?'Eksempel, ikke rigtige trades':'NA Journal';F(700,24);const fw=x.measureText(ft).width+48,fx=(CW-fw)/2;logo(fx,H-52-62,40);T(ft,fx+48,H-52-33,700,24,'#fff');return;
   }
   x.fillStyle=C('#93c5fd1c');for(let a=20;a<PW;a+=40)for(let b=20;b<H;b+=40)x.fillRect(a,b,2.5,2.5);
   glow(PW/2,H+40,820,'#2563eba0',.42);glow(PW*.7,H*.2,620,'#3b82f64d',.7);
@@ -1383,7 +1384,7 @@ function paint(x,H,story,{k,ts,month,unit,fmt}){
   }
   // small mark in white
   logo(M,fy-6,47);
-  T(demo?'Eksempel, ikke rigtige trades':'NA Trading Journal',M+56,fy+27,700,26,'#fff');
+  T(demo?'Eksempel, ikke rigtige trades':'NA Journal',M+56,fy+27,700,26,'#fff');
 }
 
 /* ---------- editor ---------- */
@@ -1413,18 +1414,24 @@ function open_(kind,id,init){
 // a choice of your own, written straight in the trade form: a plus that turns into a field. It joins the person's list when the trade is saved
 const plus=(k,l)=>ed.ro?'':ed.add===k?`<input class="pli" data-o="${k}" maxlength="60" placeholder="Skriv dit valg" enterkeyhint="done" autocomplete="off" aria-label="Nyt valg under ${l}, tryk Enter">`:`<button type="button" class="pls" data-po="${k}" aria-label="Tilføj dit eget valg under ${l}" title="Tilføj dit eget valg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>`;
 const grp=k=>k==='account'?$('ac'):dlg.querySelector(`[data-g="${k}"]`);
-function reG(k){const g=grp(k);if(!g)return;g.outerHTML=field(FORM.trades.find(f=>k==='account'?f[2]==='accts':f[0]===k));if(k==='account')calcT()}
+function reG(k){const g=grp(k);if(!g)return;g.outerHTML=field(FORM[ed.kind].find(f=>k==='account'?f[2]==='accts':f[0]===k));if(k==='account')calcT()}
 // what is written in the open field goes on the trade. A choice that is there already is used as it is written there
 function takeAdd(){
   const k=ed?.add,i=k&&dlg.querySelector('.pli'),t=i?i.value.trim():'';if(!t||ed.ro)return;i.value='';ed.dirty=true;
-  const d=ed.d,has=[...picks(k),...(ed.neu[k]||[])],v=has.find(x=>x.toLowerCase()===t.toLowerCase())||t;if(!has.includes(v))(ed.neu[k]??=[]).push(v);
-  if(k==='account'){if(!d.accts.some(y=>y.a===v))d.accts.push({a:v,n:1})}else if(FORM.trades.find(f=>f[0]===k)[2]==='multi')d[k]=[...new Set([...(d[k]||[]),v])];else d[k]=v;
+  const d=ed.d,has=[...picks(k),...(ed.neu[k]||[])],v=has.find(x=>x.toLowerCase()===t.toLowerCase())||(k==='firm'?firmOf(t):t);if(!has.includes(v))(ed.neu[k]??=[]).push(v);
+  if(k==='account'){if(!d.accts.some(y=>y.a===v))d.accts.push({a:v,n:1})}else if(FORM[ed.kind].find(f=>f[0]===k)[2]==='multi')d[k]=[...new Set([...(d[k]||[]),v])];else d[k]=v;
+  if(ed.kind==='expenses'){newFirm(k);ed.took=true}
 }
-function shutAdd(f){const k=ed?.add;if(!k)return;ed.add='';reG(k);if(f)grp(k)?.querySelector('.pls')?.focus()}
+function shutAdd(f){const k=ed?.add;if(!k)return;ed.add='';
+  if(ed.took){ // a new firm, type or status changes which other fields there are
+    const a=document.activeElement,x=a?.dataset||{},was=a?.id?'#'+a.id:x.mf?`[data-mf="${x.mf}"][data-i="${x.i}"]`:x.p?`[data-p="${x.p}"][data-v="${CSS.escape(x.v)}"]`:x.po?`[data-po="${x.po}"]`:'';
+    ed.took=false;drawEd();if(!f&&was)dlg.querySelector(was)?.focus()}
+  else reG(k);
+  if(f)(k==='firm'&&ed.d.firm&&!ed.d.type&&dlg.querySelector('[data-p=type],[data-o=type]')||grp(k)?.querySelector('.pls,[data-o]'))?.focus()}
 function field([k,l,ty,sp]){
   const v=ed.d[k],c=sp?'s'+sp:'',a=`id="f-${k}" data-f="${k}"`;
   if(k==='firm'&&ed.d.kind!=='Konto')return`<label class="f"><span>Hvad betaler du for?</span><input ${a} type="text" placeholder="${ed.d.kind==='Abonnement'?'For eksempel TradingView':'For eksempel et kursus'}" value="${e(v)}"></label>`;
-  if(ty==='pick'||ty==='multi'){const os=[...new Set([...picks(k),...(ed.neu[k]||[]),...[].concat(v||[])])];return`<div class="${c}" data-g="${k}" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="chips">${os.map(o=>`<button type="button" data-p="${k}" data-v="${e(o)}" data-ty="${ty}" aria-pressed="${ty==='multi'?(v||[]).includes(o):v===o}">${e(o)}</button>`).join('')}${FIXED.includes(k)?'':ed.kind==='trades'?plus(k,l):`<input data-o="${k}" data-ty="${ty}" placeholder="${k==='type'&&!os.length?'Skriv typen':'Andet'}" aria-label="Andet under ${l}, tryk Enter"${k==='firm'||k==='type'?' maxlength="60" style="width:170px"':''}>`}</div></div>`}
+  if(ty==='pick'||ty==='multi'){const os=[...new Set([...picks(k),...(ed.neu[k]||[]),...[].concat(v||[])])];return`<div class="${c}" data-g="${k}" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="chips">${os.map(o=>`<button type="button" data-p="${k}" data-v="${e(o)}" data-ty="${ty}" aria-pressed="${ty==='multi'?(v||[]).includes(o):v===o}">${e(o)}</button>`).join('')}${FIXED.includes(k)?'':k!=='type'||os.length?plus(k,l):`<input data-o="${k}" data-ty="${ty}" placeholder="Skriv typen" aria-label="${l}, tryk Enter" maxlength="60" style="width:170px">`}</div></div>`}
   if(ty==='accts'){const l_=ed.d.accts;return`<div id="ac" role="group" aria-label="${l}"><span class="lab">Konti, vælg flere hvis traden blev copytradet</span><div class="chips">${[...new Set([...picks(k),...(ed.neu.account||[]),...l_.map(x=>x.a)])].map(o=>`<button type="button" data-ac="${e(o)}" aria-pressed="${l_.some(x=>x.a===o)}">${e(o)}</button>`).join('')}${plus('account',l)}</div>${l_.map((x,i)=>`<div class="acn"><span>${e(x.a)}</span><button type="button" data-as="-1" data-i="${i}" aria-label="Færre ${e(x.a)}-konti">−</button><input type="number" min="1" max="99" step="1" inputmode="numeric" data-an="${i}" aria-label="Antal ${e(x.a)}-konti" value="${cnt(x.n)}"><button type="button" data-as="1" data-i="${i}" aria-label="Flere ${e(x.a)}-konti">+</button></div>`).join('')}<label class="f act" id="ac-t" hidden><span id="ac-l"></span><input id="f-total" data-f="total" type="number" step="any" inputmode="text" placeholder="Automatisk" value="${e(ed.d.total)}"></label></div>`}
   if(ty==='moves')return`<div id="mv"><span class="lab">${l}</span>${ed.d.mv.map((x,i)=>`<div class="mvr"><select data-mf="k" data-i="${i}" aria-label="Hvad">${MK.map(o=>`<option${o===x.k?' selected':''}>${o}</option>`).join('')}</select><input type="date" data-mf="d" data-i="${i}" aria-label="Dato" value="${e(x.d)}"><input type="number" step="any" min="0" inputmode="decimal" data-mf="a" data-i="${i}" placeholder="Beløb i $" aria-label="Beløb i $" value="${e(x.a)}">${ed.ro?'':`<button type="button" class="link" data-mx="${i}">Fjern</button>`}</div>`).join('')}${ed.ro?'':'<div class="row"><button type="button" data-ma="Payout">Tilføj payout</button><button type="button" data-ma="Reset">Tilføj udgift</button></div>'}</div>`;
   if(ty==='check')return`<label class="ck ${c}"><input type="checkbox" ${a}${v?' checked':''}> ${l}</label>`;
@@ -1439,7 +1446,7 @@ function drawEd(){
   calcT();dlg.scrollTop=y;
 }
 // another firm has other account types, and some types have no eval
-function newFirm(k){if(ed.kind!=='expenses')return;const d=ed.d;if(k==='kind')d.firm='';if(k==='kind'||k==='firm')if(!typesOf(d.firm).includes(d.type))d.type='';if(k!=='status')d.direct=DIRECT.test(d.type||'')}
+function newFirm(k){if(ed.kind!=='expenses')return;const d=ed.d;if(k==='kind'||k==='firm')delete ed.neu.type;if(k==='kind')d.firm='';if(k==='kind'||k==='firm')if(!typesOf(d.firm).includes(d.type))d.type='';if(k!=='status')d.direct=DIRECT.test(d.type||'')}
 async function submit(){
   if(up){$('err').textContent='Et screenshot er ved at blive gemt. Prøv igen om lidt.';return}
   takeAdd();shutAdd();const d={...ed.d};
@@ -1453,7 +1460,7 @@ async function submit(){
     if(d.result==='Win'&&((d.pnl??0)<0||(d.rr??0)<0||(d.total??0)<0)){$('err').textContent='Traden er markeret som win, men P&L eller R er negativ. Ret en af dem.';return}
   }
   if(ed.kind==='expenses'){
-    for(const i of dlg.querySelectorAll('[data-o]')){const v=i.value.trim();if(v){d[i.dataset.o]=i.dataset.o==='firm'?firmOf(v):v;if(i.dataset.o==='type')d.direct=d.direct||DIRECT.test(v)}} // typed without Enter
+    for(const i of dlg.querySelectorAll('[data-o]:not(.pli)')){const v=i.value.trim();if(v){d[i.dataset.o]=i.dataset.o==='firm'?firmOf(v):v;if(i.dataset.o==='type')d.direct=d.direct||DIRECT.test(v)}} // typed without Enter
     if(!d.firm){$('err').textContent=d.kind==='Konto'?'Vælg propfirm først.':'Skriv, hvad du betaler for.';return}
     for(const[k]of FORM.expenses)if(!shown(k,d))delete d[k];
     const l=d.mv.map(x=>({...x,a:r2(Math.abs(N(x.a)||0))})).filter(x=>x.a),sum=p=>l.filter(x=>(x.k==='Payout')===p).reduce((s,x)=>s+x.a,0);
@@ -1759,7 +1766,7 @@ document.addEventListener('change',ev=>{const t=ev.target,x=t.dataset;
   else if(x.f==='total'&&ed)calcT();
   else if(x.img)image(x.img,t.files[0]);else if(t.id==='rf'&&t.files[0]){restore(t.files[0]);t.value=''}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const t=ev.target,x=t.dataset||{};
-  if(x.o&&ed?.kind==='trades'){ev.preventDefault();if(!ev.isComposing){takeAdd();shutAdd(true)}}
+  if(x.o&&t.closest('.pli')){ev.preventDefault();if(!ev.isComposing){takeAdd();shutAdd(true)}}
   else if(x.o){ev.preventDefault();const v=t.value.trim();if(!v||ed.ro)return;ed.dirty=true;ed.d[x.o]=x.o==='firm'?firmOf(v):v;newFirm(x.o);drawEd();if(x.o==='firm')dlg.querySelector('[data-p=type],[data-o=type]')?.focus()}
   else if(x.sa){ev.preventDefault();quiet(addOpt(x.sa,t.value))}else if(x.sk){ev.preventDefault();t.blur()}
   else if(x.l&&t.type==='text'){ev.preventDefault();addTask(x.l)}
@@ -1779,8 +1786,8 @@ document.addEventListener('keydown',ev=>{const d={ArrowLeft:-1,ArrowRight:1}[ev.
   main.querySelectorAll('.tvb .gear')[d>0?1:0]?.click()});
 main.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='askf')askGo($('ask').value)});
 // a click anywhere else in the form takes what is written and folds the field away again, after the click has done its own work
-dlg.addEventListener('click',ev=>{if(ed?.add&&!ev.target.closest('.pli,[data-a]'))takeAdd()},true);
-document.addEventListener('click',ev=>{const t=ev.target;if(!ed?.add||t.closest('.pli,[data-a],[data-po]')||!t.closest('dialog'))return;
+dlg.addEventListener('click',ev=>{if(ed?.add&&!ev.target.closest('.pli,[data-a],[data-po],#sv')){takeAdd();ed.out=true}else if(ed?.add&&ev.target.closest('[data-po]'))takeAdd()},true);
+document.addEventListener('click',()=>{if(!ed?.out)return;ed.out=false;if(!ed.add)return;
   const k=ed.add,b=grp(k)?.contains(document.activeElement)&&document.activeElement.dataset;shutAdd();if(b)[...grp(k).querySelectorAll('button')].find(y=>b.v!=null?y.dataset.v===b.v:b.ac!=null&&y.dataset.ac===b.ac)?.focus()});
 dlg.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ed?.add&&ev.target.closest('.pli')){ev.preventDefault();ev.stopPropagation();shutAdd(true)}});
 dlg.addEventListener('submit',ev=>{ev.preventDefault();if(ed&&!ed.ro)submit()});

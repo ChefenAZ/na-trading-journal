@@ -1,6 +1,6 @@
 // Keeps the journal on the computer so it opens offline, and brings new versions.
 // release.ps1 fills in version, notes and the hash of index.html.
-const V = '1.12.1', N = 'Tilføj dine egne valg med et plus, direkte i trade-formularen.', H = '6fe2eb84b045f1d19ed63c4aaf0976122d8d68e9b9f83e1e71444e04f419dea4', C = 'tj-' + V + '-' + H.slice(0, 8);
+const V = '1.12.2', N = 'Journalen hedder nu NA Journal. Plusset til dine egne valg er også under Udgifter.', H = 'fc8ccb81c7a8ba573e8f84f556f3f422f9651273fd950a415f7938eb0acb81ba', C = 'tj-' + V + '-' + H.slice(0, 8);
 const FILES = ['montserrat.woff2', 'manifest.webmanifest', 'icon-512.png', 'icon-square-512.png', 'icon-180.png'];
 
 self.addEventListener('install', ev => ev.waitUntil((async () => {
